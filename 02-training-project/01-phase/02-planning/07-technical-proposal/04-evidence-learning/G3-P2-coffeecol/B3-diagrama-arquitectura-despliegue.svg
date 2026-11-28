@@ -10,7 +10,7 @@
 <text x="990" y="430" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">MySQL · TCP 3306 (Pool 20)</text>
 <rect x="40" y="90" width="360" height="330" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="40" y="90" width="360" height="32" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="220" y="111" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">NODO 1: PC AULA INSTRUCTOR (2 Sedes · LAN/WiFi)</text>
+<text x="220" y="111" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">NODO 1: PC GESTION TIENDA INSTRUCTOR (2 Sedes · LAN/WiFi)</text>
 <text x="52" y="142" font-size="11.2" fill="#1e293b">• Hardware existente del Centro (Excluido con justificación)</text>
 <text x="52" y="164" font-size="11.2" fill="#1e293b">• Conectado a Red de Sede Local Tienda CoffeeCol (192.168.10.0/24 y 192.168.20.0/24)</text>
 <text x="52" y="186" font-size="11.2" fill="#1e293b">• Componente Cliente: InterfazWebMVC (Vista Catálogo Interactivo y Carrito)</text>
@@ -20,7 +20,7 @@
 <text x="52" y="274" font-size="11.2" fill="#1e293b">• Rubro Presupuesto: Cap. 1 (TH-07) + Cap. 5 (Capacitación EC-09)</text>
 <rect x="40" y="470" width="360" height="350" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="40" y="470" width="360" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-<text x="220" y="491" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">NODO 2: RED WIFI 6 AULA + SMARTPHONES APRENDICES</text>
+<text x="220" y="491" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">NODO 2: RED WIFI 6 TOSTADURIA Y TIENDA + SMARTPHONES APRENDICES</text>
 <text x="52" y="522" font-size="11.2" fill="#1e293b">• Equipos: 4 Terminales POS / Puntos de Red WiFi 6 de Tostaduría y Tienda Dual-Band PoE (FT-HW-02)</text>
 <text x="52" y="544" font-size="11.2" fill="#1e293b">  (2 APs Sede 1 + 2 APs Sede 2) + 2 Switches PoE Gigabit</text>
 <text x="52" y="566" font-size="11.2" fill="#1e293b">• Usuarios: 120 usuarios totales / 30 concurrentes pico (Variante B)</text>

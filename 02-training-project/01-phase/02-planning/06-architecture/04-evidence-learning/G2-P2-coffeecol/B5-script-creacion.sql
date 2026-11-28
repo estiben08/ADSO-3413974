@@ -111,7 +111,7 @@ CREATE TABLE usuario_favorito (
         REFERENCES producto_cafe (id_producto) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_favorito_cliente FOREIGN KEY (id_cliente)
         REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE CASCADE,
-    CONSTRAINT ck_matricula_estado CHECK (nivel_preferencia IN ('FAVORITO_ACTIVO', 'ARCHIVADO', 'CANCELADO', 'TRASLADADO'))
+    CONSTRAINT ck_favorito_estado CHECK (nivel_preferencia IN ('FAVORITO_ACTIVO', 'ARCHIVADO', 'CANCELADO', 'TRASLADADO'))
 );
 
 -- 7. Tabla: pedido

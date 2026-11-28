@@ -14,7 +14,7 @@
 <text x="167" y="334" font-size="11" font-weight="bold" fill="#b45309">(1,N)</text>
 <line x1="870" y1="140" x2="1030" y2="140" stroke="#334155" stroke-width="2"/>
 <rect x="875" y="122" width="150" height="18" rx="3" fill="#ffffff" opacity="0.9"/>
-<text x="950" y="135" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">se_matricula (N:M)</text>
+<text x="950" y="135" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">marca_favorito (N:M)</text>
 <text x="878" y="134" font-size="11" font-weight="bold" fill="#b45309">(0,N)</text>
 <text x="992" y="134" font-size="11" font-weight="bold" fill="#b45309">(1,N)</text>
 <line x1="870" y1="200" x2="1030" y2="200" stroke="#334155" stroke-width="2"/>

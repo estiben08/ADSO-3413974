@@ -24,7 +24,7 @@ Se toma el **100 % de los 13 requisitos funcionales** especificados en el inform
 | **RF-08** | Validar en cada escaneo que la sesión esté activa, la firma HMAC y vigencia sean válidas, y la IP del cliente coincida con la red segura de sede de la plataforma CoffeeCol. | `CU-06 Validar precios en servidor, stock y token JWT` | *Must Have* |
 | **RF-09** | Impedir doble registro de compra y fidelización del mismo aprendiz en una misma sesión y auditar todo intento rechazado con su causal. | `CU-06 Validar precios en servidor, stock y token JWT` | *Must Have* |
 | **RF-10** | Registrar o ajustar manualmente compra y fidelización de puntos (Espresso / Plata / Oro) (aprendiz sin celular o falla de interfaz de pago/checkout) con motivo obligatorio. | `CU-07 Canjear recompensa o bono de puntos` | *Should Have* |
-| **RF-11** | Monitorear en tiempo real presentes, pendientes y rechazos, y cerrar la sesión asignando «Inasistente» a quienes no registraron ingreso. | `CU-08 Gestionar ciclo de pedidos y fidelización` | *Must Have* |
+| **RF-11** | Monitorear en tiempo real presentes, pendientes y rechazos, y cerrar la sesión asignando «Agotado» a quienes no registraron ingreso. | `CU-08 Gestionar ciclo de pedidos y fidelización` | *Must Have* |
 | **RF-12** | Consultar historial de compra y fidelización filtrando por ficha, aprendiz y fechas, y exportar en formato CSV y Excel (`.xlsx`). | `CU-09 Exportar reporte analítico de ventas y KPIs` | *Should Have* |
 | **RF-13** | Generar automáticamente alerta temprana de riesgo de quiebre de stock / abandono de compra cuando un cliente acumule 3 o más unidades críticas de inventario / alertas en una ficha. | `CU-10 Generar alerta de stock crítico y reabastecimiento` | *Could Have* |
 

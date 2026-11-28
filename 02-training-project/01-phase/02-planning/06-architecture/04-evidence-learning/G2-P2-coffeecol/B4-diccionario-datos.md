@@ -165,7 +165,7 @@ Registra de manera inmutable los eventos de seguridad, intentos de escaneo recha
 | `auditoria_seguridad` | `id_usuario` | `INTEGER` | n/a | `NULL`, `FK → usuario(id_usuario) ON DELETE SET NULL` | Usuario involucrado (nulo si el intento fue anónimo/fallido) |
 | `auditoria_seguridad` | `id_pedido` | `INTEGER` | n/a | `NULL`, `FK → pedido(id_pedido) ON DELETE SET NULL` | Sesión asociada al evento (si aplica) |
 | `auditoria_seguridad` | `fecha_hora_evento` | `DATETIME` | n/a | `NOT NULL` | Marca de tiempo exacta del evento |
-| `auditoria_seguridad` | `tipo_evento` | `VARCHAR` | `40` | `NOT NULL` | Categoría (`'LOGIN_OK'`, `'RECHAZO_SUBRED_IP'`, `'RECHAZO_Checkout/JWT_EXPIRADO'`, `'CANJE_PUNTOS_FIDELIZACION'`) |
+| `auditoria_seguridad` | `tipo_evento` | `VARCHAR` | `40` | `NOT NULL` | Categoría (`'LOGIN_OK'`, `'RECHAZO_PRECIO_ALTERADO'`, `'RECHAZO_JWT_EXPIRADO'`, `'CANJE_PUNTOS_FIDELIZACION'`) |
 | `auditoria_seguridad` | `ip_origen` | `VARCHAR` | `45` | `NOT NULL` | Dirección IPv4/IPv6 de origen de la petición |
 | `auditoria_seguridad` | `detalle_evento` | `VARCHAR` | `250` | `NOT NULL` | Descripción técnica o causal del evento registrado |
 | `auditoria_seguridad` | `resultado_operacion` | `VARCHAR` | `15` | `NOT NULL`, `CHECK (resultado_operacion IN ('EXITOSO', 'RECHAZADO', 'ALERTA'))` | Resultado de control del evento |

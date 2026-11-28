@@ -20,8 +20,8 @@
 
 ## 2. Cumplimiento de Todos los Elementos Exigidos por la Rúbrica (`Rubricas_G1.md` §5.1.d)
 
-1. **Al menos 6 entidades con identificadores, cardinalidad y participación:** Se modelan **8 entidades** (`USUARIO`, `PRODUCTO_CAFE`, `MATRICULA_PRODUCTO_CAFE`, `CATEGORIA_CAFE`, `PEDIDO`, `PEDIDO_ITEM`, `PUNTOS_HISTORIAL`, `ALERTA_INVENTARIO`), cada una con su identificador primario (`PK`) y atributos que soportan el 100 % de los requisitos de datos.
-2. **Al menos 1 relación `N:M` resuelta con entidad asociativa y atributos propios:** La relación muchos-a-muchos entre `USUARIO` (en rol aprendiz) y `PRODUCTO_CAFE` se resuelve mediante la **entidad asociativa `MATRICULA_PRODUCTO_CAFE`**, que posee llave primaria compuesta `(id_producto, id_cliente)` y **atributos propios del vínculo**: `fecha_vinculacion`, `nivel_preferencia`, `frecuencia_compra` y `observacion_academica`.
+1. **Al menos 6 entidades con identificadores, cardinalidad y participación:** Se modelan **8 entidades** (`USUARIO`, `PRODUCTO_CAFE`, `USUARIO_FAVORITO`, `CATEGORIA_CAFE`, `PEDIDO`, `PEDIDO_ITEM`, `PUNTOS_HISTORIAL`, `ALERTA_INVENTARIO`), cada una con su identificador primario (`PK`) y atributos que soportan el 100 % de los requisitos de datos.
+2. **Al menos 1 relación `N:M` resuelta con entidad asociativa y atributos propios:** La relación muchos-a-muchos entre `USUARIO` (en rol aprendiz) y `PRODUCTO_CAFE` se resuelve mediante la **entidad asociativa `USUARIO_FAVORITO`**, que posee llave primaria compuesta `(id_producto, id_cliente)` y **atributos propios del vínculo**: `fecha_vinculacion`, `nivel_preferencia`, `frecuencia_compra` y `observacion_academica`.
 3. **Al menos 1 entidad débil:** **`PEDIDO_ITEM`** es una **entidad débil por dependencia de existencia e identificación** respecto de la entidad fuerte `PEDIDO`: ningún pedido en checkout rotativo puede existir sin una sesión de compra y fidelización activa, y se identifica mediante su discriminador `numero_linea_item` combinado con `id_pedido`.
 4. **Al menos 1 relación recursiva:** La entidad **`USUARIO`** posee la relación recursiva unaria **`refiere_como_embajador` (`id_cliente_referente`)**, con cardinalidad `(0,1)` a `(0,N)` (participación parcial en ambos extremos): un cliente con condición de embajador de ficha puede acompañar/orientar a cero o muchos clientes compradores de su ficha, y un cliente puede tener asignado cero o un cliente embajador referente.
 
@@ -33,8 +33,8 @@
 erDiagram
   USUARIO ||--o{ USUARIO : "refiere_como_embajador (0,1 a 0,N recursiva)"
   USUARIO ||--o{ PRODUCTO_CAFE : "lidera_como_instructor (1,1 a 0,N)"
-  USUARIO ||--o{ MATRICULA_PRODUCTO_CAFE : "se_inscribe (1,1 a 0,N)"
-  PRODUCTO_CAFE ||--|{ MATRICULA_PRODUCTO_CAFE : "vincula_clientes compradores (1,1 a 1,N)"
+  USUARIO ||--o{ USUARIO_FAVORITO : "se_inscribe (1,1 a 0,N)"
+  PRODUCTO_CAFE ||--|{ USUARIO_FAVORITO : "vincula_clientes compradores (1,1 a 1,N)"
   CATEGORIA_CAFE ||--o{ PEDIDO : "aloja (1,1 a 0,N)"
   PRODUCTO_CAFE ||--o{ PEDIDO : "programa (1,1 a 0,N)"
   USUARIO ||--o{ PEDIDO : "apertura (1,1 a 0,N)"
@@ -67,7 +67,7 @@ erDiagram
     varchar estado_ficha
   }
 
-  MATRICULA_PRODUCTO_CAFE {
+  USUARIO_FAVORITO {
     int id_producto PK,FK "Entidad asociativa N:M"
     int id_cliente PK,FK "Entidad asociativa N:M"
     date fecha_vinculacion "Atributo propio"
@@ -135,7 +135,7 @@ erDiagram
 
 | # | Entidad A | Relación (Verbo) | Entidad B | Cardinalidad Máxima | Cardinalidad `(mín, máx)` en A → B | Participación en A y B |
 |---|---|---|---|---|---|---|
-| 1 | `USUARIO` (Cliente) | `se_matricula_en` → resuelta por **`MATRICULA_PRODUCTO_CAFE`** | `PRODUCTO_CAFE` | **`N:M` resuelta en dos `1:N`** | `USUARIO (1,1)` — `(0,N) MATRICULA_PRODUCTO_CAFE (1,N)` — `(1,1) PRODUCTO_CAFE` | Total en `MATRICULA_PRODUCTO_CAFE`; toda ficha activa tiene al menos 1 lista de favoritos `(1,N)`. |
+| 1 | `USUARIO` (Cliente) | `marca_favorito_en` → resuelta por **`USUARIO_FAVORITO`** | `PRODUCTO_CAFE` | **`N:M` resuelta en dos `1:N`** | `USUARIO (1,1)` — `(0,N) USUARIO_FAVORITO (1,N)` — `(1,1) PRODUCTO_CAFE` | Total en `USUARIO_FAVORITO`; toda ficha activa tiene al menos 1 lista de favoritos `(1,N)`. |
 | 2 | `PEDIDO` (Fuerte) | `genera` (Relación identificadora) | **`PEDIDO_ITEM` (Entidad Débil)** | **`1:N` identificadora** | `PEDIDO (1,1)` — `(1,N) PEDIDO_ITEM` | **Participación Total** en ambos lados: todo ítem de pedido y token JWT depende de una sesión `(1,1)` y toda sesión abierta genera al menos un ítem de pedido y token JWT `(1,N)`. |
 | 3 | `USUARIO` (Embajador) | **`refiere_como_embajador` (Recursiva)** | `USUARIO` (Cliente) | **`1:N` unaria recursiva** | `Embajador (0,1)` — `(0,N) Cliente orientado` | **Participación Parcial** en ambos roles: no todo usuario es embajador y un cliente puede tener 0 o 1 embajador. |
 | 4 | `PRODUCTO_CAFE` | `programa` | `PEDIDO` | `1:N` | `PRODUCTO_CAFE (1,1)` — `(0,N) PEDIDO` | Total en `PEDIDO` (toda sesión pertenece a una ficha); parcial en `PRODUCTO_CAFE` (una ficha recién creada puede tener 0 sesiones). |

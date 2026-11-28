@@ -24,7 +24,7 @@
 <text x="60" y="183" font-size="11" fill="#1e293b">Red: Red de Sede Tienda CoffeeCol 192.168.10.0/24</text>
 <text x="60" y="200" font-size="11" fill="#1e293b">Artefactos alojados:</text>
 <text x="60" y="217" font-size="11" fill="#1e293b">  • dashboard-monitoreo.html</text>
-<text x="60" y="234" font-size="11" fill="#1e293b">  • ui-proyeccion-qr.js (Rotación 30 s)</text>
+<text x="60" y="234" font-size="11" fill="#1e293b">  • ui-catalogo-carrito.js (Rotación 30 s)</text>
 <text x="60" y="251" font-size="11" fill="#1e293b">RNF: TLS 1.3 + IP referencia de la plataforma CoffeeCol</text>
 <rect x="50" y="460" width="330" height="230" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="50" y="460" width="330" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
@@ -33,7 +33,7 @@
 <text x="60" y="523" font-size="11" fill="#1e293b">Red: WiFi Tienda CoffeeCol 192.168.10.0/24 (x35)</text>
 <text x="60" y="540" font-size="11" fill="#1e293b">Artefactos alojados:</text>
 <text x="60" y="557" font-size="11" fill="#1e293b">  • ui-escaneo-movil.html (Mobile-First)</text>
-<text x="60" y="574" font-size="11" fill="#1e293b">  • scanner-qr.js (< 50 KB, sin APK)</text>
+<text x="60" y="574" font-size="11" fill="#1e293b">  • checkout-carrito.js (< 50 KB, sin APK)</text>
 <text x="60" y="591" font-size="11" fill="#1e293b">RNF-03: Responsivo >= 360px + Cámara HTTPS</text>
 <rect x="520" y="160" width="370" height="490" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
 <rect x="520" y="160" width="370" height="28" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
