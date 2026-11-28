@@ -1,0 +1,191 @@
+classDiagram
+  class Usuario {
+    <<abstract>>
+    #idUsuario: int
+    #tipoDocumento: str
+    #numeroDocumento: str
+    #nombreCompleto: str
+    #correoInstitucional: str
+    -passwordHash: str
+    #estadoUsuario: str
+    +autenticar(passwordPlano: str) bool
+    +esActivo() bool
+    +obtenerRol()* str
+  }
+
+  class Administrador {
+    -cargoCoordinacion: str
+    -dependenciaCentro: str
+    +obtenerRol() str
+    +autorizarCreacionFicha(codigo: str) bool
+  }
+
+  class GestorComercial {
+    -especialidadTecnica: str
+    -tipoVinculacion: str
+    +obtenerRol() str
+    +puedeAperturarFicha(idFicha: int) bool
+  }
+
+  class Cliente {
+    -etapaFormacion: str
+    -esVocero: bool
+    -idVoceroOrientador: Optional~int~
+    +obtenerRol() str
+    +solicitarMarcacionQR(token: str, ipOrigen: str) SolicitudEscaneo
+  }
+
+  class ProductoCafe {
+    -idFicha: int
+    -numeroFicha: str
+    -nombrePrograma: str
+    -jornada: str
+    -fechaInicio: date
+    -fechaFin: date
+    -estadoFicha: str
+    +estaVigente(fechaActual: date) bool
+    +contarClientes CompradoresActivos() int
+  }
+
+  class ProductoFavorito {
+    -idFicha: int
+    -idCliente: int
+    -fechaVinculacion: date
+    -estadoMatricula: str
+    +activarMatricula() void
+    +retirarCliente(motivo: str) void
+  }
+
+  class DireccionEnvio {
+    -idAmbiente: int
+    -codigoAmbiente: str
+    -nombreAmbiente: str
+    -capacidadCupos: int
+    -subredCidrAula: str
+    +perteneceASubred(ipCliente: str) bool
+  }
+
+  class Pedido {
+    -idSesion: int
+    -idFicha: int
+    -idGestorComercial: int
+    -idAmbiente: int
+    -fechaSesion: date
+    -horaApertura: time
+    -horaCierre: Optional~time~
+    -ipSubredAula: str
+    -estadoSesion: str
+    +activarSesion() void
+    +rotarTokenQR(secretoHmac: str) ItemPedido
+    +cerrarSesion(horaFin: time) int
+  }
+
+  class ItemPedido {
+    -idTokenQr: int
+    -idSesion: int
+    -numeroSecuencia: int
+    -tokenPayload: str
+    -firmaHmacSha256: str
+    -fechaHoraEmision: datetime
+    -fechaHoraExpiracion: datetime
+    -vigente: bool
+    +estaVigente(ahora: datetime) bool
+    +verificarFirma(secretoHmac: str) bool
+  }
+
+  class MovimientoPuntos {
+    -idRegistro: int
+    -idSesion: int
+    -idCliente: int
+    -fechaHoraMarcacion: datetime
+    -tipoMovimiento: str
+    -modalidadRegistro: str
+    -ipOrigenCliente: str
+    -motivoContingencia: Optional~str~
+    +marcarContingencia(motivo: str, idGestorComercial: int) void
+    +esPresente() bool
+  }
+
+  class AlertaInventario {
+    -idAlerta: int
+    -idFicha: int
+    -idCliente: int
+    -fechaGeneracion: date
+    -stockMinimoAlerta: int
+    -nivelRiesgo: str
+    -estadoAlerta: str
+    +superaUmbralCritico() bool
+    +registrarSeguimiento(nota: str) void
+  }
+
+  class IReglaValidacionPedido {
+    <<interface>>
+    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+  }
+
+  class ValidadorTokenSesionJWT {
+    -secretoServidor: str
+    -toleranciaSegundos: int
+    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+  }
+
+  class ValidadorPreciosServidor {
+    -mascaraPrefijo: int
+    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+  }
+
+  class ValidadorPuntosFidelizacion {
+    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+  }
+
+  class ServicioComercioCoffeeCol {
+    -reglasValidacion: List~IReglaValidacionPedido~
+    +aperturarSesion(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
+    +procesarEscaneoQR(solicitud: SolicitudEscaneo) MovimientoPuntos
+    +cerrarYConsolidarFallas(idSesion: int) List~AlertaInventario~
+  }
+
+  class IExportadorReporte {
+    <<interface>>
+    +exportar(registros: List~MovimientoPuntos~) bytes
+  }
+
+  class ExportadorCSV {
+    -delimitador: str
+    +exportar(registros: List~MovimientoPuntos~) bytes
+  }
+
+  class ExportadorExcel {
+    -incluirHojaAlertas: bool
+    +exportar(registros: List~MovimientoPuntos~) bytes
+  }
+
+  class FabricaExportadorReporte {
+    +crearExportador(formato: str) IExportadorReporte
+  }
+
+  Usuario <|-- Administrador
+  Usuario <|-- GestorComercial
+  Usuario <|-- Cliente
+
+  GestorComercial "1" --> "1..*" ProductoCafe : lidera
+  ProductoCafe "1" o-- "1..*" ProductoFavorito : agrupa
+  Cliente "1" --> "0..*" ProductoFavorito : posee
+  GestorComercial "1" --> "0..*" Pedido : dirige
+  ProductoCafe "1" --> "0..*" Pedido : desarrolla
+  DireccionEnvio "1" --> "0..*" Pedido : aloja
+
+  Pedido "1" *-- "1..*" ItemPedido : compone
+  Pedido "1" *-- "0..*" MovimientoPuntos : compone
+  Cliente "1" --> "0..*" MovimientoPuntos : registra
+  Cliente "1" --> "0..*" AlertaInventario : acumula
+  ProductoCafe "1" --> "0..*" AlertaInventario : reporta
+
+  ServicioComercioCoffeeCol "1" o-- "1..*" IReglaValidacionPedido : ejecuta estrategias
+  IReglaValidacionPedido <|.. ValidadorTokenSesionJWT
+  IReglaValidacionPedido <|.. ValidadorPreciosServidor
+  IReglaValidacionPedido <|.. ValidadorPuntosFidelizacion
+
+  FabricaExportadorReporte ..> IExportadorReporte : instancia
+  IExportadorReporte <|.. ExportadorCSV
+  IExportadorReporte <|.. ExportadorExcel
