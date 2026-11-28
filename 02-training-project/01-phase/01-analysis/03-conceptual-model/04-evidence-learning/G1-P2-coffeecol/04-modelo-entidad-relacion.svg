@@ -73,7 +73,7 @@
 <text x="1002" y="186" font-size="11.5" fill="#1e293b">   nombre_cafe_especial, jornada</text>
 <text x="1002" y="205" font-size="11.5" fill="#1e293b">   fecha_inicio, fecha_fin</text>
 <text x="1002" y="224" font-size="11.5" fill="#1e293b">FK id_gestor_lider</text>
-<text x="1002" y="243" font-size="11.5" fill="#1e293b">   estado_ficha</text>
+<text x="1002" y="243" font-size="11.5" fill="#1e293b">   estado_producto</text>
 <rect x="60" y="380" width="320" height="150" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="60" y="380" width="320" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="220" y="400" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">CATEGORIA_CAFE</text>

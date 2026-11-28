@@ -11,13 +11,13 @@ PRAGMA foreign_keys = ON;
 -- 1. Tabla: sede_tostaduria
 CREATE TABLE sede_tostaduria (
     id_sede       INTEGER      PRIMARY KEY,
-    codigo_centro   VARCHAR(15)  NOT NULL,
-    nombre_centro   VARCHAR(120) NOT NULL,
+    codigo_sede   VARCHAR(15)  NOT NULL,
+    nombre_sede   VARCHAR(120) NOT NULL,
     regional        VARCHAR(60)  NOT NULL,
     ciudad_sede     VARCHAR(60)  NOT NULL,
-    estado_centro   VARCHAR(15)  NOT NULL DEFAULT 'ACTIVO',
-    CONSTRAINT uk_centro_codigo UNIQUE (codigo_centro),
-    CONSTRAINT ck_centro_estado CHECK (estado_centro IN ('ACTIVO', 'INACTIVO'))
+    estado_sede   VARCHAR(15)  NOT NULL DEFAULT 'ACTIVO',
+    CONSTRAINT uk_sede_codigo UNIQUE (codigo_sede),
+    CONSTRAINT ck_sede_estado CHECK (estado_sede IN ('ACTIVO', 'INACTIVO'))
 );
 
 -- 2. Tabla: usuario (Incluye relación recursiva id_cliente_referente)
@@ -36,12 +36,12 @@ CREATE TABLE usuario (
     estado_usuario        VARCHAR(15)  NOT NULL DEFAULT 'ACTIVO',
     CONSTRAINT uk_usuario_documento UNIQUE (numero_documento),
     CONSTRAINT uk_usuario_correo UNIQUE (correo_institucional),
-    CONSTRAINT fk_usuario_centro FOREIGN KEY (id_sede)
+    CONSTRAINT fk_usuario_sede FOREIGN KEY (id_sede)
         REFERENCES sede_tostaduria (id_sede) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_usuario_embajador FOREIGN KEY (id_cliente_referente)
         REFERENCES usuario (id_usuario) ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT ck_usuario_tipo_doc CHECK (tipo_documento IN ('CC', 'TI', 'CE', 'PEP')),
-    CONSTRAINT ck_usuario_rol CHECK (rol_sistema IN ('ADMIN', 'INSTRUCTOR', 'APRENDIZ')),
+    CONSTRAINT ck_usuario_rol CHECK (rol_sistema IN ('ADMIN', 'GESTOR', 'CLIENTE')),
     CONSTRAINT ck_usuario_embajador CHECK (es_embajador IN (0, 1)),
     CONSTRAINT ck_usuario_estado CHECK (estado_usuario IN ('ACTIVO', 'INACTIVO', 'SUSPENDIDO'))
 );
@@ -69,11 +69,11 @@ CREATE TABLE categoria_cafe (
     meta_unidades_mes  INTEGER      NOT NULL,
     codigo_slug_categoria VARCHAR(32)  NOT NULL,
     estado_ambiente  VARCHAR(15)  NOT NULL DEFAULT 'DISPONIBLE',
-    CONSTRAINT uk_ambiente_codigo UNIQUE (codigo_categoria),
-    CONSTRAINT fk_ambiente_centro FOREIGN KEY (id_sede)
+    CONSTRAINT uk_categoria_codigo UNIQUE (codigo_categoria),
+    CONSTRAINT fk_categoria_sede FOREIGN KEY (id_sede)
         REFERENCES sede_tostaduria (id_sede) ON DELETE RESTRICT ON UPDATE CASCADE,
-    CONSTRAINT ck_ambiente_capacidad CHECK (meta_unidades_mes > 0 AND meta_unidades_mes <= 120),
-    CONSTRAINT ck_ambiente_estado CHECK (estado_ambiente IN ('DISPONIBLE', 'MANTENIMIENTO', 'INACTIVO'))
+    CONSTRAINT ck_categoria_meta CHECK (meta_unidades_mes > 0 AND meta_unidades_mes <= 120),
+    CONSTRAINT ck_categoria_estado CHECK (estado_ambiente IN ('DISPONIBLE', 'MANTENIMIENTO', 'INACTIVO'))
 );
 
 -- 5. Tabla: producto_cafe
@@ -84,19 +84,19 @@ CREATE TABLE producto_cafe (
     codigo_sku_cafe         VARCHAR(15)  NOT NULL,
     nombre_cafe_especial      VARCHAR(140) NOT NULL,
     tipo_tueste_grano      VARCHAR(30)  NOT NULL,
-    jornada              VARCHAR(20)  NOT NULL,
+    presentacion_gramos  VARCHAR(20)  NOT NULL,
     fecha_inicio         DATE         NOT NULL,
     fecha_fin            DATE         NOT NULL,
-    estado_ficha         VARCHAR(15)  NOT NULL DEFAULT 'EN_EJECUCION',
-    CONSTRAINT uk_ficha_numero UNIQUE (codigo_sku_cafe),
-    CONSTRAINT fk_ficha_centro FOREIGN KEY (id_sede)
+    estado_producto      VARCHAR(15)  NOT NULL DEFAULT 'DISPONIBLE',
+    CONSTRAINT uk_producto_sku UNIQUE (codigo_sku_cafe),
+    CONSTRAINT fk_producto_sede FOREIGN KEY (id_sede)
         REFERENCES sede_tostaduria (id_sede) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_producto_gestor FOREIGN KEY (id_gestor_lider)
         REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE CASCADE,
-    CONSTRAINT ck_ficha_nivel CHECK (tipo_tueste_grano IN ('TECNOLOGO', 'TECNICO', 'OPERARIO', 'COMPLEMENTARIA')),
-    CONSTRAINT ck_ficha_jornada CHECK (jornada IN ('MANANA', 'TARDE', 'NOCHE', 'MIXTA', 'FINES_SEMANA')),
+    CONSTRAINT ck_producto_tueste CHECK (tipo_tueste_grano IN ('CLARO', 'MEDIO', 'OSCURO', 'CAPSULAS', 'ORIGEN_ESPECIAL')),
+    CONSTRAINT ck_producto_presentacion CHECK (presentacion_gramos IN ('100G', '150G', '200G', '250G', '500G', '1000G', 'CAJA_X10')),
     CONSTRAINT ck_ficha_fechas CHECK (fecha_fin >= fecha_inicio),
-    CONSTRAINT ck_ficha_estado CHECK (estado_ficha IN ('EN_EJECUCION', 'FINALIZADA', 'CANCELADA'))
+    CONSTRAINT ck_producto_estado CHECK (estado_producto IN ('DISPONIBLE', 'AGOTADO', 'DESCONTINUADO'))
 );
 
 -- 6. Tabla: usuario_favorito (Tabla intermedia N:M con llave primaria compuesta)
@@ -105,7 +105,7 @@ CREATE TABLE usuario_favorito (
     id_cliente            INTEGER      NOT NULL,
     fecha_vinculacion      DATE         NOT NULL,
     nivel_preferencia       VARCHAR(20)  NOT NULL DEFAULT 'FAVORITO_ACTIVO',
-    observacion_academica  VARCHAR(200) NULL,
+    nota_preferencia  VARCHAR(200) NULL,
     CONSTRAINT pk_usuario_favorito PRIMARY KEY (id_producto, id_cliente),
     CONSTRAINT fk_usuario_favorito FOREIGN KEY (id_producto)
         REFERENCES producto_cafe (id_producto) ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -210,7 +210,7 @@ CREATE TABLE auditoria_seguridad (
 );
 
 -- Índices de rendimiento para RNF-01 (p95 <= 1,5 s con 35 clientes compradores simultáneos)
-CREATE INDEX idx_sesion_ficha_fecha ON pedido (id_producto, fecha_pedido);
+CREATE INDEX idx_pedido_producto_fecha ON pedido (id_producto, fecha_pedido);
 CREATE INDEX idx_token_sesion_vigente ON pedido_item (id_pedido, vigente);
 CREATE INDEX idx_puntos_cliente ON puntos_historial (id_cliente, tipo_movimiento);
 
@@ -222,9 +222,9 @@ INSERT INTO sede_tostaduria VALUES (1, '9527', 'SEDE PRINCIPAL TOSTADURIA Y TIEN
 
 INSERT INTO usuario VALUES
 (1, 1, 'CC', '10000001', 'Administrador General CoffeeCol', 'admin@tanticocafe.co', '$2b$12$SalHashSeguraAdmin952700000000000000000000000000', 'ADMIN', 'Administracion Educativa', 0, NULL, 'ACTIVO'),
-(2, 1, 'CC', '10000002', 'GestorComercial Lider ADSO', 'gestor@tanticocafe.co', '$2b$12$SalHashSeguraInst9527000000000000000000000000000', 'INSTRUCTOR', 'Ingenieria de Software', 0, NULL, 'ACTIVO'),
-(3, 1, 'TI', '10000003', 'Cliente Cliente Embajador Oro', 'embajador@tanticocafe.co', '$2b$12$SalHashSeguraApr19527000000000000000000000000000', 'APRENDIZ', 'ADSO', 1, NULL, 'ACTIVO'),
-(4, 1, 'CC', '10000004', 'Cliente Integrante Dos', 'cliente2@tanticocafe.co', '$2b$12$SalHashSeguraApr29527000000000000000000000000000', 'APRENDIZ', 'ADSO', 0, 3, 'ACTIVO');
+(2, 1, 'CC', '10000002', 'Gestor Comercial Tantico Cafe', 'gestor@tanticocafe.co', '$2b$12$SalHashSeguraInst9527000000000000000000000000000', 'GESTOR', 'Ingenieria de Software', 0, NULL, 'ACTIVO'),
+(3, 1, 'TI', '10000003', 'Cliente Embajador Nivel Oro', 'embajador@tanticocafe.co', '$2b$12$SalHashSeguraApr19527000000000000000000000000000', 'CLIENTE', 'ADSO', 1, NULL, 'ACTIVO'),
+(4, 1, 'CC', '10000004', 'Cliente Registrado Nivel Plata', 'cliente2@tanticocafe.co', '$2b$12$SalHashSeguraApr29527000000000000000000000000000', 'CLIENTE', 'ADSO', 0, 3, 'ACTIVO');
 
 INSERT INTO telefono_usuario VALUES
 (1, 3, '3105550101', 'MOVIL', 1),
@@ -232,28 +232,28 @@ INSERT INTO telefono_usuario VALUES
 (3, 4, '3158880202', 'MOVIL', 1);
 
 INSERT INTO categoria_cafe VALUES
-(1, 1, 'CAT-ORIGEN-HUILA', 'Categoría Café de Origen Especial del Huila', 35, '192.168.10.0/24', 'DISPONIBLE');
+(1, 1, 'CAT-ORIGEN-HUILA', 'Categoría Café de Origen Especial del Huila', 35, 'ENVIO_NACIONAL_HUILA', 'DISPONIBLE');
 
 INSERT INTO producto_cafe VALUES
-(1, 1, 2, '3413974', 'GEISHA HUILA WASHED 250G - TANTICO CAFE', 'TECNOLOGO', 'MANANA', '2026-02-09', '2028-05-08', 'EN_EJECUCION');
+(1, 1, 2, '3413974', 'GEISHA HUILA WASHED 250G - TANTICO CAFE', 'ORIGEN_ESPECIAL', '250G', '2026-02-09', '2028-05-08', 'DISPONIBLE');
 
 INSERT INTO usuario_favorito VALUES
 (1, 3, '2026-02-09', 'FAVORITO_ACTIVO', 'Cliente embajador nivel Oro de CoffeeCol'),
 (1, 4, '2026-02-09', 'FAVORITO_ACTIVO', 'Referido por cliente embajador id_usuario=3');
 
 INSERT INTO pedido VALUES
-(1, 1, 2, 1, '2026-11-27', '07:05:00', '09:00:00', '192.168.10.0/24', 'CERRADA');
+(1, 1, 2, 1, '2026-11-27', '07:05:00', '09:00:00', 'ENVIO_NACIONAL_HUILA', 'CERRADA');
 
 INSERT INTO pedido_item VALUES
 (1, 1, 1, 'ITEM-PED1-GEISHA-250G', 'a8f5f167f44f4964e6c998dee827110c8b7f4b2a9d1e0c3f5a6b7c8d9e0f1a2b', '2026-11-27 07:05:00', '2026-11-27 07:05:30', 0);
 
 INSERT INTO puntos_historial VALUES
-(1, 1, 3, '2026-11-27 07:05:14', 'ACUMULADO', 'COMPRA_WEB', '192.168.10.45', NULL),
-(2, 1, 4, '2026-11-27 07:08:10', 'CANJEADO', 'CANJE_PUNTOS', '192.168.10.10', 'Cliente en línea con bateria agotada');
+(1, 1, 3, '2026-11-27 07:05:14', 'ACUMULADO', 'COMPRA_WEB', '181.54.22.10', NULL),
+(2, 1, 4, '2026-11-27 07:08:10', 'CANJEADO', 'CANJE_PUNTOS', '181.54.22.15', 'Canje de 300 puntos por 10% descuento en pedido');
 
 INSERT INTO alerta_inventario VALUES
 (1, 1, 4, '2026-11-27', 3, 'PREVENTIVO', 'Acumula 3 unidades críticas de inventario / alertas en el trimestre; citacion preventiva', 'ABIERTA');
 
 INSERT INTO auditoria_seguridad VALUES
-(1, 3, 1, '2026-11-27 07:05:14', 'CHECKOUT_PEDIDO_EXITOSO', '192.168.10.45', 'Precios reales en servidor y token JWT verificados', 'EXITOSO'),
-(2, 2, 1, '2026-11-27 07:08:10', 'CANJE_PUNTOS_FIDELIZACION', '192.168.10.10', 'Canje de puntos aplicado en pedido confirmado', 'ALERTA');
+(1, 3, 1, '2026-11-27 07:05:14', 'CHECKOUT_PEDIDO_EXITOSO', '181.54.22.10', 'Precios reales en servidor y token JWT verificados', 'EXITOSO'),
+(2, 2, 1, '2026-11-27 07:08:10', 'CANJE_PUNTOS_FIDELIZACION', '181.54.22.15', 'Canje de puntos aplicado en pedido confirmado', 'ALERTA');

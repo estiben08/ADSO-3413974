@@ -18,7 +18,7 @@ Ruta de entrega en el fork:
 |---|---|---|
 | Diagnóstico del problema, técnicas de levantamiento y exigencias funcionales iniciales (`EF-01` a `EF-06`) | `03-execute/14-week/02-optional-activity/CoffeeCol_Normativa.docx` | Individual (`@estiben08`) |
 | Especificación unificada del flujo de registro por Checkout/JWT dinámico, importación de clientes compradores y control antifraude por IP | `03-execute/14-week/02-optional-activity/CoffeeCol_Presentacion.pptx` | En equipo / consolidado en mi fork |
-| Descripción general, objetivos y alcance del Plataforma E-Commerce CoffeeCol / Tantico Café Zero-Trust (rotación 30 s y HMAC) | `03-execute/14-week/02-optional-activity/CoffeeCol_Normativa.docx`, `02_Objetivos.txt` y `03_Alcance.txt` | Individual (`@estiben08`) |
+| Descripción general, objetivos y alcance del Plataforma E-Commerce CoffeeCol / Tantico Café Transaccional Antifraude (cálculo de envío y puntos y HMAC) | `03-execute/14-week/02-optional-activity/CoffeeCol_Normativa.docx`, `02_Objetivos.txt` y `03_Alcance.txt` | Individual (`@estiben08`) |
 | Documento SRS e ingeniería inversa del proyecto (`RF-01` a `RF-05`, `RNF-01` a `RNF-03`, reglas `RN01`–`RN04` y casos `CU-01`, `CU-02`) | `03-execute/14-week/02-optional-activity/CoffeeCol_Normativa.docx (junto con SRS_CoffeeCol_TanticoCafe.docx y coffeecol.sql)` | Individual (`@estiben08`) |
 
 ## 3. Qué ajusté

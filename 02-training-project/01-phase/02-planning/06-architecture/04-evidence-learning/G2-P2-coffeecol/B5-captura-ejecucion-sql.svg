@@ -7,7 +7,7 @@
 <text x="720" y="99" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Terminal Log · Ejecución Real de B5-script-creacion.sql (Motor Relacional SQL · Código de Salida: 0)</text>
 <text x="50" y="126" font-size="11" fill="#1e293b">$ sqlite3 coffeecol_verificacion.db < B5-script-creacion.sql</text>
 <text x="50" y="143" font-size="11" fill="#1e293b">[OK] PRAGMA foreign_keys = ON;</text>
-<text x="50" y="160" font-size="11" fill="#1e293b">[OK] CREATE TABLE sede_tostaduria      (PK id_sede, UK codigo_centro, CK estado_centro)</text>
+<text x="50" y="160" font-size="11" fill="#1e293b">[OK] CREATE TABLE sede_tostaduria      (PK id_sede, UK codigo_sede, CK estado_sede)</text>
 <text x="50" y="177" font-size="11" fill="#1e293b">[OK] CREATE TABLE usuario               (PK id_usuario, FK id_sede ON DELETE RESTRICT, FK recursiva id_cliente_referente ON DELETE SET NULL, 4 CHECKs)</text>
 <text x="50" y="194" font-size="11" fill="#1e293b">[OK] CREATE TABLE telefono_usuario      (PK id_telefono, FK id_usuario ON DELETE CASCADE, UK compuesta, 2 CHECKs)</text>
 <text x="50" y="211" font-size="11" fill="#1e293b">[OK] CREATE TABLE categoria_cafe    (PK id_categoria, FK id_sede ON DELETE RESTRICT, UK codigo_categoria, 2 CHECKs)</text>
@@ -23,7 +23,7 @@
 <text x="50" y="381" font-size="11" fill="#1e293b">• Total Tablas Creadas: 11 de 11 (100 % coincidencia con Diccionario de Datos B4 y Modelo Lógico B2)</text>
 <text x="50" y="398" font-size="11" fill="#1e293b">• Total Llaves Foráneas con ON DELETE / ON UPDATE: 14 FKs   |   • Total Restricciones CHECK: 18 CHECKs</text>
 <text x="50" y="415" font-size="11" fill="#1e293b">• Prueba de Integridad JOIN (puntos_historial -> sesion -> ficha -> ambiente -> usuario):</text>
-<text x="50" y="432" font-size="11" fill="#1e293b">  1) Ficha 3413974 | CAT-ORIGEN-HUILA | Cliente Cliente Embajador Oro    | ACUMULADO     | COMPRA_WEB          | 192.168.10.45</text>
-<text x="50" y="449" font-size="11" fill="#1e293b">  2) Ficha 3413974 | CAT-ORIGEN-HUILA | Cliente Integrante Dos  | CANJEADO | CANJE_PUNTOS | 192.168.10.10</text>
+<text x="50" y="432" font-size="11" fill="#1e293b">  1) SKU-3413974 | CAT-ORIGEN-HUILA | Cliente Embajador Nivel Oro    | ACUMULADO     | COMPRA_WEB          | Neiva - Huila</text>
+<text x="50" y="449" font-size="11" fill="#1e293b">  2) SKU-3413974 | CAT-ORIGEN-HUILA | Cliente Registrado Plata  | CANJEADO | CANJE_PUNTOS | El Pital - Huila</text>
 <text x="50" y="466" font-size="11" fill="#1e293b">RESULTADO: 0 ERRORES (EJECUCIÓN 100 % EXITOSA)</text>
 </svg>

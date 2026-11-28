@@ -18,9 +18,9 @@ Para evitar cifras arbitrarias, el esfuerzo de talento humano se estimó mediant
 | **TH-02** | Diseño arquitectónico 3 capas, patrones GoF y modelo lógico 3FN (`G2`) | 22 h | 26 h | 36 h | **27,0 h** | `$55.000` | `$1.485.000` |
 | **TH-03** | Construcción y pruebas de Base de Datos MySQL 8.0 (11 tablas, índices, pool) | 16 h | 20 h | 30 h | **21,0 h** | `$55.000` | `$1.155.000` |
 | **TH-04** | Desarrollo Componente Autenticación RBAC, hash `bcrypt` y Ley 1581 (`CU-01`, `CU-02`) | 24 h | 28 h | 38 h | **29,0 h** | `$55.000` | `$1.595.000` |
-| **TH-05** | Desarrollo Motor de Checkout y Puntos Dinámico 30 s y firma criptográfica `HMAC-SHA256` (`CU-03`, `CU-04`) | 26 h | 30 h | 40 h | **31,0 h** | `$55.000` | `$1.705.000` |
-| **TH-06** | Desarrollo Validador Zero-Trust Red de Sede IP, Unicidad y Reserva / Canje (`CU-05` a `CU-07`) | 28 h | 32 h | 42 h | **33,0 h** | `$55.000` | `$1.815.000` |
-| **TH-07** | Desarrollo Vistas Responsivas *Mobile-First*, Proyección Tienda CoffeeCol y Monitoreo AJAX (`CU-08`) | 26 h | 30 h | 40 h | **31,0 h** | `$55.000` | `$1.705.000` |
+| **TH-05** | Desarrollo Motor de Checkout y Puntos Dinámico tiempo real y firma criptográfica `HMAC-SHA256` (`CU-03`, `CU-04`) | 26 h | 30 h | 40 h | **31,0 h** | `$55.000` | `$1.705.000` |
+| **TH-06** | Desarrollo Validador Transaccional Antifraude Red de Sede IP, Unicidad y Reserva / Canje (`CU-05` a `CU-07`) | 28 h | 32 h | 42 h | **33,0 h** | `$55.000` | `$1.815.000` |
+| **TH-07** | Desarrollo Vistas Responsivas *Mobile-First*, Visualización Tienda CoffeeCol y Monitoreo AJAX (`CU-08`) | 26 h | 30 h | 40 h | **31,0 h** | `$55.000` | `$1.705.000` |
 | **TH-08** | Desarrollo Exportador Streaming CSV/Excel y Motor de Alertas Quiebre de Stock (`CU-09`, `CU-10`) | 20 h | 24 h | 34 h | **25,0 h** | `$55.000` | `$1.375.000` |
 | **TH-09** | Aprovisionamiento Linux/Nginx/Gunicorn TLS 1.3, Scripts Backup y Redes 2 Sedes | 18 h | 22 h | 32 h | **23,0 h** | `$55.000` | `$1.265.000` |
 | **TH-10** | Pruebas integrales de carga (30 concurrentes), seguridad, documentación y capacitación | 20 h | 24 h | 34 h | **25,0 h** | `$55.000` | `$1.375.000` |

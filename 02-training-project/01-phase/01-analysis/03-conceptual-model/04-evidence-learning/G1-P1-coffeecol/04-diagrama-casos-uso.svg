@@ -138,7 +138,7 @@
   <!-- <<extend>> Arrows (Extending -> Base) -->
   <line x1="772" y1="585" x2="635" y2="618" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
   <text x="705" y="575" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
-  <text x="708" y="590" font-size="10.5" fill="#78350f" text-anchor="middle">[aprendiz sin celular / falla interfaz de pago/checkout]</text>
+  <text x="708" y="590" font-size="10.5" fill="#78350f" text-anchor="middle">[cliente con >= 300 pts o mes cumpleanos]</text>
 
   <line x1="772" y1="705" x2="635" y2="655" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-ext)"/>
   <text x="705" y="698" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>

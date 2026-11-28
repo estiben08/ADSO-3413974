@@ -24,25 +24,25 @@ Almacena las sedes o centros regionales del SENA donde operan los ambientes y la
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `sede_tostaduria` | `id_sede` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Entero positivo identificador único del centro |
-| `sede_tostaduria` | `codigo_centro` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_centro_codigo`) | Código institucional SENA del centro (ej. `'9527'`) |
-| `sede_tostaduria` | `nombre_centro` | `VARCHAR` | `120` | `NOT NULL` | Denominación oficial del centro de formación |
+| `sede_tostaduria` | `codigo_sede` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_sede_codigo`) | Código institucional SENA del centro (ej. `'9527'`) |
+| `sede_tostaduria` | `nombre_sede` | `VARCHAR` | `120` | `NOT NULL` | Denominación oficial de la sede o tostaduría de CoffeeCol (Neiva / Pitalito) |
 | `sede_tostaduria` | `regional` | `VARCHAR` | `60` | `NOT NULL` | Regional SENA a la que pertenece (ej. `'41 - REGIONAL HUILA'`) |
 | `sede_tostaduria` | `ciudad_sede` | `VARCHAR` | `60` | `NOT NULL` | Municipio sede del centro (ej. `'NEIVA'`) |
-| `sede_tostaduria` | `estado_centro` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVO'`, `CHECK (estado_centro IN ('ACTIVO', 'INACTIVO'))` | Estado operativo del centro |
+| `sede_tostaduria` | `estado_sede` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVO'`, `CHECK (estado_sede IN ('ACTIVO', 'INACTIVO'))` | Estado operativo del centro |
 
 ### Tabla 2: `usuario`
-Almacena las personas vinculadas al sistema (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`) con soporte de relación recursiva de cliente embajador referente.
+Almacena las personas vinculadas al sistema (`ADMIN`, `GESTOR`, `CLIENTE`) con soporte de relación recursiva de cliente embajador referente.
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `usuario` | `id_usuario` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Entero positivo identificador único del usuario |
-| `usuario` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Centro de formación al que está adscrito |
+| `usuario` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Sede principal de CoffeeCol a la que está asociado el usuario |
 | `usuario` | `tipo_documento` | `VARCHAR` | `5` | `NOT NULL`, `CHECK (tipo_documento IN ('CC', 'TI', 'CE', 'PEP'))` | Tipo de documento de identidad válido en Colombia |
 | `usuario` | `numero_documento` | `VARCHAR` | `20` | `NOT NULL`, `UNIQUE` (`uk_usuario_documento`) | Número de documento sin espacios ni puntos |
 | `usuario` | `nombre_completo` | `VARCHAR` | `120` | `NOT NULL` | Nombres y apellidos completos de la persona |
 | `usuario` | `correo_institucional` | `VARCHAR` | `120` | `NOT NULL`, `UNIQUE` (`uk_usuario_correo`) | Correo institucional o registrado para notificaciones |
 | `usuario` | `password_hash` | `VARCHAR` | `255` | `NOT NULL` | Hash criptográfico con sal (`bcrypt` / `Argon2id`); nunca texto plano |
-| `usuario` | `rol_sistema` | `VARCHAR` | `15` | `NOT NULL`, `CHECK (rol_sistema IN ('ADMIN', 'INSTRUCTOR', 'APRENDIZ'))` | Rol principal de autorización en el sistema |
+| `usuario` | `rol_sistema` | `VARCHAR` | `15` | `NOT NULL`, `CHECK (rol_sistema IN ('ADMIN', 'GESTOR', 'CLIENTE'))` | Rol principal de autorización en el sistema |
 | `usuario` | `area_comercial` | `VARCHAR` | `80` | `NULL` | Área técnica del gestor comercial o programa del cliente |
 | `usuario` | `es_embajador` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 0`, `CHECK (es_embajador IN (0, 1))` | Indicador booleano (`1` = embajador de ficha, `0` = no) |
 | `usuario` | `id_cliente_referente` | `INTEGER` | n/a | `NULL`, `FK → usuario(id_usuario) ON DELETE SET NULL` | Relación recursiva hacia el cliente embajador que lo orienta |
@@ -60,52 +60,52 @@ Resuelve en 1FN el atributo multivaluado de teléfonos de contacto de un usuario
 | `telefono_usuario` | `es_principal` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (es_principal IN (0, 1))` | `1` si es el número principal, `0` si es secundario |
 
 ### Tabla 4: `categoria_cafe`
-Almacena las tienda CoffeeCols o laboratorios físicos y su rango de tarifa y precios en servidor local autorizada para validación Zero-Trust (`RF-08`).
+Almacena las tienda CoffeeCols o laboratorios físicos y su rango de tarifa y precios en servidor local autorizada para validación Transaccional Antifraude (`RF-08`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `categoria_cafe` | `id_categoria` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único del categoría de café de especialidad |
-| `categoria_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Centro de formación donde se ubica el ambiente |
-| `categoria_cafe` | `codigo_categoria` | `VARCHAR` | `20` | `NOT NULL`, `UNIQUE` (`uk_ambiente_codigo`) | Código físico del salón o laboratorio (ej. `'CAT-ORIGEN-HUILA'`) |
-| `categoria_cafe` | `nombre_categoria` | `VARCHAR` | `100` | `NOT NULL` | Nombre descriptivo del laboratorio o tienda CoffeeCol |
-| `categoria_cafe` | `meta_unidades_mes` | `INTEGER` | n/a | `NOT NULL`, `CHECK (meta_unidades_mes > 0 AND meta_unidades_mes <= 120)` | Cupo máximo de clientes compradores permitido en el salón |
-| `categoria_cafe` | `codigo_slug_categoria` | `VARCHAR` | `32` | `NOT NULL` | Red de Sede IPv4 en notación CIDR del WiFi de la plataforma CoffeeCol (ej. `'192.168.10.0/24'`) |
+| `categoria_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Sede de tostaduría que administra y despacha la categoría de café |
+| `categoria_cafe` | `codigo_categoria` | `VARCHAR` | `20` | `NOT NULL`, `UNIQUE` (`uk_categoria_codigo`) | Código identificador único de la categoría de café (ej. 'CAT-ORIGEN-HUILA') (ej. `'CAT-ORIGEN-HUILA'`) |
+| `categoria_cafe` | `nombre_categoria` | `VARCHAR` | `100` | `NOT NULL` | Nombre comercial de la categoría de café en la tienda |
+| `categoria_cafe` | `meta_unidades_mes` | `INTEGER` | n/a | `NOT NULL`, `CHECK (meta_unidades_mes > 0 AND meta_unidades_mes <= 120)` | Meta o capacidad mensual de unidades en vitrina para la categoría |
+| `categoria_cafe` | `codigo_slug_categoria` | `VARCHAR` | `32` | `NOT NULL` | Slug de enrutamiento y política de envío aplicable a la categoría (ej. `'ENVIO_NACIONAL_HUILA'`) |
 | `categoria_cafe` | `estado_ambiente` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'DISPONIBLE'`, `CHECK (estado_ambiente IN ('DISPONIBLE', 'MANTENIMIENTO', 'INACTIVO'))` | Disponibilidad operativa del ambiente |
 
 ### Tabla 5: `producto_cafe`
-Almacena los grupos o fichas académicas de formación titulada (`RF-02`).
+Almacena el catálogo de cafés colombianos de especialidad con su categoría, tipo de tueste, presentación y estado (`RF-02`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `producto_cafe` | `id_producto` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador interno de la ficha |
-| `producto_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Centro de formación que oferta la ficha |
+| `producto_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Sede de tostaduría donde se procesa y almacena el lote de café |
 | `producto_cafe` | `id_gestor_lider` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | GestorComercial líder o embajador técnico asignado a la ficha |
-| `producto_cafe` | `codigo_sku_cafe` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_ficha_numero`) | Código oficial en ERP / Catálogo Cafetero (ej. `'3413974'`) |
-| `producto_cafe` | `nombre_cafe_especial` | `VARCHAR` | `140` | `NOT NULL` | Nombre del programa (ej. `'GEISHA HUILA WASHED 250G - TANTICO CAFE'`) |
-| `producto_cafe` | `tipo_tueste_grano` | `VARCHAR` | `30` | `NOT NULL`, `CHECK (tipo_tueste_grano IN ('TECNOLOGO', 'TECNICO', 'OPERARIO', 'COMPLEMENTARIA'))` | Nivel de formación titulada o complementaria |
-| `producto_cafe` | `jornada` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (jornada IN ('MANANA', 'TARDE', 'NOCHE', 'MIXTA', 'FINES_SEMANA'))` | Jornada académica programada |
+| `producto_cafe` | `codigo_sku_cafe` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_producto_sku`) | Código SKU único del producto de café en el catálogo |
+| `producto_cafe` | `nombre_cafe_especial` | `VARCHAR` | `140` | `NOT NULL` | Nombre comercial del café de especialidad (ej. `'GEISHA HUILA WASHED 250G'`) |
+| `producto_cafe` | `tipo_tueste_grano` | `VARCHAR` | `30` | `NOT NULL`, `CHECK (tipo_tueste_grano IN ('ORIGEN_ESPECIAL', 'TECNICO', 'OPERARIO', 'COMPLEMENTARIA'))` | Clasificación de tueste o formato (`CLARO`, `MEDIO`, `OSCURO`, `CAPSULAS`, `ORIGEN_ESPECIAL`) |
+| `producto_cafe` | `jornada` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (jornada IN ('250G', 'TARDE', 'NOCHE', 'MIXTA', 'FINES_SEMANA'))` | Presentación comercial en gramos o unidades (`100G`, `250G`, `500G`, `CAJA_X10`) |
 | `producto_cafe` | `fecha_inicio` | `DATE` | n/a | `NOT NULL` | Fecha de inicio de la etapa comercial (`AAAA-MM-DD`) |
 | `producto_cafe` | `fecha_fin` | `DATE` | n/a | `NOT NULL`, `CHECK (fecha_fin >= fecha_inicio)` | Fecha de finalización prevista de la ficha |
-| `producto_cafe` | `estado_ficha` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'EN_EJECUCION'`, `CHECK (estado_ficha IN ('EN_EJECUCION', 'FINALIZADA', 'CANCELADA'))` | Estado académico del grupo |
+| `producto_cafe` | `estado_producto` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'DISPONIBLE'`, `CHECK (estado_producto IN ('DISPONIBLE', 'FINALIZADA', 'CANCELADA'))` | Estado comercial del producto en catálogo (`DISPONIBLE`, `AGOTADO`, `DESCONTINUADO`) |
 
 ### Tabla 6: `usuario_favorito`
-Tabla intermedia asociativa que resuelve la relación `N:M` entre `producto_cafe` y `usuario` (aprendiz) (`RF-03`).
+Tabla intermedia asociativa que resuelve la relación `N:M` entre `producto_cafe` y `usuario` (cliente registrado) (`RF-03`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
-| `usuario_favorito` | `id_producto` | `INTEGER` | n/a | `PRIMARY KEY (compuesta)`, `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha en la que se inscribe el aprendiz |
+| `usuario_favorito` | `id_producto` | `INTEGER` | n/a | `PRIMARY KEY (compuesta)`, `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha en la que se inscribe el cliente registrado |
 | `usuario_favorito` | `id_cliente` | `INTEGER` | n/a | `PRIMARY KEY (compuesta)`, `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | Cliente inscrito en la ficha |
 | `usuario_favorito` | `fecha_vinculacion` | `DATE` | n/a | `NOT NULL` | Fecha oficial de lista de favoritos del cliente en la ficha |
 | `usuario_favorito` | `nivel_preferencia` | `VARCHAR` | `20` | `NOT NULL`, `DEFAULT 'FAVORITO_ACTIVO'`, `CHECK (nivel_preferencia IN ('FAVORITO_ACTIVO', 'ARCHIVADO', 'CANCELADO', 'TRASLADADO'))` | Estado académico del cliente dentro de la ficha |
-| `usuario_favorito` | `observacion_academica` | `VARCHAR` | `200` | `NULL` | Nota opcional sobre traslado o novedad de lista de favoritos |
+| `usuario_favorito` | `nota_preferencia` | `VARCHAR` | `200` | `NULL` | Nota opcional sobre traslado o novedad de lista de favoritos |
 
 ### Tabla 7: `pedido`
-Representa cada jornada de compra y fidelización de café de especialidad abierta por un instructor en un ambiente para una ficha (`RF-04`, `RF-11`).
+Representa cada jornada de compra y fidelización de café de especialidad abierta por un gestor comercial en un ambiente para una ficha (`RF-04`, `RF-11`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `pedido` | `id_pedido` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único de la sesión de compra y fidelización |
-| `pedido` | `id_producto` | `INTEGER` | n/a | `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha académica convocada a la sesión |
+| `pedido` | `id_producto` | `INTEGER` | n/a | `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Producto de café principal asociado a la orden de compra |
 | `pedido` | `id_gestor` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | GestorComercial que apertura y dirige la sesión |
 | `pedido` | `id_categoria` | `INTEGER` | n/a | `NOT NULL`, `FK → categoria_cafe(id_categoria) ON DELETE RESTRICT` | Ambiente físico donde se desarrolla la clase |
 | `pedido` | `fecha_pedido` | `DATE` | n/a | `NOT NULL` | Fecha calendario de la sesión (`AAAA-MM-DD`) |
@@ -115,21 +115,21 @@ Representa cada jornada de compra y fidelización de café de especialidad abier
 | `pedido` | `estado_pedido` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVA'`, `CHECK (estado_pedido IN ('ACTIVA', 'CERRADA', 'EXPIRADA'))` | Estado operativo de la ventana de compra y fidelización (`RN-03`) |
 
 ### Tabla 8: `pedido_item`
-Almacena las secuencias de pedidos en línea con recálculo de precios en servidor y puntos firmados con `HMAC-SHA256` que rotan cada 30 segundos durante una sesión (`RF-05`, `RF-06`).
+Almacena las secuencias de pedidos en línea con recálculo de precios en servidor y puntos firmados con `HMAC-SHA256` que registran cada línea de café con su precio real verificado durante una sesión (`RF-05`, `RF-06`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `pedido_item` | `id_pedido_item` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador técnico del registro de ítem de pedido y token JWT |
 | `pedido_item` | `id_pedido` | `INTEGER` | n/a | `NOT NULL`, `FK → pedido(id_pedido) ON DELETE CASCADE` | Sesión propietaria del token (dependencia de entidad débil) |
-| `pedido_item` | `numero_linea` | `INTEGER` | n/a | `NOT NULL`, `CHECK (numero_linea >= 1)`, `UNIQUE (id_pedido, numero_linea)` | Consecutivo de rotación cada 30 segundos (`1, 2, 3...`) |
+| `pedido_item` | `numero_linea` | `INTEGER` | n/a | `NOT NULL`, `CHECK (numero_linea >= 1)`, `UNIQUE (id_pedido, numero_linea)` | Número consecutivo de línea o ítem dentro del pedido (`1, 2, 3...`) |
 | `pedido_item` | `codigo_item_sku` | `VARCHAR` | `160` | `NOT NULL`, `UNIQUE` (`uk_codigo_item_sku`) | Cadena codificada en el Checkout/JWT (`sesion + secuencia + timestamp`) |
 | `pedido_item` | `hash_verificacion_precio` | `VARCHAR` | `64` | `NOT NULL` | Firma hexadecimal de 64 caracteres `HMAC-SHA256` (`RNF-02`) |
 | `pedido_item` | `fecha_hora_emision` | `DATETIME` | n/a | `NOT NULL` | Marca temporal exacta de generación del pedido en checkout |
-| `pedido_item` | `fecha_hora_expiracion` | `DATETIME` | n/a | `NOT NULL`, `CHECK (fecha_hora_expiracion > fecha_hora_emision)` | Marca temporal de vencimiento (`emisión + 30 segundos`) |
-| `pedido_item` | `vigente` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (vigente IN (0, 1))` | `1` si es el Checkout/JWT activo en pantalla; `0` si ya rotó o se cerró |
+| `pedido_item` | `fecha_hora_expiracion` | `DATETIME` | n/a | `NOT NULL`, `CHECK (fecha_hora_expiracion > fecha_hora_emision)` | Marca temporal de validación de reserva de inventario del ítem |
+| `pedido_item` | `vigente` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (vigente IN (0, 1))` | `1` si la línea del pedido está activa y confirmada; `0` si fue anulada |
 
 ### Tabla 9: `puntos_historial`
-Almacena la compra y fidelización individual de cada aprendiz por sesión, impidiendo duplicados (`RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`).
+Almacena la compra y fidelización individual de cada cliente registrado por sesión, impidiendo duplicados (`RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
@@ -151,13 +151,13 @@ Almacena las alertas tempranas de riesgo de quiebre de stock / abandono de compr
 | `alerta_inventario` | `id_producto` | `INTEGER` | n/a | `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha en la que se acumularon las unidades críticas de inventario / alertas |
 | `alerta_inventario` | `id_cliente` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | Cliente en riesgo de quiebre de stock / abandono de compra |
 | `alerta_inventario` | `fecha_generacion` | `DATE` | n/a | `NOT NULL` | Fecha en que se alcanzó o superó el umbral |
-| `alerta_inventario` | `stock_minimo_alerta` | `INTEGER` | n/a | `NOT NULL`, `CHECK (stock_minimo_alerta >= 3)` | Conteo de fallas acumuladas que disparó la alerta (`RN-06`) |
+| `alerta_inventario` | `stock_minimo_alerta` | `INTEGER` | n/a | `NOT NULL`, `CHECK (stock_minimo_alerta >= 3)` | Conteo de alertas de stock acumuladas que disparó la alerta (`RN-06`) |
 | `alerta_inventario` | `nivel_riesgo` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (nivel_riesgo IN ('PREVENTIVO', 'ALTO', 'CRITICO'))` | Severidad de la alerta para Tostaduría y Abastecimiento CoffeeCol |
 | `alerta_inventario` | `observacion_seguimiento` | `VARCHAR` | `200` | `NOT NULL` | Detalle del hallazgo y acción de seguimiento recomendada |
 | `alerta_inventario` | `estado_alerta` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ABIERTA'`, `CHECK (estado_alerta IN ('ABIERTA', 'EN_GESTION', 'CERRADA'))` | Estado de gestión de la alerta |
 
 ### Tabla 11: `auditoria_seguridad`
-Registra de manera inmutable los eventos de seguridad, intentos de escaneo rechazados (por IP externa, Checkout/JWT expirado o duplicado) y ajustes manuales (`RF-08`, `RF-09`, `RF-10`, `RNF-02`).
+Registra de manera inmutable los eventos de seguridad, intentos de procesamiento de checkout rechazados (por IP externa, Checkout/JWT expirado o duplicado) y ajustes manuales (`RF-08`, `RF-09`, `RF-10`, `RNF-02`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|

@@ -16,7 +16,7 @@ Ruta de entrega en el fork:
 
 | Artefacto | Ruta original en mi fork (semana) | ¿Lo hice solo o en equipo? |
 |---|---|---|
-| Flujos narrativos de registro de compra y fidelización por instructor y aprendiz, importación y consulta | `03-execute/14-week/02-optional-activity/CoffeeCol_Presentacion.pptx` | En equipo / consolidado en mi fork |
+| Flujos narrativos de registro de compra y fidelización por gestor comercial y cliente registrado, importación y consulta | `03-execute/14-week/02-optional-activity/CoffeeCol_Presentacion.pptx` | En equipo / consolidado en mi fork |
 | Esquema preliminar de 3 clases (`Formador`, `Session`, `Registro`) y casos de uso básicos | `03-execute/17-week/02-optional-activity/trabajo/architecture/architecture.md` y `db/data-model.md` | En equipo / consolidado en mi fork |
 | Mockup HTML e interfaz preliminar de compra y fidelización Checkout/JWT | `03-execute/17-week/02-optional-activity/coffeecol_mockup (1).html` y `14-week/02-optional-activity/CoffeeCol_Mockup.pptx` | Individual (`@estiben08`) |
 | Documentación SRS, diccionario preliminar de 5 tablas y relaciones en texto plano | `03-execute/14-week/02-optional-activity/CoffeeCol_Normativa.docx (junto con SRS_CoffeeCol_TanticoCafe.docx y coffeecol.sql)` | Individual (`@estiben08`) |

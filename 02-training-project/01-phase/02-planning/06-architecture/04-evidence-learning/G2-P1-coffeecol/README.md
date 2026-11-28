@@ -16,9 +16,9 @@
 | Pregunta | Respuesta |
 |---|---|
 | ¿El SRS / informe de análisis lo elaboró un equipo? ¿Cuántas personas? | El prototipo inicial de las semanas 12 a 14 se exploró en grupo de proyecto (3 clientes compradores), y el documento de ingeniería inversa `SRS_CoffeeCol_TanticoCafe.docx` y `coffeecol.sql` (semana 14 (`CoffeeCol_Normativa.docx`, `SRS_CoffeeCol_TanticoCafe.docx` y `coffeecol.sql`)) junto con el Informe de Análisis de la Guía 1 (`G1-P1` y `G1-P2`) fueron consolidados y ajustados individualmente por `@estiben08`. |
-| ¿Qué parte del SRS es tuya? | La estructuración completa de los 13 Requisitos Funcionales (`RF-01` a `RF-13`), los 5 Requisitos No Funcionales (`RNF-01` a `RNF-05`), las reglas de negocio Zero-Trust (rotación 30 s, firma HMAC y tarifa y precios en servidor) y el modelo conceptual de la Guía 1. |
+| ¿Qué parte del SRS es tuya? | La estructuración completa de los 13 Requisitos Funcionales (`RF-01` a `RF-13`), los 5 Requisitos No Funcionales (`RNF-01` a `RNF-05`), las reglas de negocio Transaccional Antifraude (cálculo de envío y puntos, firma HMAC y tarifa y precios en servidor) y el modelo conceptual de la Guía 1. |
 | ¿Los artefactos de esta entrega los hiciste tú solo? | **Sí.** La totalidad de los artefactos de diseño (`A1` a `A7`) de esta carpeta son de autoría individual de `@estiben08`. |
-| ¿Otro aprendiz usó o te compartió archivos de esta entrega? | **No.** Ningún artefacto de diseño de esta carpeta fue copiado de otro aprendiz ni del material de ejemplo del gestor comercial. |
+| ¿Otro cliente registrado usó o te compartió archivos de esta entrega? | **No.** Ningún artefacto de diseño de esta carpeta fue copiado de otro cliente registrado ni del material de ejemplo del gestor comercial. |
 
 ## 3. Qué reutilicé, qué ajusté y qué hice nuevo
 

@@ -26,7 +26,7 @@
 $ sqlite3 coffeecol_verificacion.db < B5-script-creacion.sql
 PRAGMA foreign_keys = ON;
 [OK] 11 tablas creadas sin errores de sintaxis ni de integridad referencial.
-[OK] 3 índices de rendimiento creados (idx_sesion_ficha_fecha, idx_token_sesion_vigente, idx_puntos_cliente).
+[OK] 3 índices de rendimiento creados (idx_pedido_producto_fecha, idx_token_sesion_vigente, idx_puntos_cliente).
 [OK] Datos semilla insertados y validados contra restricciones PK, FK, UNIQUE, NOT NULL y CHECK.
 
 TABLA                       | FILAS INSERTADAS | LLAVES FORÁNEAS ACTIVAS
@@ -44,8 +44,8 @@ usuario                     | 4                | 2 FK verificadas
 usuario_favorito            | 2                | 2 FK verificadas
 
 CONSULTA DE VERIFICACIÓN INTEGRADA (JOIN 5 TABLAS):
-ficha   | ambiente | aprendiz                 | estado       | modalidad         | ip_origen
+sku_cafe| categoria| cliente                  | estado       | modalidad         | ip_origen
 --------+----------+--------------------------+--------------+-------------------+--------------
-3413974 | CAT-ORIGEN-HUILA | Cliente Cliente Embajador Oro | ACUMULADO    | COMPRA_WEB        | 192.168.10.45
-3413974 | CAT-ORIGEN-HUILA | Cliente Integrante Dos   | CANJEADO     | CANJE_PUNTOS      | 192.168.10.10
+3413974 | CAT-ORIGEN-HUILA | Cliente Embajador Nivel Oro | ACUMULADO    | COMPRA_WEB        | 181.54.22.10
+3413974 | CAT-ORIGEN-HUILA | Cliente Registrado Nivel Plata | CANJEADO     | CANJE_PUNTOS      | 181.54.22.15
 ```

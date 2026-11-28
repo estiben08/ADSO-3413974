@@ -32,7 +32,7 @@ classDiagram
     -esEmbajador: bool
     -idClienteReferente: Optional~int~
     +obtenerRol() str
-    +confirmarCheckoutPedido(token: str, ipOrigen: str) SolicitudEscaneo
+    +confirmarCheckoutPedido(token: str, ipOrigen: str) SolicitudCheckout
   }
 
   class ProductoCafe {
@@ -42,7 +42,7 @@ classDiagram
     -jornada: str
     -fechaInicio: date
     -fechaFin: date
-    -estadoFicha: str
+    -estadoProducto: str
     +estaVigente(fechaActual: date) bool
     +contarClientes CompradoresActivos() int
   }
@@ -120,28 +120,28 @@ classDiagram
 
   class IReglaValidacionPedido {
     <<interface>>
-    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+    +validar(solicitud: SolicitudCheckout, sesion: Pedido) ResultadoValidacion
   }
 
   class ValidadorTokenSesionJWT {
     -secretoServidor: str
     -toleranciaSegundos: int
-    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+    +validar(solicitud: SolicitudCheckout, sesion: Pedido) ResultadoValidacion
   }
 
   class ValidadorPreciosServidor {
     -mascaraPrefijo: int
-    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+    +validar(solicitud: SolicitudCheckout, sesion: Pedido) ResultadoValidacion
   }
 
   class ValidadorPuntosFidelizacion {
-    +validar(solicitud: SolicitudEscaneo, sesion: Pedido) ResultadoValidacion
+    +validar(solicitud: SolicitudCheckout, sesion: Pedido) ResultadoValidacion
   }
 
   class ServicioComercioCoffeeCol {
     -reglasValidacion: List~IReglaValidacionPedido~
     +crearPreliquidacionCarrito(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
-    +procesarCheckoutPedido(solicitud: SolicitudEscaneo) MovimientoPuntos
+    +procesarCheckoutPedido(solicitud: SolicitudCheckout) MovimientoPuntos
     +actualizarEstadoYAlertasStock(idSesion: int) List~AlertaInventario~
   }
 

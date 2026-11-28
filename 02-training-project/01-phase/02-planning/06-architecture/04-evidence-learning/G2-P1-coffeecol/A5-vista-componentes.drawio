@@ -46,7 +46,7 @@
         <mxCell id="inc2" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#0369a1;fontStyle=1;" edge="1" parent="sys" source="cu05" target="cu06">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo;&#xa;[aprendiz sin celular / falla interfaz de pago/checkout]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu07" target="cu08">
+        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo;&#xa;[cliente con >= 300 pts o mes cumpleanos]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu07" target="cu08">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="ext2" value="&amp;laquo;extend&amp;raquo;&#xa;[unidades críticas de inventario / alertas &gt;= 3]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu10" target="cu08">

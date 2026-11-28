@@ -21,7 +21,7 @@
 ## 2. Cumplimiento de Todos los Elementos Exigidos por la Rúbrica (`Rubricas_G1.md` §5.1.d)
 
 1. **Al menos 6 entidades con identificadores, cardinalidad y participación:** Se modelan **8 entidades** (`USUARIO`, `PRODUCTO_CAFE`, `USUARIO_FAVORITO`, `CATEGORIA_CAFE`, `PEDIDO`, `PEDIDO_ITEM`, `PUNTOS_HISTORIAL`, `ALERTA_INVENTARIO`), cada una con su identificador primario (`PK`) y atributos que soportan el 100 % de los requisitos de datos.
-2. **Al menos 1 relación `N:M` resuelta con entidad asociativa y atributos propios:** La relación muchos-a-muchos entre `USUARIO` (en rol aprendiz) y `PRODUCTO_CAFE` se resuelve mediante la **entidad asociativa `USUARIO_FAVORITO`**, que posee llave primaria compuesta `(id_producto, id_cliente)` y **atributos propios del vínculo**: `fecha_vinculacion`, `nivel_preferencia`, `frecuencia_compra` y `observacion_academica`.
+2. **Al menos 1 relación `N:M` resuelta con entidad asociativa y atributos propios:** La relación muchos-a-muchos entre `USUARIO` (en rol cliente registrado) y `PRODUCTO_CAFE` se resuelve mediante la **entidad asociativa `USUARIO_FAVORITO`**, que posee llave primaria compuesta `(id_producto, id_cliente)` y **atributos propios del vínculo**: `fecha_vinculacion`, `nivel_preferencia`, `frecuencia_compra` y `nota_preferencia`.
 3. **Al menos 1 entidad débil:** **`PEDIDO_ITEM`** es una **entidad débil por dependencia de existencia e identificación** respecto de la entidad fuerte `PEDIDO`: ningún pedido en checkout rotativo puede existir sin una sesión de compra y fidelización activa, y se identifica mediante su discriminador `numero_linea_item` combinado con `id_pedido`.
 4. **Al menos 1 relación recursiva:** La entidad **`USUARIO`** posee la relación recursiva unaria **`refiere_como_embajador` (`id_cliente_referente`)**, con cardinalidad `(0,1)` a `(0,N)` (participación parcial en ambos extremos): un cliente con condición de embajador de ficha puede acompañar/orientar a cero o muchos clientes compradores de su ficha, y un cliente puede tener asignado cero o un cliente embajador referente.
 
@@ -32,7 +32,7 @@
 ```mermaid
 erDiagram
   USUARIO ||--o{ USUARIO : "refiere_como_embajador (0,1 a 0,N recursiva)"
-  USUARIO ||--o{ PRODUCTO_CAFE : "lidera_como_instructor (1,1 a 0,N)"
+  USUARIO ||--o{ PRODUCTO_CAFE : "administra_catalogo (1,1 a 0,N)"
   USUARIO ||--o{ USUARIO_FAVORITO : "se_inscribe (1,1 a 0,N)"
   PRODUCTO_CAFE ||--|{ USUARIO_FAVORITO : "vincula_clientes compradores (1,1 a 1,N)"
   CATEGORIA_CAFE ||--o{ PEDIDO : "aloja (1,1 a 0,N)"
@@ -64,7 +64,7 @@ erDiagram
     date fecha_inicio
     date fecha_fin
     int id_gestor_lider FK
-    varchar estado_ficha
+    varchar estado_producto
   }
 
   USUARIO_FAVORITO {
@@ -141,4 +141,4 @@ erDiagram
 | 4 | `PRODUCTO_CAFE` | `programa` | `PEDIDO` | `1:N` | `PRODUCTO_CAFE (1,1)` — `(0,N) PEDIDO` | Total en `PEDIDO` (toda sesión pertenece a una ficha); parcial en `PRODUCTO_CAFE` (una ficha recién creada puede tener 0 sesiones). |
 | 5 | `CATEGORIA_CAFE` | `aloja` | `PEDIDO` | `1:N` | `CATEGORIA_CAFE (1,1)` — `(0,N) PEDIDO` | Total en `PEDIDO`; parcial en `CATEGORIA_CAFE`. |
 | 6 | `PEDIDO` | `registra` | `PUNTOS_HISTORIAL` | `1:N` | `PEDIDO (1,1)` — `(0,N) PUNTOS_HISTORIAL` | Total en `PUNTOS_HISTORIAL`; restricción de unicidad `(id_pedido, id_cliente)` para impedir doble compra y fidelización (`RF-09`). |
-| 7 | `USUARIO` (Cliente) | `acumula` | `ALERTA_INVENTARIO` | `1:N` | `USUARIO (1,1)` — `(0,N) ALERTA_INVENTARIO` | Total en `ALERTA_INVENTARIO`; parcial en `USUARIO` (solo quienes acumulan ≥ 3 fallas tienen alerta). |
+| 7 | `USUARIO` (Cliente) | `acumula` | `ALERTA_INVENTARIO` | `1:N` | `USUARIO (1,1)` — `(0,N) ALERTA_INVENTARIO` | Total en `ALERTA_INVENTARIO`; parcial en `USUARIO` (solo quienes acumulan ≥ 3 alertas de stock tienen alerta). |
