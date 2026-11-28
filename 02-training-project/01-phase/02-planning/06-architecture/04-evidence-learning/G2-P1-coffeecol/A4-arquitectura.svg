@@ -16,14 +16,14 @@
 <rect x="60" y="80" width="1280" height="190" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="60" y="80" width="1280" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="700" y="99" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">CAPA 1: PRESENTACIÓN (Vistas Web Responsivas Mobile-First + Controladores HTTP/REST)</text>
-<text x="70" y="126" font-size="11" fill="#1e293b">• Vista Aula GestorComercial (Proyección QR rotativo 30 s + Tablero en vivo AJAX 10 s)   |   • Vista Móvil Cliente (Escaneo QR en navegador + Comprobante)</text>
+<text x="70" y="126" font-size="11" fill="#1e293b">• Vista Tienda CoffeeCol GestorComercial (Catálogo Interactivo y Carrito rotativo 30 s + Tablero en vivo AJAX 10 s)   |   • Vista Móvil Cliente (Escaneo Checkout/JWT en navegador + Comprobante)</text>
 <text x="70" y="143" font-size="11" fill="#1e293b">• Vista Administración y Reportes (Gestión de Fichas/Usuarios + Descarga CSV/Excel)</text>
-<text x="70" y="160" font-size="11" fill="#1e293b">• Controladores HTTP (Flask Blueprints): AuthController, CatalogoController, SesionQRController, AsistenciaController, ReporteController</text>
+<text x="70" y="160" font-size="11" fill="#1e293b">• Controladores HTTP (Flask Blueprints): AuthController, CatalogoController, SesionCheckout/JWTController, Compra y FidelizaciónController, ReporteController</text>
 <text x="70" y="177" font-size="11" fill="#1e293b">  [ Regla: Reciben peticiones HTTPS/JSON, validan formato sintáctico y delegan 100 % a la Capa 2. Cero acceso a BD ]</text>
 <rect x="60" y="325" width="1280" height="215" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
 <rect x="60" y="325" width="1280" height="28" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
 <text x="700" y="344" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">CAPA 2: LÓGICA DE NEGOCIO Y SERVICIOS DE DOMINIO (Fachada, Patrones GoF y Entidades)</text>
-<text x="70" y="371" font-size="11" fill="#1e293b">• Fachada de Negocio: ServicioComercioCoffeeCol (coordina apertura de sesión, rotación QR, validación de escaneo y cierre con alertas)</text>
+<text x="70" y="371" font-size="11" fill="#1e293b">• Fachada de Negocio: ServicioComercioCoffeeCol (coordina apertura de sesión, rotación Checkout/JWT, validación de escaneo y cierre con alertas)</text>
 <text x="70" y="388" font-size="11" fill="#1e293b">• Patrón Estrategia: IReglaValidacionPedido -> [ ValidadorTokenSesionJWT | ValidadorPreciosServidor | ValidadorPuntosFidelizacion ]</text>
 <text x="70" y="405" font-size="11" fill="#1e293b">• Patrón Método Fábrica: FabricaExportadorReporte -> IExportadorReporte -> [ ExportadorCSV (Streaming) | ExportadorExcel ]</text>
 <text x="70" y="422" font-size="11" fill="#1e293b">• Entidades de Dominio: Usuario (Administrador, GestorComercial, Cliente), ProductoCafe, DireccionEnvio, Pedido, ItemPedido, MovimientoPuntos, AlertaInventario</text>
@@ -31,7 +31,7 @@
 <rect x="60" y="595" width="760" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="440" y="614" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">CAPA 3: ACCESO A DATOS Y PERSISTENCIA (Repositorios + Connection Pool)</text>
 <text x="70" y="641" font-size="11" fill="#1e293b">• Interfaz IRepositorioDatos y Repositorios SQL Parametrizados:</text>
-<text x="70" y="658" font-size="11" fill="#1e293b">  RepositorioUsuario, RepositorioFicha, RepositorioSesion, RepositorioAsistencia, RepositorioAuditoria</text>
+<text x="70" y="658" font-size="11" fill="#1e293b">  RepositorioUsuario, RepositorioFicha, RepositorioSesion, RepositorioCompra y Fidelización, RepositorioAuditoria</text>
 <text x="70" y="675" font-size="11" fill="#1e293b">• Piscina de Conexiones: MySQLConnectionPool (20 conexiones activas reutilizables - RNF-01)</text>
 <text x="70" y="692" font-size="11" fill="#1e293b">  [ Sentencias SQL 100 % parametrizadas contra Inyección SQL - RNF-02 ]</text>
 <rect x="900" y="595" width="440" height="185" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>

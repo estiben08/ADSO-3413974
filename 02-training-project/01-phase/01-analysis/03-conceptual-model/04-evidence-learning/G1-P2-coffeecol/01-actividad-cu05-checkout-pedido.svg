@@ -7,38 +7,38 @@
 <text x="250" y="81" fill="#1e3a8a" font-size="14" font-weight="bold" text-anchor="middle">Calle: Cliente Registrado CoffeeCol</text>
 <rect x="480" y="60" width="700" height="740" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
 <rect x="480" y="60" width="700" height="32" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2"/>
-<text x="830" y="81" fill="#0c4a6e" font-size="14" font-weight="bold" text-anchor="middle">Calle: Plataforma E-Commerce CoffeeCol / Tantico Café (CU-06)</text>
+<text x="830" y="81" fill="#0c4a6e" font-size="14" font-weight="bold" text-anchor="middle">Calle: Plataforma E-Commerce CoffeeCol (Validación CU-06)</text>
 <circle cx="250" cy="115" r="14" fill="#0f172a"/>
 <rect x="70" y="145" width="360" height="42" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="250" y="171" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">1. Escanear pedido en checkout proyectado en aula</text>
+<text x="250" y="171" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">1. Abrir checkout y seleccionar dirección envío</text>
 <rect x="70" y="210" width="360" height="42" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="250" y="236" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">2. Enviar solicitud de registro con identidad</text>
+<text x="250" y="236" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">2. Confirmar orden de compra de café especial</text>
 <polygon points="820,197 975,231 820,265 665,231" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-<text x="820" y="235" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Sesión activa y QR vigente?</text>
+<text x="820" y="235" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Sesión activa y datos válidos?</text>
 <rect x="70" y="295" width="360" height="42" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-<text x="250" y="321" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4a.1 Re-escanear nuevo QR recién rotado</text>
+<text x="250" y="321" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4a.1 Corregir teléfono o dirección de entrega</text>
 <rect x="880" y="295" width="280" height="42" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
-<text x="1020" y="321" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4b. Rechazar QR vencido/alterado</text>
+<text x="1020" y="321" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4b. Rechazar por sesión expirada</text>
 <polygon points="820,351 970,385 820,419 670,385" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-<text x="820" y="389" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Misma tabla oficial de precios del catálogo en servidor?</text>
+<text x="820" y="389" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Precios servidor y stock OK?</text>
 <rect x="880" y="445" width="280" height="42" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
-<text x="1020" y="471" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">5b. Rechazar por subred externa</text>
+<text x="1020" y="471" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">5b. Rechazar por stock insuficiente</text>
 <polygon points="820,491 975,525 820,559 665,525" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-<text x="820" y="529" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Registro previo en la sesión?</text>
+<text x="820" y="529" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">¿Aplica canje de puntos (CU-07)?</text>
 <rect x="500" y="585" width="300" height="42" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-<text x="650" y="611" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6a. Informar asistencia ya confirmada</text>
+<text x="650" y="611" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6a. Descontar puntos canjeados del saldo</text>
 <rect x="650" y="645" width="360" height="8" fill="#0f172a"/>
-<text x="1020" y="653" font-size="10.5" font-weight="bold" fill="#334155">Fork (Concurrencia)</text>
+<text x="1020" y="653" font-size="10.5" font-weight="bold" fill="#334155">Fork (Transacción ACID)</text>
 <rect x="510" y="672" width="300" height="42" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-<text x="660" y="698" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6.1 Asentar asistencia Presente y hora</text>
+<text x="660" y="698" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6.1 Crear pedido, ítems y descontar stock</text>
 <rect x="830" y="672" width="320" height="42" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-<text x="990" y="698" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6.2 Actualizar conteo en panel en vivo</text>
+<text x="990" y="698" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">6.2 Acreditar puntos ganados en historial</text>
 <rect x="650" y="730" width="360" height="8" fill="#0f172a"/>
 <text x="1020" y="738" font-size="10.5" font-weight="bold" fill="#334155">Join</text>
 <rect x="70" y="680" width="360" height="44" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-<text x="250" y="707" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">7. Visualizar comprobante de asistencia</text>
+<text x="250" y="707" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">7. Visualizar número de pedido #PED-2026</text>
 <rect x="70" y="445" width="360" height="42" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
-<text x="250" y="471" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">Visualizar causal de rechazo en móvil</text>
+<text x="250" y="471" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">Visualizar aviso para ajustar carrito</text>
 <circle cx="250" cy="765" r="16" fill="none" stroke="#0f172a" stroke-width="2.5"/>
 <circle cx="250" cy="765" r="10" fill="#0f172a"/>
 <text x="250" y="795" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Fin Exitoso</text>
@@ -49,20 +49,20 @@
 <line x1="250" y1="187" x2="250" y2="210" stroke="#334155" stroke-width="1.8"/>
 <line x1="430" y1="231" x2="665" y2="231" stroke="#334155" stroke-width="1.8"/>
 <line x1="720" y1="248" x2="430" y2="316" stroke="#334155" stroke-width="1.8"/>
-<text x="575" y="276" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[QR rotó <5 s - Alterno 4a]</text>
+<text x="575" y="276" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[datos incompletos - Alterno 4a]</text>
 <line x1="250" y1="295" x2="250" y2="252" stroke="#334155" stroke-width="1.8"/>
 <line x1="920" y1="248" x2="1020" y2="295" stroke="#334155" stroke-width="1.8"/>
-<text x="970" y="265" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[QR inválido/cerrada - Excepción 4b]</text>
+<text x="970" y="265" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[token inválido - Excepción 4b]</text>
 <line x1="820" y1="265" x2="820" y2="351" stroke="#334155" stroke-width="1.8"/>
-<text x="820" y="302" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[sesión activa y QR válido]</text>
+<text x="820" y="302" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[sesión válida]</text>
 <line x1="920" y1="400" x2="1020" y2="445" stroke="#334155" stroke-width="1.8"/>
-<text x="970" y="416" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[subred distinta - Excepción 5b]</text>
+<text x="970" y="416" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[sin stock - Excepción 5b]</text>
 <line x1="820" y1="419" x2="820" y2="491" stroke="#334155" stroke-width="1.8"/>
-<text x="820" y="449" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[misma subred del aula]</text>
+<text x="820" y="449" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[precios servidor y stock verificados]</text>
 <line x1="720" y1="540" x2="650" y2="585" stroke="#334155" stroke-width="1.8"/>
-<text x="685" y="556" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[ya registrado - Alterno 6a]</text>
+<text x="685" y="556" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[con canje activo - Alterno 6a]</text>
 <line x1="820" y1="559" x2="820" y2="645" stroke="#334155" stroke-width="1.8"/>
-<text x="820" y="596" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[sin registro previo]</text>
+<text x="820" y="596" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">[compra estándar]</text>
 <line x1="730" y1="653" x2="660" y2="672" stroke="#334155" stroke-width="1.8"/>
 <line x1="910" y1="653" x2="990" y2="672" stroke="#334155" stroke-width="1.8"/>
 <line x1="660" y1="714" x2="730" y2="730" stroke="#334155" stroke-width="1.8"/>

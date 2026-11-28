@@ -12,10 +12,10 @@
 <rect x="40" y="90" width="360" height="32" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="220" y="111" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">NODO 1: PC AULA INSTRUCTOR (2 Sedes · LAN/WiFi)</text>
 <text x="52" y="142" font-size="11.2" fill="#1e293b">• Hardware existente del Centro (Excluido con justificación)</text>
-<text x="52" y="164" font-size="11.2" fill="#1e293b">• Conectado a Subred Local Aula (192.168.10.0/24 y 192.168.20.0/24)</text>
-<text x="52" y="186" font-size="11.2" fill="#1e293b">• Componente Cliente: InterfazWebMVC (Vista Proyección QR)</text>
+<text x="52" y="164" font-size="11.2" fill="#1e293b">• Conectado a Red de Sede Local Tienda CoffeeCol (192.168.10.0/24 y 192.168.20.0/24)</text>
+<text x="52" y="186" font-size="11.2" fill="#1e293b">• Componente Cliente: InterfazWebMVC (Vista Catálogo Interactivo y Carrito)</text>
 <text x="52" y="208" font-size="11.2" fill="#1e293b">  - Rotación AJAX del pedido en checkout cada 30 s (CU-03, CU-04)</text>
-<text x="52" y="230" font-size="11.2" fill="#1e293b">  - Monitoreo en vivo cada 10 s y contingencia (CU-07, CU-08)</text>
+<text x="52" y="230" font-size="11.2" fill="#1e293b">  - Monitoreo en vivo cada 10 s y canje de puntos (CU-07, CU-08)</text>
 <text x="52" y="252" font-size="11.2" fill="#1e293b">  - Descarga de reportes CSV y Excel (CU-09)</text>
 <text x="52" y="274" font-size="11.2" fill="#1e293b">• Rubro Presupuesto: Cap. 1 (TH-07) + Cap. 5 (Capacitación EC-09)</text>
 <rect x="40" y="470" width="360" height="350" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
@@ -25,8 +25,8 @@
 <text x="52" y="544" font-size="11.2" fill="#1e293b">  (2 APs Sede 1 + 2 APs Sede 2) + 2 Switches PoE Gigabit</text>
 <text x="52" y="566" font-size="11.2" fill="#1e293b">• Usuarios: 120 usuarios totales / 30 concurrentes pico (Variante B)</text>
 <text x="52" y="588" font-size="11.2" fill="#1e293b">• Dispositivos Clientes Compradores: BYOD (Excluidos de compra)</text>
-<text x="52" y="610" font-size="11.2" fill="#1e293b">• Componente Cliente: Vista Móvil Escaneo QR (Mobile-First >=360px)</text>
-<text x="52" y="632" font-size="11.2" fill="#1e293b">• Validación Zero-Trust: Asigna IP de subred VLAN del ambiente</text>
+<text x="52" y="610" font-size="11.2" fill="#1e293b">• Componente Cliente: Vista Móvil Escaneo Checkout/JWT (Mobile-First >=360px)</text>
+<text x="52" y="632" font-size="11.2" fill="#1e293b">• Validación Zero-Trust: Asigna IP de red segura de sede VLAN del ambiente</text>
 <text x="52" y="654" font-size="11.2" fill="#1e293b">• Rubros Presupuesto: Cap. 3 (HW-01: 4 APs WiFi 6 + HW-02: Switches)</text>
 <rect x="510" y="90" width="430" height="730" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
 <rect x="510" y="90" width="430" height="32" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
@@ -38,8 +38,8 @@
 <text x="522" y="230" font-size="11.2" fill="#1e293b">COMPONENTES DE SOFTWARE PROPIO (FT-SW-01 · Capas 1, 2 y 3):</text>
 <text x="522" y="252" font-size="11.2" fill="#1e293b">1. [InterfazWebMVC] -> Controladores HTTP/REST + Plantillas</text>
 <text x="522" y="274" font-size="11.2" fill="#1e293b">2. [ComponenteAutenticacionSeguridad] -> Login bcrypt + RBAC + Ley 1581</text>
-<text x="522" y="296" font-size="11.2" fill="#1e293b">3. [ComponenteCatalogoProductos] -> Fichas, Ambientes, Matrículas N:M</text>
-<text x="522" y="318" font-size="11.2" fill="#1e293b">4. [ComponenteCarritoCheckout] -> Apertura Sesión + Token QR HMAC-SHA256</text>
+<text x="522" y="296" font-size="11.2" fill="#1e293b">3. [ComponenteCatalogoProductos] -> Fichas, Ambientes, Cafés Favoritos N:M</text>
+<text x="522" y="318" font-size="11.2" fill="#1e293b">4. [ComponenteCarritoCheckout] -> Apertura Sesión + Token JWT / Ítem de Pedido HMAC-SHA256</text>
 <text x="522" y="340" font-size="11.2" fill="#1e293b">5. [ComponentePedidosFidelizacion] -> Patrón Estrategia:</text>
 <text x="522" y="362" font-size="11.2" fill="#1e293b">   • ValidadorTokenSesionJWT   • ValidadorPreciosServidor   • ValidadorUnicidad</text>
 <text x="522" y="384" font-size="11.2" fill="#1e293b">6. [ComponenteReportesAlertas] -> Patrón Fábrica CSV/Excel + Alertas >=3</text>

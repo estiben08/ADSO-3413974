@@ -63,14 +63,14 @@
 <text x="542" y="148" font-size="11.5" fill="#1e293b">PK,FK id_producto</text>
 <text x="542" y="167" font-size="11.5" fill="#1e293b">PK,FK id_cliente</text>
 <text x="542" y="186" font-size="11.5" fill="#1e293b">      fecha_vinculacion (Atrib. propio)</text>
-<text x="542" y="205" font-size="11.5" fill="#1e293b">      estado_matricula (Atrib. propio)</text>
-<text x="542" y="224" font-size="11.5" fill="#1e293b">      jornada_matricula (Atrib. propio)</text>
+<text x="542" y="205" font-size="11.5" fill="#1e293b">      nivel_preferencia (Atrib. propio)</text>
+<text x="542" y="224" font-size="11.5" fill="#1e293b">      frecuencia_compra (Atrib. propio)</text>
 <rect x="990" y="100" width="330" height="165" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="990" y="100" width="330" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="1155" y="120" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">PRODUCTO_CAFE</text>
 <text x="1002" y="148" font-size="11.5" fill="#1e293b">PK id_producto</text>
-<text x="1002" y="167" font-size="11.5" fill="#1e293b">UK numero_ficha</text>
-<text x="1002" y="186" font-size="11.5" fill="#1e293b">   nombre_programa, jornada</text>
+<text x="1002" y="167" font-size="11.5" fill="#1e293b">UK codigo_sku_cafe</text>
+<text x="1002" y="186" font-size="11.5" fill="#1e293b">   nombre_cafe_especial, jornada</text>
 <text x="1002" y="205" font-size="11.5" fill="#1e293b">   fecha_inicio, fecha_fin</text>
 <text x="1002" y="224" font-size="11.5" fill="#1e293b">FK id_gestor_lider</text>
 <text x="1002" y="243" font-size="11.5" fill="#1e293b">   estado_ficha</text>
@@ -78,11 +78,11 @@
 <rect x="60" y="380" width="320" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="220" y="400" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">CATEGORIA_CAFE</text>
 <text x="72" y="428" font-size="11.5" fill="#1e293b">PK id_categoria</text>
-<text x="72" y="447" font-size="11.5" fill="#1e293b">UK codigo_ambiente</text>
-<text x="72" y="466" font-size="11.5" fill="#1e293b">   nombre_ambiente</text>
+<text x="72" y="447" font-size="11.5" fill="#1e293b">UK codigo_categoria</text>
+<text x="72" y="466" font-size="11.5" fill="#1e293b">   nombre_categoria</text>
 <text x="72" y="485" font-size="11.5" fill="#1e293b">   sede_centro</text>
-<text x="72" y="504" font-size="11.5" fill="#1e293b">   capacidad_cupos</text>
-<text x="72" y="523" font-size="11.5" fill="#1e293b">   subred_cidr_aula</text>
+<text x="72" y="504" font-size="11.5" fill="#1e293b">   meta_unidades_mes</text>
+<text x="72" y="523" font-size="11.5" fill="#1e293b">   codigo_slug_categoria</text>
 <rect x="530" y="360" width="330" height="185" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="530" y="360" width="330" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="695" y="380" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">PEDIDO (Entidad Fuerte)</text>
@@ -90,16 +90,16 @@
 <text x="542" y="427" font-size="11.5" fill="#1e293b">FK id_producto</text>
 <text x="542" y="446" font-size="11.5" fill="#1e293b">FK id_gestor</text>
 <text x="542" y="465" font-size="11.5" fill="#1e293b">FK id_categoria</text>
-<text x="542" y="484" font-size="11.5" fill="#1e293b">   fecha_sesion</text>
-<text x="542" y="503" font-size="11.5" fill="#1e293b">   hora_apertura, hora_cierre</text>
-<text x="542" y="522" font-size="11.5" fill="#1e293b">   ip_subred_aula, estado_sesion</text>
+<text x="542" y="484" font-size="11.5" fill="#1e293b">   fecha_pedido</text>
+<text x="542" y="503" font-size="11.5" fill="#1e293b">   hora_creacion, hora_despacho</text>
+<text x="542" y="522" font-size="11.5" fill="#1e293b">   metodo_envio_ciudad, estado_pedido</text>
 <rect x="990" y="360" width="340" height="175" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
 <rect x="990" y="360" width="340" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="1160" y="380" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">PEDIDO_ITEM (Entidad Débil)</text>
 <text x="1002" y="408" font-size="11.5" fill="#1e293b">PK,FK id_pedido (Id. Fuerte)</text>
-<text x="1002" y="427" font-size="11.5" fill="#1e293b">PK    numero_secuencia_qr (Discriminador)</text>
-<text x="1002" y="446" font-size="11.5" fill="#1e293b">      token_payload</text>
-<text x="1002" y="465" font-size="11.5" fill="#1e293b">      firma_hmac_sha256</text>
+<text x="1002" y="427" font-size="11.5" fill="#1e293b">PK    numero_linea_item (Discriminador)</text>
+<text x="1002" y="446" font-size="11.5" fill="#1e293b">      codigo_item_sku</text>
+<text x="1002" y="465" font-size="11.5" fill="#1e293b">      hash_verificacion_precio</text>
 <text x="1002" y="484" font-size="11.5" fill="#1e293b">      fecha_hora_emision / expiracion</text>
 <text x="1002" y="503" font-size="11.5" fill="#1e293b">      vigente</text>
 <rect x="530" y="640" width="340" height="185" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
@@ -108,10 +108,10 @@
 <text x="542" y="688" font-size="11.5" fill="#1e293b">PK id_movimiento</text>
 <text x="542" y="707" font-size="11.5" fill="#1e293b">FK id_pedido (UK compuesta)</text>
 <text x="542" y="726" font-size="11.5" fill="#1e293b">FK id_cliente (UK compuesta)</text>
-<text x="542" y="745" font-size="11.5" fill="#1e293b">   fecha_hora_marcacion</text>
+<text x="542" y="745" font-size="11.5" fill="#1e293b">   fecha_hora_movimiento</text>
 <text x="542" y="764" font-size="11.5" fill="#1e293b">   tipo_movimiento</text>
 <text x="542" y="783" font-size="11.5" fill="#1e293b">   modalidad_registro</text>
-<text x="542" y="802" font-size="11.5" fill="#1e293b">   ip_origen_cliente, motivo_contingencia</text>
+<text x="542" y="802" font-size="11.5" fill="#1e293b">   ip_origen_cliente, observacion_movimiento</text>
 <rect x="990" y="640" width="340" height="175" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
 <rect x="990" y="640" width="340" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
 <text x="1160" y="660" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">ALERTA_INVENTARIO</text>

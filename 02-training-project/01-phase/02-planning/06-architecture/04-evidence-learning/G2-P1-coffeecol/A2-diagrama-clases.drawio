@@ -27,7 +27,7 @@
         <mxCell id="cu06" value="CU-06 Validar precios en servidor, stock y token JWT" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;fontStyle=1;" vertex="1" parent="sys">
           <mxGeometry x="520" y="410" width="280" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="cu08" value="CU-08 Gestionar ciclo de pedidos y fidelización&#xa;---&#xa;Puntos de extensión:&#xa;• Excepción dispositivo en aula&#xa;• Consolidación unidades críticas de inventario / alertas al cierre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" vertex="1" parent="sys">
+        <mxCell id="cu08" value="CU-08 Gestionar ciclo de pedidos y fidelización&#xa;---&#xa;Puntos de extensión:&#xa;• Excepción dispositivo en línea&#xa;• Consolidación unidades críticas de inventario / alertas al cierre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;fontSize=11;" vertex="1" parent="sys">
           <mxGeometry x="70" y="540" width="290" height="105" as="geometry" />
         </mxCell>
         <mxCell id="cu07" value="CU-07 Canjear recompensa o bono de puntos" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontStyle=1;" vertex="1" parent="sys">
@@ -46,7 +46,7 @@
         <mxCell id="inc2" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#0369a1;fontStyle=1;" edge="1" parent="sys" source="cu05" target="cu06">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo;&#xa;[aprendiz sin celular / falla cámara]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu07" target="cu08">
+        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo;&#xa;[aprendiz sin celular / falla interfaz de pago/checkout]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu07" target="cu08">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="ext2" value="&amp;laquo;extend&amp;raquo;&#xa;[unidades críticas de inventario / alertas &gt;= 3]" style="endArrow=open;endSize=12;dashed=1;html=1;strokeColor=#b45309;fontStyle=1;" edge="1" parent="sys" source="cu10" target="cu08">

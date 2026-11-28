@@ -31,7 +31,7 @@ InterfazWebMVC
 ComponenteAutenticacionSeguridad"]
     CMP_ACAD["<<component>>
 ComponenteCatalogoProductos"]
-    CMP_QR["<<component>>
+    CMP_Checkout/JWT["<<component>>
 ComponenteCarritoCheckout"]
     CMP_VAL["<<component>>
 ComponentePedidosFidelizacion"]
@@ -47,17 +47,17 @@ ComponentePersistenciaSQL
 
   CMP_UI -- "requiere: IAutenticacion" --> CMP_AUTH
   CMP_UI -- "requiere: ICatalogoProductos" --> CMP_ACAD
-  CMP_UI -- "requiere: ICarritoCheckout" --> CMP_QR
+  CMP_UI -- "requiere: ICarritoCheckout" --> CMP_Checkout/JWT
   CMP_UI -- "requiere: IMovimientoPuntos" --> CMP_VAL
   CMP_UI -- "requiere: IReportesAlertas" --> CMP_REP
 
-  CMP_VAL -- "requiere: ICarritoCheckout (verificar token)" --> CMP_QR
+  CMP_VAL -- "requiere: ICarritoCheckout (verificar token)" --> CMP_Checkout/JWT
   CMP_VAL -- "requiere: IAutenticacion (auditar)" --> CMP_AUTH
-  CMP_QR -- "requiere: IReportesAlertas (evaluar >=3 fallas al cierre)" --> CMP_REP
+  CMP_Checkout/JWT -- "requiere: IReportesAlertas (evaluar >=3 fallas al cierre)" --> CMP_REP
 
   CMP_AUTH -- "requiere: IRepositorioDatos" --> CMP_DAT
   CMP_ACAD -- "requiere: IRepositorioDatos" --> CMP_DAT
-  CMP_QR -- "requiere: IRepositorioDatos" --> CMP_DAT
+  CMP_Checkout/JWT -- "requiere: IRepositorioDatos" --> CMP_DAT
   CMP_VAL -- "requiere: IRepositorioDatos" --> CMP_DAT
   CMP_REP -- "requiere: IRepositorioDatos" --> CMP_DAT
 ```
@@ -70,10 +70,10 @@ Se diseñan **7 componentes modulares** (superando el mínimo exigible de 5), ca
 
 | # | Componente | Interfaz que Provee | Interfaz que Requiere | Clases del Diagrama `A2` que Agrupa | Requisitos que Atiende |
 |---|---|---|---|---|---|
-| **1** | **`InterfazWebMVC`** *(Presentación)* | `IControladorHTTP` (Endpoints web y REST/JSON hacia navegadores) | `IAutenticacion`, `ICatalogoProductos`, `ICarritoCheckout`, `IMovimientoPuntos`, `IReportesAlertas` | Controladores HTTP (`AuthController`, `CatalogoController`, `SesionQRController`, `AsistenciaController`, `ReporteController`) y plantillas responsivas. | `RF-01`, `RF-04`, `RF-07`, `RF-11`, `RF-12`, `RNF-03` |
+| **1** | **`InterfazWebMVC`** *(Presentación)* | `IControladorHTTP` (Endpoints web y REST/JSON hacia navegadores) | `IAutenticacion`, `ICatalogoProductos`, `ICarritoCheckout`, `IMovimientoPuntos`, `IReportesAlertas` | Controladores HTTP (`AuthController`, `CatalogoController`, `SesionCheckout/JWTController`, `Compra y FidelizaciónController`, `ReporteController`) y plantillas responsivas. | `RF-01`, `RF-04`, `RF-07`, `RF-11`, `RF-12`, `RNF-03` |
 | **2** | **`ComponenteAutenticacionSeguridad`** | `IAutenticacion` (`autenticarUsuario`, `verificarPermisoRol`, `registrarEventoAuditoria`) | `IRepositorioDatos` | `Usuario`, `Administrador`, `GestorComercial`, `ClienteRegistrado`, `GestorHashPassword`, `ServicioAuditoria`. | `RF-01`, `RF-09` (auditoría de rechazos), `RNF-02` |
 | **3** | **`ComponenteCatalogoProductos`** | `ICatalogoProductos` (`gestionarUsuarios`, `gestionarFichas`, `gestionarAmbientes`, `matricularClientes CompradoresMasivo`) | `IAutenticacion`, `IRepositorioDatos` | `ProductoCafe`, `ProductoFavorito`, `DireccionEnvio`, `ServicioCatalogoAcademico`. | `RF-02`, `RF-03` |
-| **4** | **`ComponenteCarritoCheckout`** | `ICarritoCheckout` (`aperturarSesion`, `generarYRotarTokenQR`, `verificarEstadoSesion`, `cerrarSesion`) | `ICatalogoProductos`, `IReportesAlertas`, `IRepositorioDatos` | `Pedido`, `ItemPedido`, `GeneradorQRHMAC`. | `RF-04`, `RF-05`, `RF-06`, `RF-11`, `RNF-02` |
-| **5** | **`ComponentePedidosFidelizacion`** | `IMovimientoPuntos` (`procesarEscaneoQR`, `registrarContingenciaManual`, `consultarAsistenciaEnVivo`) | `ICarritoCheckout`, `IAutenticacion`, `IRepositorioDatos` | `ServicioComercioCoffeeCol`, `MovimientoPuntos`, `IReglaValidacionPedido`, `ValidadorTokenSesionJWT`, `ValidadorPreciosServidor`, `ValidadorPuntosFidelizacion`. | `RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`, `RNF-01`, `RNF-05` |
+| **4** | **`ComponenteCarritoCheckout`** | `ICarritoCheckout` (`crearPreliquidacionCarrito`, `generarYRotarTokenCheckout/JWT`, `verificarEstadoSesion`, `cerrarSesion`) | `ICatalogoProductos`, `IReportesAlertas`, `IRepositorioDatos` | `Pedido`, `ItemPedido`, `GeneradorCheckout/JWTHMAC`. | `RF-04`, `RF-05`, `RF-06`, `RF-11`, `RNF-02` |
+| **5** | **`ComponentePedidosFidelizacion`** | `IMovimientoPuntos` (`procesarCheckoutPedido`, `registrarReserva / CanjeManual`, `consultarCompra y FidelizaciónEnVivo`) | `ICarritoCheckout`, `IAutenticacion`, `IRepositorioDatos` | `ServicioComercioCoffeeCol`, `MovimientoPuntos`, `IReglaValidacionPedido`, `ValidadorTokenSesionJWT`, `ValidadorPreciosServidor`, `ValidadorPuntosFidelizacion`. | `RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`, `RNF-01`, `RNF-05` |
 | **6** | **`ComponenteReportesAlertas`** | `IReportesAlertas` (`evaluarAlertasDesercion`, `consultarHistorial`, `exportarConsolidado`) | `IRepositorioDatos` | `AlertaInventario`, `FabricaExportadorReporte`, `IExportadorReporte`, `ExportadorCSV`, `ExportadorExcel`. | `RF-12`, `RF-13`, `RNF-05` |
-| **7** | **`ComponentePersistenciaSQL`** | `IRepositorioDatos` (`ejecutarConsulta`, `ejecutarTransaccion`, `obtenerConexionPool`) | Driver `MySQL TCP/3306` | `MySQLConnectionPool`, `RepositorioUsuario`, `RepositorioFicha`, `RepositorioSesion`, `RepositorioAsistencia`, `RepositorioAuditoria`. | Todos (`RF-01` a `RF-13`), `RNF-01`, `RNF-04` |
+| **7** | **`ComponentePersistenciaSQL`** | `IRepositorioDatos` (`ejecutarConsulta`, `ejecutarTransaccion`, `obtenerConexionPool`) | Driver `MySQL TCP/3306` | `MySQLConnectionPool`, `RepositorioUsuario`, `RepositorioFicha`, `RepositorioSesion`, `RepositorioCompra y Fidelización`, `RepositorioAuditoria`. | Todos (`RF-01` a `RF-13`), `RNF-01`, `RNF-04` |

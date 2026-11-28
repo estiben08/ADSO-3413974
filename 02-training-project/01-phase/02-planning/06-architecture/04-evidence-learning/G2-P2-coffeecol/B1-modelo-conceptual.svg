@@ -71,49 +71,49 @@
 <text x="520" y="143" font-size="11" fill="#1e293b">   nombre_completo, correo_institucional</text>
 <text x="520" y="160" font-size="11" fill="#1e293b">   password_hash, rol_sistema</text>
 <text x="520" y="177" font-size="11" fill="#1e293b">   {telefonos_contacto} (Multivaluado)</text>
-<text x="520" y="194" font-size="11" fill="#1e293b">   orienta_a_vocero (Recursiva 0,1 a 0,N)</text>
+<text x="520" y="194" font-size="11" fill="#1e293b">   refiere_a_cliente (Recursiva 0,1 a 0,N)</text>
 <text x="520" y="211" font-size="11" fill="#1e293b">   estado_usuario</text>
 <rect x="1030" y="80" width="350" height="165" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="1030" y="80" width="350" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="1205" y="99" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">PRODUCTO_CAFE</text>
-<text x="1040" y="126" font-size="11" fill="#1e293b">ID numero_ficha</text>
-<text x="1040" y="143" font-size="11" fill="#1e293b">   nombre_programa</text>
-<text x="1040" y="160" font-size="11" fill="#1e293b">   nivel_formacion, jornada</text>
+<text x="1040" y="126" font-size="11" fill="#1e293b">ID codigo_sku_cafe</text>
+<text x="1040" y="143" font-size="11" fill="#1e293b">   nombre_cafe_especial</text>
+<text x="1040" y="160" font-size="11" fill="#1e293b">   tipo_tueste_grano, jornada</text>
 <text x="1040" y="177" font-size="11" fill="#1e293b">   fecha_inicio, fecha_fin</text>
 <text x="1040" y="194" font-size="11" fill="#1e293b">   estado_ficha</text>
 <rect x="50" y="340" width="310" height="155" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="50" y="340" width="310" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="205" y="359" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">CATEGORIA_CAFE</text>
-<text x="60" y="386" font-size="11" fill="#1e293b">ID codigo_ambiente</text>
-<text x="60" y="403" font-size="11" fill="#1e293b">   nombre_ambiente</text>
-<text x="60" y="420" font-size="11" fill="#1e293b">   capacidad_cupos</text>
-<text x="60" y="437" font-size="11" fill="#1e293b">   subred_cidr_aula</text>
+<text x="60" y="386" font-size="11" fill="#1e293b">ID codigo_categoria</text>
+<text x="60" y="403" font-size="11" fill="#1e293b">   nombre_categoria</text>
+<text x="60" y="420" font-size="11" fill="#1e293b">   meta_unidades_mes</text>
+<text x="60" y="437" font-size="11" fill="#1e293b">   codigo_slug_categoria</text>
 <text x="60" y="454" font-size="11" fill="#1e293b">   estado_ambiente</text>
 <rect x="510" y="340" width="360" height="180" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="510" y="340" width="360" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="690" y="359" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">PEDIDO</text>
 <text x="520" y="386" font-size="11" fill="#1e293b">ID id_pedido</text>
-<text x="520" y="403" font-size="11" fill="#1e293b">   fecha_sesion</text>
-<text x="520" y="420" font-size="11" fill="#1e293b">   hora_apertura, hora_cierre</text>
-<text x="520" y="437" font-size="11" fill="#1e293b">   ip_subred_aula</text>
-<text x="520" y="454" font-size="11" fill="#1e293b">   estado_sesion</text>
+<text x="520" y="403" font-size="11" fill="#1e293b">   fecha_pedido</text>
+<text x="520" y="420" font-size="11" fill="#1e293b">   hora_creacion, hora_despacho</text>
+<text x="520" y="437" font-size="11" fill="#1e293b">   metodo_envio_ciudad</text>
+<text x="520" y="454" font-size="11" fill="#1e293b">   estado_pedido</text>
 <rect x="1030" y="340" width="350" height="175" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
 <rect x="1030" y="340" width="350" height="28" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="1205" y="359" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">PEDIDO_ITEM (Entidad Débil)</text>
-<text x="1040" y="386" font-size="11" fill="#1e293b">ID (id_pedido, numero_secuencia)</text>
-<text x="1040" y="403" font-size="11" fill="#1e293b">   token_payload</text>
-<text x="1040" y="420" font-size="11" fill="#1e293b">   firma_hmac_sha256</text>
+<text x="1040" y="386" font-size="11" fill="#1e293b">ID (id_pedido, numero_linea)</text>
+<text x="1040" y="403" font-size="11" fill="#1e293b">   codigo_item_sku</text>
+<text x="1040" y="420" font-size="11" fill="#1e293b">   hash_verificacion_precio</text>
 <text x="1040" y="437" font-size="11" fill="#1e293b">   fecha_hora_emision / expiracion</text>
 <text x="1040" y="454" font-size="11" fill="#1e293b">   vigente</text>
 <rect x="510" y="620" width="360" height="180" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="510" y="620" width="360" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="690" y="639" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">PUNTOS_HISTORIAL</text>
 <text x="520" y="666" font-size="11" fill="#1e293b">ID id_movimiento</text>
-<text x="520" y="683" font-size="11" fill="#1e293b">   fecha_hora_marcacion</text>
+<text x="520" y="683" font-size="11" fill="#1e293b">   fecha_hora_movimiento</text>
 <text x="520" y="700" font-size="11" fill="#1e293b">   tipo_movimiento</text>
 <text x="520" y="717" font-size="11" fill="#1e293b">   modalidad_registro</text>
 <text x="520" y="734" font-size="11" fill="#1e293b">   ip_origen_cliente</text>
-<text x="520" y="751" font-size="11" fill="#1e293b">   motivo_contingencia</text>
+<text x="520" y="751" font-size="11" fill="#1e293b">   observacion_movimiento</text>
 <rect x="1030" y="620" width="350" height="175" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
 <rect x="1030" y="620" width="350" height="28" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
 <text x="1205" y="639" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ALERTA_INVENTARIO</text>

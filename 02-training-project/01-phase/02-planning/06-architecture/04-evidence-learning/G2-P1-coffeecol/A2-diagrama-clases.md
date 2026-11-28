@@ -25,7 +25,7 @@
    - `<<interface>> IReglaValidacionPedido` cuenta con **3 implementaciones concretas**: `ValidadorTokenSesionJWT`, `ValidadorPreciosServidor` y `ValidadorPuntosFidelizacion`. `ServicioComercioCoffeeCol` invoca `+validar(solicitud, sesion)` sobre la interfaz sin conocer la clase concreta.
    - `<<interface>> IExportadorReporte` cuenta con **2 implementaciones concretas**: `ExportadorCSV` y `ExportadorExcel`.
 4. **Composición (`*--`) y Agregación (`o--`) usadas con criterio («es parte de»):**
-   - **Composición fuerte (`*--`):** `Pedido "1" *-- "1..*" ItemPedido` y `Pedido "1" *-- "0..*" MovimientoPuntos` (los tokens QR de una sesión y sus registros de asistencia son parte constitutiva del ciclo de vida de la sesión).
+   - **Composición fuerte (`*--`):** `Pedido "1" *-- "1..*" ItemPedido` y `Pedido "1" *-- "0..*" MovimientoPuntos` (los ítems de pedido y tokens JWT de una sesión y sus registros de compra y fidelización son parte constitutiva del ciclo de vida de la sesión).
    - **Agregación (`o--`):** `ProductoCafe "1" o-- "1..*" ProductoFavorito` y `ServicioComercioCoffeeCol "1" o-- "1..*" IReglaValidacionPedido` (las estrategias de validación se inyectan en el servicio y pueden existir independientemente).
 5. **Alta cohesión y bajo acoplamiento (Regla 5 de §1.2 de `Rubricas_G2.md`):** Ninguna clase mezcla responsabilidades de áreas distintas:
    - Las clases de dominio (`Usuario`, `ProductoCafe`, `DireccionEnvio`, `Pedido`, `ItemPedido`, `MovimientoPuntos`, `AlertaInventario`) encapsulan únicamente estado y reglas propias de su entidad.
@@ -56,28 +56,28 @@ classDiagram
     -cargoCoordinacion: str
     -dependenciaCentro: str
     +obtenerRol() str
-    +autorizarCreacionFicha(codigo: str) bool
+    +autorizarPublicacionProducto(codigo: str) bool
   }
 
   class GestorComercial {
-    -especialidadTecnica: str
+    -areaComercialCargo: str
     -tipoVinculacion: str
     +obtenerRol() str
-    +puedeAperturarFicha(idFicha: int) bool
+    +puedeGestionarProducto(idFicha: int) bool
   }
 
   class Cliente {
-    -etapaFormacion: str
-    -esVocero: bool
-    -idVoceroOrientador: Optional~int~
+    -nivelFidelizacion: str
+    -esEmbajador: bool
+    -idClienteReferente: Optional~int~
     +obtenerRol() str
-    +solicitarMarcacionQR(token: str, ipOrigen: str) SolicitudEscaneo
+    +confirmarCheckoutPedido(token: str, ipOrigen: str) SolicitudEscaneo
   }
 
   class ProductoCafe {
     -idFicha: int
-    -numeroFicha: str
-    -nombrePrograma: str
+    -codigoSkuCafe: str
+    -nombreCafeEspecial: str
     -jornada: str
     -fechaInicio: date
     -fechaFin: date
@@ -90,18 +90,18 @@ classDiagram
     -idFicha: int
     -idCliente: int
     -fechaVinculacion: date
-    -estadoMatricula: str
-    +activarMatricula() void
+    -nivelPreferencia: str
+    +marcarComoFavorito() void
     +retirarCliente(motivo: str) void
   }
 
   class DireccionEnvio {
     -idAmbiente: int
-    -codigoAmbiente: str
-    -nombreAmbiente: str
-    -capacidadCupos: int
-    -subredCidrAula: str
-    +perteneceASubred(ipCliente: str) bool
+    -codigoCategoria: str
+    -nombreCategoria: str
+    -metaUnidadesMes: int
+    -codigoSlugCategoria: str
+    +validarDisponibilidadCategoria(ipCliente: str) bool
   }
 
   class Pedido {
@@ -109,22 +109,22 @@ classDiagram
     -idFicha: int
     -idGestorComercial: int
     -idAmbiente: int
-    -fechaSesion: date
-    -horaApertura: time
-    -horaCierre: Optional~time~
-    -ipSubredAula: str
-    -estadoSesion: str
+    -fechaPedido: date
+    -horaCreacion: time
+    -horaDespacho: Optional~time~
+    -metodoEnvioCiudad: str
+    -estadoPedido: str
     +activarSesion() void
-    +rotarTokenQR(secretoHmac: str) ItemPedido
+    +agregarItemPedido(secretoHmac: str) ItemPedido
     +cerrarSesion(horaFin: time) int
   }
 
   class ItemPedido {
     -idTokenQr: int
     -idSesion: int
-    -numeroSecuencia: int
-    -tokenPayload: str
-    -firmaHmacSha256: str
+    -numeroLinea: int
+    -codigoItemSku: str
+    -hashVerificacionPrecio: str
     -fechaHoraEmision: datetime
     -fechaHoraExpiracion: datetime
     -vigente: bool
@@ -136,12 +136,12 @@ classDiagram
     -idRegistro: int
     -idSesion: int
     -idCliente: int
-    -fechaHoraMarcacion: datetime
+    -fechaHoraMovimiento: datetime
     -tipoMovimiento: str
     -modalidadRegistro: str
     -ipOrigenCliente: str
-    -motivoContingencia: Optional~str~
-    +marcarContingencia(motivo: str, idGestorComercial: int) void
+    -observacionMovimiento: Optional~str~
+    +aplicarCanjePuntos(motivo: str, idGestorComercial: int) void
     +esPresente() bool
   }
 
@@ -179,9 +179,9 @@ classDiagram
 
   class ServicioComercioCoffeeCol {
     -reglasValidacion: List~IReglaValidacionPedido~
-    +aperturarSesion(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
-    +procesarEscaneoQR(solicitud: SolicitudEscaneo) MovimientoPuntos
-    +cerrarYConsolidarFallas(idSesion: int) List~AlertaInventario~
+    +crearPreliquidacionCarrito(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
+    +procesarCheckoutPedido(solicitud: SolicitudEscaneo) MovimientoPuntos
+    +actualizarEstadoYAlertasStock(idSesion: int) List~AlertaInventario~
   }
 
   class IExportadorReporte {
@@ -240,18 +240,18 @@ classDiagram
 | 1 | `Usuario` *(abstracta)* | Identidad institucional, verificación de hash de contraseña y estado de cuenta. | `RF-01`, `RNF-02` |
 | 2 | `Administrador` | Reglas de autorización para configuración de catálogo académico del centro. | `RF-01`, `RF-02`, `RF-03` |
 | 3 | `GestorComercial` | Verificación de asignación docente sobre fichas y dirección de sesiones. | `RF-01`, `RF-04`, `RF-10`, `RF-11` |
-| 4 | `ClienteRegistrado` | Construcción de solicitud de marcación QR y vínculo con vocero orientador. | `RF-01`, `RF-07` |
-| 5 | `ProductoCafe` | Gestión de vigencia lectiva y conteo de clientes compradores matriculados en el grupo. | `RF-02`, `RF-03`, `RF-04` |
+| 4 | `ClienteRegistrado` | Construcción de solicitud de marcación Checkout/JWT y vínculo con cliente embajador referente. | `RF-01`, `RF-07` |
+| 5 | `ProductoCafe` | Gestión de vigencia comercial y conteo de clientes compradores registrados en el Club Tantico en el grupo. | `RF-02`, `RF-03`, `RF-04` |
 | 6 | `ProductoFavorito` | Estado de inscripción (`ACTIVA`, `RETIRADO`) de un cliente dentro de una ficha. | `RF-03`, `RF-11` |
-| 7 | `DireccionEnvio` | Datos del aula física y comprobación CIDR de pertenencia a subred local. | `RF-02`, `RF-04`, `RF-08` |
-| 8 | `Pedido` | Ciclo de vida de la sesión (`ACTIVA`, `CERRADA`), rotación de QR y cierre. | `RF-04`, `RF-06`, `RF-11` |
+| 7 | `DireccionEnvio` | Datos de la plataforma CoffeeCol física y comprobación CIDR de pertenencia a red segura de sede local. | `RF-02`, `RF-04`, `RF-08` |
+| 8 | `Pedido` | Ciclo de vida de la sesión (`ACTIVA`, `CERRADA`), rotación de Checkout/JWT y cierre. | `RF-04`, `RF-06`, `RF-11` |
 | 9 | `ItemPedido` | Ventana de validez de 30 segundos y verificación de firma `HMAC-SHA256`. | `RF-05`, `RF-06`, `RNF-02` |
-| 10 | `MovimientoPuntos` | Estado individual de asistencia (`PRESENTE`, `CONTINGENCIA`, `EXCUSA`, `INASISTENTE`). | `RF-07`, `RF-09`, `RF-10`, `RF-11` |
+| 10 | `MovimientoPuntos` | Estado individual de compra y fidelización (`ACUMULADO`, `CANJEADO`, `BONIFICADO`, `EXPIRADO`). | `RF-07`, `RF-09`, `RF-10`, `RF-11` |
 | 11 | `AlertaInventario` | Evaluación de umbral de `>= 3` fallas acumuladas y notas de seguimiento. | `RF-13` |
 | 12 | `IReglaValidacionPedido` | Contrato polimórfico para reglas de validación antifraude en checkout de pedido. | `RF-08`, `RF-09`, `RNF-05` |
 | 13 | `ValidadorTokenSesionJWT` | Validación criptográfica `HMAC-SHA256` y expiración de ventana de 30 s. | `RF-05`, `RF-06`, `RF-08`, `RNF-02` |
-| 14 | `ValidadorPreciosServidor` | Comparación de prefijo de red local entre la IP del aula y la IP del móvil. | `RF-08`, `RNF-02` |
-| 15 | `ValidadorPuntosFidelizacion` | Prevención de doble asistencia de un mismo aprendiz en la sesión activa. | `RF-09` |
+| 14 | `ValidadorPreciosServidor` | Comparación de prefijo de red local entre la IP de la plataforma CoffeeCol y la IP del móvil. | `RF-08`, `RNF-02` |
+| 15 | `ValidadorPuntosFidelizacion` | Prevención de doble compra y fidelización de un mismo aprendiz en la sesión activa. | `RF-09` |
 | 16 | `ServicioComercioCoffeeCol` | Orquestación de apertura, evaluación de cadena de validadores y cierre. | `RF-04`, `RF-07`, `RF-08`, `RF-11`, `RF-13` |
 | 17 | `IExportadorReporte` / `ExportadorCSV` / `ExportadorExcel` | Serialización tabular de reportes históricos sin acoplar la lógica de dominio. | `RF-12`, `RNF-05` |
 | 18 | `FabricaExportadorReporte` | Instanciación desacoplada del exportador según el formato pedido por el actor. | `RF-12`, `RNF-05` |

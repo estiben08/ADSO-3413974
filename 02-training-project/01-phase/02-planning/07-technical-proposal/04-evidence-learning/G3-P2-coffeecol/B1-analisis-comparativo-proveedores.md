@@ -12,7 +12,7 @@
 
 Para garantizar una comparación justa y sin sesgos, todas las alternativas se evalúan exactamente contra la **misma especificación técnica y la misma cantidad** definida en el Producto 1 ([`../G3-P1-coffeecol/A2-fichas-tecnicas-diligenciadas.md`](../G3-P1-coffeecol/A2-fichas-tecnicas-diligenciadas.md)):
 - **Categoría 1 · Infraestructura Cloud / VPS Administrado (`Ficha FT-HW-01`, Cantidad = 1 instancia central para 2 sedes durante 36 meses):** Mínimo `2 vCPU`, `4 GB RAM`, `80 GB SSD/NVMe`, `>= 2 TB/mes` de transferencia, SLA `>= 99,5 %` y servicio de *Backups/Snapshots* automáticos activado.
-- **Categoría 2 · Equipos de Red Inalámbrica de Aula (`Ficha FT-HW-02`, Cantidad = 4 unidades físicas: 2 APs por cada una de las 2 sedes):** Estándar `WiFi 6 (802.11ax)` Dual-Band `>= 1800 Mbps`, soporte `>= 150` clientes por AP, puerto `1 Gbps PoE`, soporte `>= 8 SSID con VLAN 802.1Q` y controlador de gestión sin licencia anual obligatoria.
+- **Categoría 2 · Equipos de Red Inalámbrica de Tienda CoffeeCol (`Ficha FT-HW-02`, Cantidad = 4 unidades físicas: 2 APs por cada una de las 2 sedes):** Estándar `WiFi 6 (802.11ax)` Dual-Band `>= 1800 Mbps`, soporte `>= 150` clientes por AP, puerto `1 Gbps PoE`, soporte `>= 8 SSID con VLAN 802.1Q` y controlador de gestión sin licencia anual obligatoria.
 
 ---
 
@@ -59,8 +59,8 @@ Para garantizar una comparación justa y sin sesgos, todas las alternativas se e
 | **1. Adquisición de las 4 unidades físicas** | `4 unidades × Precio_Unitario_COP` | **`$2.580.000`** (`4 × $645.000`) | **`$3.180.000`** (`4 × $795.000`) | **`$3.440.000`** (`4 × $860.000`) |
 | **2. Licencias de controlador SDN (36 meses)** | Licenciamiento anual por AP × 3 años | **`$0`** (Controlador gratuito de por vida) | **`$0`** (UniFi OS gratuito de por vida) | **`$0`** (Portal cloud gratuito) |
 | **3. Soporte técnico y mantenimiento (36 meses)** | Revisión preventiva semestral de red en 2 sedes | `$540.000` | `$540.000` | `$680.000` |
-| **4. Operación eléctrica PoE y ajustes de VLAN (36 meses)** | Consumo PoE (`~13 W × 4 APs`) y reconfiguración de subredes | `$720.000` | `$780.000` | `$840.000` |
-| **5. Capacitación en gestión de SSID/Subredes** | Taller técnico para administradores de las 2 sedes | `$330.000` (6 h) | `$385.000` (7 h) | `$440.000` (8 h) |
+| **4. Operación eléctrica PoE y ajustes de VLAN (36 meses)** | Consumo PoE (`~13 W × 4 APs`) y reconfiguración de redes de las 2 sedes | `$720.000` | `$780.000` | `$840.000` |
+| **5. Capacitación en gestión de SSID/Red de Sedees** | Taller técnico para administradores de las 2 sedes | `$330.000` (6 h) | `$385.000` (7 h) | `$440.000` (8 h) |
 | **TCO TOTAL A 36 MESES (`=SUM(1..5)`)** | **Suma integral de los 5 rubros a 36 meses** | **`$4.170.000 COP`** | **`$4.885.000 COP`** | **`$5.400.000 COP`** |
 
 ---

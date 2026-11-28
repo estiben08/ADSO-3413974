@@ -1,6 +1,6 @@
 # B3 · Propuesta Técnica de Servicios de Tecnología de la Información (Versión 1.0)
 
-**Título de la Oferta:** Diseño, Desarrollo, Despliegue y Soporte del Sistema Web de Control de Asistencia Académica con Código QR Dinámico y Validación Zero-Trust de Subred (`coffeecol`) para Dos Sedes de Formación  
+**Título de la Oferta:** Diseño, Desarrollo, Despliegue y Soporte del Sistema Web de Control de Compra y Fidelización Académica con Código Checkout/JWT Dinámico y Validación Zero-Trust de Red de Sede (`coffeecol`) para Dos Sedes de Formación  
 **Versión:** `1.0` (Oferta Base Inicial) · **Fecha de emisión:** `2026-11-25`  
 **Proponente (Autor GitHub):** `@estiben08` · **Ficha:** 3413974 · Programa ADSO  
 **Contraparte / Cliente Objetivo:** Coordinación Académica y de Infraestructura TI (`@coordinacion-academica-cies`)  
@@ -19,7 +19,7 @@
 6. [Metodología de Desarrollo, EDT de 12 Tareas y Ruta Crítica (CPM)](#6-metodología-de-desarrollo-edt-de-12-tareas-y-ruta-crítica-cpm)
 7. [Equipo de Trabajo, Perfiles y Responsabilidades](#7-equipo-de-trabajo-perfiles-y-responsabilidades)
 8. [Presupuesto, Condiciones Económicas y Flujo a 36 Meses](#8-presupuesto-condiciones-económicas-y-flujo-a-36-meses)
-9. [Matriz de Gestión de Riesgos y Reserva de Contingencia](#9-matriz-de-gestión-de-riesgos-y-reserva-de-contingencia)
+9. [Matriz de Gestión de Riesgos y Reserva de Reserva / Canje](#9-matriz-de-gestión-de-riesgos-y-reserva-de-canje de puntos)
 10. [Garantías, Mantenimiento, Capacitación y Soporte Técnico](#10-garantías-mantenimiento-capacitación-y-soporte-técnico)
 11. [Condiciones Comerciales, Licenciamiento y Propiedad Intelectual](#11-condiciones-comerciales-licenciamiento-y-propiedad-intelectual)
 12. [Vigencia de la Oferta y Anexos Técnicos](#12-vigencia-de-la-oferta-y-anexos-técnicos)
@@ -30,10 +30,10 @@
 
 La presente Propuesta Técnica (`v1.0`) ofrece una solución integral llave en mano —compuesta por software propio a medida (`FT-SW-01`), plataforma de servidor Linux/MySQL optimizada (`FT-SW-02`), infraestructura cloud de alta disponibilidad (`FT-HW-01`) y equipamiento inalámbrico WiFi 6 empresarial para **2 sedes** (`FT-HW-02`)— diseñada para automatizar y blindar contra fraude la compra y fidelización de café de especialidad académica de **120 usuarios totales y hasta 30 usuarios concurrentes en hora pico** (**Variante B**).
 
-El sistema **`coffeecol`** reduce el tiempo de procesamiento de pedidos de café de 12–15 minutos por sesión a **menos de 90 segundos**, eliminando tanto las planillas en papel como la suplantación remota por enlaces compartidos en mensajería. Esto se logra combinando **pedidos en línea con recálculo de precios en servidor y puntos que rotan cada 30 segundos firmados criptográficamente con `HMAC-SHA256`**, **verificación en tiempo real de pertenencia a la misma tarifa de envío y precios reales en servidor**, **panel de monitoreo en vivo con registro auditado de contingencias** y **alertas tempranas automáticas de riesgo de quiebre de stock / abandono de compra** al acumular 3 o más unidades críticas de inventario / alertas.
+El sistema **`coffeecol`** reduce el tiempo de procesamiento de pedidos de café de 12–15 minutos por sesión a **menos de 90 segundos**, eliminando tanto las planillas en papel como la suplantación remota por enlaces compartidos en mensajería. Esto se logra combinando **pedidos en línea con recálculo de precios en servidor y puntos que rotan cada 30 segundos firmados criptográficamente con `HMAC-SHA256`**, **verificación en tiempo real de pertenencia a la misma tarifa de envío y precios reales en servidor**, **panel de monitoreo en vivo con registro auditado de canjes de puntos y bonos** y **alertas tempranas automáticas de riesgo de quiebre de stock / abandono de compra** al acumular 3 o más unidades críticas de inventario / alertas.
 
 - **Plazo de ejecución e implantación:** **45 días hábiles (9 semanas / 4 Sprints Scrum)** hasta la puesta en producción en las 2 sedes, más acompañamiento y soporte continuo.
-- **Inversión Total Oferta `v1.0` (Primer Año, con Contingencia, Margen del 15 % e IVA del 19 % incluidos):** **`$41.019.860 COP`** (frente al tope de `$70.000.000 COP` de la Variante B, generando un **ahorro presupuestal inmediato de `$28.980.140 COP`, equivalente al `41,4 %`** del presupuesto máximo del cliente).
+- **Inversión Total Oferta `v1.0` (Primer Año, con Reserva / Canje, Margen del 15 % e IVA del 19 % incluidos):** **`$41.019.860 COP`** (frente al tope de `$70.000.000 COP` de la Variante B, generando un **ahorro presupuestal inmediato de `$28.980.140 COP`, equivalente al `41,4 %`** del presupuesto máximo del cliente).
 - **Costo Total de Operación y Propiedad a 36 Meses (con IVA):** **`$58.072.630 COP`** (`$41.019.860` en el Año 1 y `$8.526.385/año` en los Años 2 y 3).
 
 ---
@@ -42,8 +42,8 @@ El sistema **`coffeecol`** reduce el tiempo de procesamiento de pedidos de café
 
 A partir del diagnóstico de campo realizado en los categorías y puntos de despacho de café (`03-execute/16-week` a `19-week`), la institución enfrenta tres dolores operativos críticos en sus **2 sedes**:
 1. **Pérdida de tiempo efectivo de formación:** En una jornada con `8 sesiones diarias` entre las 2 sedes (`1.920 sesiones/año`), invertir 12 minutos por clase pasando lista en papel consume **`384 horas de formación al año`**.
-2. **Suplantación remota en formularios digitales simples:** Cuando se utilizan enlaces fijos o pedidos de café estáticos, los clientes compradores en aula envían una captura por WhatsApp a compañeros ausentes, quienes registran asistencia desde sus hogares o desde redes móviles externas.
-3. **Detección tardía del riesgo de quiebre de stock / abandono de compra estudiantil:** La consolidación manual de planillas al final del mes retrasa la identificación de clientes compradores que acumulan 3 o más fallas consecutivas, impidiendo la intervención preventiva oportuna de Bienestar al Cliente.
+2. **Suplantación remota en formularios digitales simples:** Cuando se utilizan enlaces fijos o pedidos de café estáticos, los clientes compradores en línea envían una captura por WhatsApp a compañeros ausentes, quienes registran compra y fidelización desde sus hogares o desde redes móviles externas.
+3. **Detección tardía del riesgo de quiebre de stock / abandono de compra estudiantil:** La consolidación manual de planillas al final del mes retrasa la identificación de clientes compradores que acumulan 3 o más fallas consecutivas, impidiendo la intervención preventiva oportuna de Tostaduría y Abastecimiento CoffeeCol.
 
 **Beneficio cuantificable de la solución:** Reducción del `88 %` en el tiempo de compra y fidelización de café de especialidad (de 12 min a `< 1,5 min`), bloqueo del `100 %` de los intentos de registro desde redes externas a las 2 sedes (`RF-08`) y emisión instantánea (`0 días de retraso`) de alertas de quiebre de stock / abandono de compra al cerrar cada sesión (`RF-13`).
 
@@ -54,18 +54,18 @@ A partir del diagnóstico de campo realizado en los categorías y puntos de desp
 ### 3.1 Qué Incluye la Propuesta (Dentro del Alcance)
 1. **Software propio `coffeecol v1.0` (`FT-SW-01`):** Cubre el 100 % de los **13 Requisitos Funcionales (`RF-01` a `RF-13`)** y **5 Requisitos No Funcionales (`RNF-01` a `RNF-05`)**:
    - Autenticación RBAC (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`) con hash `bcrypt` (costo 12) + sal y cumplimiento de Ley 1581 de 2012 (`CU-01`).
-   - Administración de centros, ambientes con subred CIDR, fichas e importación masiva de los 120 usuarios (`CU-02`).
+   - Administración de centros, ambientes con red segura de sede CIDR, fichas e importación masiva de los 120 usuarios (`CU-02`).
    - Apertura de sesión por ambiente y proyección de carrito persistente y checkout validado con JWT firmado con `HMAC-SHA256` que rota cada 30 s (`CU-03`, `CU-04`).
-   - Escaneo móvil en navegador (*Mobile-First* `>= 360px`) con validación polimórfica de firma HMAC, subred IP local y unicidad por sesión (`CU-05`, `CU-06`).
-   - Registro manual de puntos (Espresso / Plata / Oro) con justificación obligatoria (`CU-07`), monitoreo en vivo y cierre con marcación automática de inasistentes (`CU-08`).
+   - Escaneo móvil en navegador (*Mobile-First* `>= 360px`) con validación polimórfica de firma HMAC, tarifa y precios en servidor local y unicidad por sesión (`CU-05`, `CU-06`).
+   - Registro manual de puntos (Espresso / Plata / Oro) con justificación obligatoria (`CU-07`), monitoreo en vivo y cierre con marcación automática de productos con stock agotado (`CU-08`).
    - Exportación histórica en *streaming* a `CSV` y `Excel (.xlsx)` (`CU-09`) y alertas tempranas automáticas al acumular `>= 3` unidades críticas de inventario / alertas (`CU-10`).
 2. **Infraestructura Cloud y Base de Datos (`FT-SW-02` y `FT-HW-01`):** Aprovisionamiento de servidor VPS Cloud DigitalOcean Droplet Premium (`2 vCPU`, `4 GB RAM`, `80 GB NVMe`, backups automáticos y bucket S3 cifrado `AES-256`) con Ubuntu 24.04 LTS, Nginx 1.26 (`TLS 1.3`), Gunicorn (4 workers) y MySQL 8.0 (11 tablas en 3FN con `MySQLConnectionPool` de 20 conexiones).
-3. **Equipamiento de Red Inalámbrica para las 2 Sedes (`FT-HW-02`):** Suministro, instalación y configuración de **4 Terminales POS / Puntos de Red WiFi 6 de Tostaduría y Tienda Empresariales TP-Link Omada EAP650** (2 por sede) y **2 Switches Gigabit PoE** con configuración de VLANs y subredes CIDR por aula.
+3. **Equipamiento de Red Inalámbrica para las 2 Sedes (`FT-HW-02`):** Suministro, instalación y configuración de **4 Terminales POS / Puntos de Red WiFi 6 de Tostaduría y Tienda Empresariales TP-Link Omada EAP650** (2 por sede) y **2 Switches Gigabit PoE** con configuración de VLANs y redes seguras de las 2 sedes por tienda CoffeeCol.
 4. **Capacitación, Documentación y Soporte:** 2 talleres de transferencia (uno por sede), manuales técnico y de usuario, 12 meses de garantía y bolsa de soporte técnico mensual (`6 horas/mes`) con simulacro mensual de restauración de backups.
 
 ### 3.2 Qué No Incluye la Propuesta (Exclusiones Justificadas)
-- **Computadores de escritorio/proyectores de aula (`Nodo 1`) y teléfonos móviles de clientes compradores (`Nodo 2`):** Se utilizan los equipos de aula ya existentes en las 2 sedes y los smartphones personales de los clientes compradores (*BYOD*).
-- **Integración automática por API privada con SofíaPlus:** SofíaPlus no expone una API pública de escritura para terceros; la integración se realiza mediante importación de listados y exportación homologada en CSV/Excel (`RF-03`, `RF-12`).
+- **Computadores de escritorio/proyectores de tienda/tostaduría (`Nodo 1`) y teléfonos móviles de clientes compradores (`Nodo 2`):** Se utilizan los equipos de tienda/tostaduría ya existentes en las 2 sedes y los smartphones personales de los clientes compradores (*BYOD*).
+- **Integración automática por API privada con ERP / Catálogo Cafetero:** ERP / Catálogo Cafetero no expone una API pública de escritura para terceros; la integración se realiza mediante importación de listados y exportación homologada en CSV/Excel (`RF-03`, `RF-12`).
 - **Obras civiles o licencias propietarias de Windows/Oracle:** El stack opera 100 % sobre Linux y MySQL Community con costo `$0` en licencias de motor.
 
 ### 3.3 Supuestos del Ejercicio (Variante B · Anexo A)
@@ -112,10 +112,10 @@ Se definen **12 tareas** (superando el mínimo exigible de 10), indicando duraci
 | **T-03** | Sprint 1 | Adquisición e instalación física de 4 APs WiFi 6 y 2 Switches en las 2 sedes | **6 d** | `T-01` | 4 | 10 | 14 | 20 | **10 días** | No (Paralela) | Red WiFi 6 instalada en Sede 1 y Sede 2 |
 | **T-04** | Sprint 2 | Aprovisionamiento VPS Cloud DigitalOcean, Ubuntu 24.04, MySQL 8.0 y Pool `PyMySQL` | **4 d** | `T-02` | 9 | 13 | 9 | 13 | **0 días** | **SÍ (Crítica)** | **Hito 2 (Día 13):** Entorno Cloud y BD activos |
 | **T-05** | Sprint 2 | Codificación `ComponenteAutenticacionSeguridad` (`bcrypt`, RBAC, Ley 1581) y `Catalogo` | **6 d** | `T-04` | 13 | 19 | 13 | 19 | **0 días** | **SÍ (Crítica)** | Módulos `CU-01` y `CU-02` verificados |
-| **T-06** | Sprint 2 | Configuración de VLANs, subredes CIDR por ambiente y pruebas de cobertura en 2 sedes | **4 d** | `T-03`, `T-04` | 13 | 17 | 20 | 24 | **7 días** | No (Paralela) | Subredes `192.168.10.0/24` y `20.0/24` listas |
-| **T-07** | Sprint 3 | Codificación `ComponenteCarritoCheckout` (rotación 30 s y firma `HMAC-SHA256`) | **6 d** | `T-05` | 19 | 25 | 19 | 25 | **0 días** | **SÍ (Crítica)** | Motor QR dinámico (`CU-03`, `CU-04`) |
-| **T-08** | Sprint 3 | Codificación `ComponentePedidosFidelizacion` (3 Estrategias: HMAC, Subred IP, Unicidad + Contingencia) | **7 d** | `T-06`, `T-07` | 25 | 32 | 25 | 32 | **0 días** | **SÍ (Crítica)** | **Hito 3 (Día 32):** Validador Zero-Trust (`CU-05` a `CU-08`) |
-| **T-09** | Sprint 3 | Desarrollo de Vistas Responsivas *Mobile-First* (`>=360px`) y Tablero AJAX en vivo | **5 d** | `T-07` | 25 | 30 | 27 | 32 | **2 días** | No (Paralela) | Interfaces web móvil y de aula integradas |
+| **T-06** | Sprint 2 | Configuración de VLANs, redes seguras de las 2 sedes por ambiente y pruebas de cobertura en 2 sedes | **4 d** | `T-03`, `T-04` | 13 | 17 | 20 | 24 | **7 días** | No (Paralela) | Red de Sedees `192.168.10.0/24` y `20.0/24` listas |
+| **T-07** | Sprint 3 | Codificación `ComponenteCarritoCheckout` (rotación 30 s y firma `HMAC-SHA256`) | **6 d** | `T-05` | 19 | 25 | 19 | 25 | **0 días** | **SÍ (Crítica)** | Motor de Checkout y Puntos dinámico (`CU-03`, `CU-04`) |
+| **T-08** | Sprint 3 | Codificación `ComponentePedidosFidelizacion` (3 Estrategias: HMAC, Red de Sede IP, Unicidad + Reserva / Canje) | **7 d** | `T-06`, `T-07` | 25 | 32 | 25 | 32 | **0 días** | **SÍ (Crítica)** | **Hito 3 (Día 32):** Validador Zero-Trust (`CU-05` a `CU-08`) |
+| **T-09** | Sprint 3 | Desarrollo de Vistas Responsivas *Mobile-First* (`>=360px`) y Tablero AJAX en vivo | **5 d** | `T-07` | 25 | 30 | 27 | 32 | **2 días** | No (Paralela) | Interfaces web móvil y de tienda/tostaduría integradas |
 | **T-10** | Sprint 4 | Codificación `ComponenteReportesAlertas` (Fábrica CSV/Excel streaming y Alertas `>=3` fallas) | **5 d** | `T-08`, `T-09` | 32 | 37 | 32 | 37 | **0 días** | **SÍ (Crítica)** | Módulos `CU-09` y `CU-10` operativos |
 | **T-11** | Sprint 4 | Configuración Nginx `TLS 1.3`, script de backup cifrado `AES-256` y pruebas de carga (30 conc.) | **5 d** | `T-10` | 37 | 42 | 37 | 42 | **0 días** | **SÍ (Crítica)** | Acta de pruebas de estrés (`p95 <= 1,5 s`) y backup |
 | **T-12** | Sprint 4 | Capacitación en las 2 sedes, despliegue final a producción y firma de Acta de Entrega | **3 d** | `T-11` | 42 | 45 | 42 | 45 | **0 días** | **SÍ (Crítica)** | **Hito 4 (Día 45):** Salida a Producción en 2 Sedes |
@@ -132,7 +132,7 @@ Se definen **12 tareas** (superando el mínimo exigible de 10), indicando duraci
 
 | Rol en el Proyecto | Responsable / Perfil | Dedicación (Horas PERT) | Responsabilidades Principales en la Ejecución |
 |---|---|---|---|
-| **Líder Técnico, Arquitecto y Desarrollador Backend Senior** | `@estiben08` (Tecnólogo ADSO) | `180 horas` | Diseño arquitectónico en 3 capas, modelo de datos 3FN, implementación de patrones Estrategia/Fábrica/Fachada, motor QR `HMAC-SHA256`, validador de subred IP y pruebas unitarias. |
+| **Líder Técnico, Arquitecto y Desarrollador Backend Senior** | `@estiben08` (Tecnólogo ADSO) | `180 horas` | Diseño arquitectónico en 3 capas, modelo de datos 3FN, implementación de patrones Estrategia/Fábrica/Fachada, motor de Checkout y Puntos `HMAC-SHA256`, validador de tarifa y precios en servidor y pruebas unitarias. |
 | **Desarrollador Frontend Web e Ingeniero DevOps / Redes** | Especialista de Apoyo ADSO (`1 perfil`) | `90 horas` | Maquetación *Mobile-First* (`>=360px`), tablero AJAX del gestor comercial, aprovisionamiento VPS Linux/Nginx/Gunicorn `TLS 1.3`, configuración de los 4 APs WiFi 6 en las 2 sedes y pruebas de carga. |
 | **Total Esfuerzo de Ingeniería** | **Equipo de 2 profesionales** | **`270 horas PERT`** | Cobertura del 100 % de las 12 tareas de la EDT (`T-01` a `T-12`). |
 
@@ -147,29 +147,29 @@ El detalle completo con fórmulas vivas se entrega en [`B2-presupuesto-software-
 | **Subtotal Software y Servicios (Categorías 1, 2, 4 parcial y 5)** | `$20.992.500` | `$29.552.500` | Hoja `4_Presupuesto_v1.0` Celda `J17` / `K17` |
 | **Subtotal Hardware e Infraestructura (Categorías 3 y 4 VPS Cloud)** | `$5.862.400` | `$8.627.200` | Hoja `4_Presupuesto_v1.0` Celda `J18` / `K18` |
 | **SUBTOTAL COSTOS DIRECTOS E INDIRECTOS** | **`$26.854.900`** | **`$38.179.700`** | Hoja `4_Presupuesto_v1.0` Celda `J19` / `K19` |
-| **6. Reserva de Contingencia (`=SUM(Valores Esperados Riesgos)` = `9,10 %`)** | **`$2.445.000`** | **`$3.300.750`** | Hoja `3_Matriz_Riesgos` Celda `I11` → `J20` |
-| **COSTO TOTAL CON CONTINGENCIA** | **`$29.299.900`** | **`$41.480.450`** | Hoja `4_Presupuesto_v1.0` Celda `J22` / `K22` |
+| **6. Reserva de Reserva / Canje (`=SUM(Valores Esperados Riesgos)` = `9,10 %`)** | **`$2.445.000`** | **`$3.300.750`** | Hoja `3_Matriz_Riesgos` Celda `I11` → `J20` |
+| **COSTO TOTAL CON CANJEADO** | **`$29.299.900`** | **`$41.480.450`** | Hoja `4_Presupuesto_v1.0` Celda `J22` / `K22` |
 | **Margen Comercial (`15 %` Margen sobre Precio: `Precio = Costo / 0,85`)** | `$5.170.571` | `$7.320.079` | Hoja `4_Presupuesto_v1.0` Celda `J23` / `K23` |
 | **PRECIO DE VENTA ANTES DE IVA** | **`$34.470.471`** | **`$48.800.529`** | Hoja `4_Presupuesto_v1.0` Celda `J24` / `K24` |
-| **IVA (`19 %` aplicado al final sobre Precio con Contingencia)** | `$6.549.389` | `$9.272.101` | Hoja `4_Presupuesto_v1.0` Celda `J25` / `K25` |
+| **IVA (`19 %` aplicado al final sobre Precio con Reserva / Canje)** | `$6.549.389` | `$9.272.101` | Hoja `4_Presupuesto_v1.0` Celda `J25` / `K25` |
 | **PRECIO TOTAL DE VENTA CON IVA INCLUIDO (OFERTA v1.0)** | **`$41.019.860`** | **`$58.072.630`** | Hoja `4_Presupuesto_v1.0` Celda `J26` / `K26` |
 
 ---
 
-## 9. Matriz de Gestión de Riesgos y Reserva de Contingencia
+## 9. Matriz de Gestión de Riesgos y Reserva de Reserva / Canje
 
-Siguiendo la plantilla del Anexo B (`Rubricas_G3.md`), se identifican y cuantifican **7 riesgos del proyecto** (superando el mínimo exigible de 6). La suma de los valores esperados (`Probabilidad × Impacto`) de los riesgos cubiertos determina exactamente la **Reserva de Contingencia de `$2.445.000 COP`** (`9,10 %` del subtotal):
+Siguiendo la plantilla del Anexo B (`Rubricas_G3.md`), se identifican y cuantifican **7 riesgos del proyecto** (superando el mínimo exigible de 6). La suma de los valores esperados (`Probabilidad × Impacto`) de los riesgos cubiertos determina exactamente la **Reserva de Reserva / Canje de `$2.445.000 COP`** (`9,10 %` del subtotal):
 
 | N.º | Riesgo | Causa | Probabilidad (%) | Impacto ($ COP) | Valor Esperado ($) `=Prob × Imp` | Respuesta (Evitar, Mitigar, Transferir, Aceptar) | Responsable |
 |---|---|---|---|---|---|---|---|
-| **R1** | Separación de subredes VLAN entre PC del aula (Ethernet) y WiFi de clientes compradores en alguna de las 2 sedes | Configuración previa de routers del centro que aísla la LAN cableada respecto de la WLAN | `25,0 %` | `$2.400.000` | **`$600.000`** | **Mitigar:** Configurar tabla de subredes CIDR autorizadas por ambiente en BD y mapeo VLAN 802.1Q en los 4 APs TP-Link EAP650 (`T-06`). | `@estiben08` (Redes) |
+| **R1** | Separación de segmentos de red de tostaduría y tienda entre PC de la plataforma CoffeeCol (Ethernet) y WiFi de clientes compradores en alguna de las 2 sedes | Configuración previa de routers del centro que aísla la LAN cableada respecto de la WLAN | `25,0 %` | `$2.400.000` | **`$600.000`** | **Mitigar:** Configurar tabla de redes seguras de las 2 sedes autorizadas por ambiente en BD y mapeo VLAN 802.1Q en los 4 APs TP-Link EAP650 (`T-06`). | `@estiben08` (Redes) |
 | **R2** | Saturación de canal WiFi o demora `> 1,5 s` cuando 30 clientes compradores escanean en la misma ventana de 30 s | Interferencia en banda 2,4 GHz o apertura repetida de conexiones TCP a MySQL | `20,0 %` | `$2.200.000` | **`$440.000`** | **Mitigar:** Usar banda 5 GHz WiFi 6 (`OFDMA`), `MySQLConnectionPool` de 20 conexiones pre-abiertas y validación HMAC en memoria (`T-08`, `T-11`). | `@estiben08` (Backend) |
 | **R3** | Incompatibilidad legal GPLv2 del conector MySQL frente a cláusulas contractuales de propiedad intelectual | Uso del paquete `mysql-connector-python` (GPLv2) sin excepción FOSS aplicable | `15,0 %` | `$1.600.000` | **`$240.000`** | **Evitar / Mitigar:** Reemplazar por el conector `PyMySQL` + `DBUtils` bajo licencia permisiva **MIT** (`PR-03`, 4 horas). | `@estiben08` (Arquitectura) |
 | **R4** | Caída temporal o falla de disco en el nodo VPS Cloud durante jornada académica (comprometiendo el `99,5 %`) | Incidente físico en el centro de datos cloud o corrupción de volumen | `15,0 %` | `$2.500.000` | **`$375.000`** | **Transferir / Mitigar:** SLA `99,99 %` de DigitalOcean + backup diario cifrado `AES-256` en S3 externo + simulacro mensual (`RTO <= 2 h`). | `@estiben08` (DevOps) |
-| **R5** | Intento de fraude fotografiando el QR en el aula y enviándolo por mensajería a clientes compradores externos | Colaboración indebida entre un cliente dentro del salón y otro fuera de la sede | `30,0 %` | `$1.800.000` | **`$540.000`** | **Mitigar:** Triple candado Zero-Trust: rotación cada 30 s + firma `HMAC-SHA256` + validación obligatoria de IP en la misma subred del aula (`CU-06`). | `@estiben08` (Seguridad) |
-| **R6** | Retraso en la entrega de listados oficiales de fichas y clientes compradores de las 2 sedes para poblar el sistema | Demoras operativas en la descarga de reportes planos desde SofíaPlus | `15,0 %` | `$200.000` | **`$30.000`** | **Mitigar:** Incluir importador masivo por copiado/pegado de documentos (`RF-03`) que permite a cada instructor cargar su ficha en 30 segundos. | `@estiben08` (Analista) |
-| **R7** | Subida de la TRM por encima de `$4.000 COP/USD` en la facturación mensual de nube | Volatilidad cambiaria USD/COP durante el año de operación | `20,0 %` | `$1.100.000` | **`$220.000`** | **Aceptar con reserva:** Cubrir diferencial cambiario con la reserva de contingencia financiera. | `@estiben08` (Finanzas) |
-| | **TOTAL RESERVA DE CONTINGENCIA (Suma de Valores Esperados cubiertos con reserva)** | | | | **`$2.445.000 COP`** | **Equivale al `9,10 %` del subtotal de costos (`$26.854.900`), dentro del rango `5 % a 15 %` del Anexo D.** | |
+| **R5** | Intento de fraude fotografiando el Checkout/JWT en la tienda virtual CoffeeCol y enviándolo por mensajería a clientes compradores externos | Colaboración indebida entre un cliente dentro del salón y otro fuera de la sede | `30,0 %` | `$1.800.000` | **`$540.000`** | **Mitigar:** Triple candado Zero-Trust: rotación cada 30 s + firma `HMAC-SHA256` + validación obligatoria de IP en la misma red segura de sede de la plataforma CoffeeCol (`CU-06`). | `@estiben08` (Seguridad) |
+| **R6** | Retraso en la entrega de listados oficiales de fichas y clientes compradores de las 2 sedes para poblar el sistema | Demoras operativas en la descarga de reportes planos desde ERP / Catálogo Cafetero | `15,0 %` | `$200.000` | **`$30.000`** | **Mitigar:** Incluir importador masivo por copiado/pegado de documentos (`RF-03`) que permite a cada instructor cargar su ficha en 30 segundos. | `@estiben08` (Analista) |
+| **R7** | Subida de la TRM por encima de `$4.000 COP/USD` en la facturación mensual de nube | Volatilidad cambiaria USD/COP durante el año de operación | `20,0 %` | `$1.100.000` | **`$220.000`** | **Aceptar con reserva:** Cubrir diferencial cambiario con la reserva de canje de puntos financiera. | `@estiben08` (Finanzas) |
+| | **TOTAL RESERVA DE CANJEADO (Suma de Valores Esperados cubiertos con reserva)** | | | | **`$2.445.000 COP`** | **Equivale al `9,10 %` del subtotal de costos (`$26.854.900`), dentro del rango `5 % a 15 %` del Anexo D.** | |
 
 *(Nota: En la hoja `3_Matriz_Riesgos` del archivo `.xlsx`, los 7 riesgos tienen la fórmula exacta `=D*E` cuya suma directa es `$2.445.000 COP`).*
 
@@ -188,7 +188,7 @@ Siguiendo la plantilla del Anexo B (`Rubricas_G3.md`), se identifican y cuantifi
 
 ### 11.1 Forma e Hitos de Pago
 - **Pago 1 (`30 %` a la firma del contrato e Hito 1 — Día 4):** Contra entrega y aprobación de las especificaciones técnicas definitivas y orden de compra del equipamiento WiFi 6 de las 2 sedes (`$12.305.958 COP` con IVA).
-- **Pago 2 (`40 %` al Hito 3 — Día 32):** Contra entrega de la infraestructura Cloud/WiFi 6 instalada y demostración funcional del motor QR dinámico y validador Zero-Trust (`$16.407.944 COP` con IVA).
+- **Pago 2 (`40 %` al Hito 3 — Día 32):** Contra entrega de la infraestructura Cloud/WiFi 6 instalada y demostración funcional del motor de Checkout y Puntos dinámico y validador Zero-Trust (`$16.407.944 COP` con IVA).
 - **Pago 3 (`30 %` al Hito 4 — Día 45):** Contra salida a producción en las 2 sedes, pruebas de carga superadas (`p95 <= 1,5 s` con 30 usuarios concurrentes), capacitación realizada y firma del Acta de Entrega y Aceptación Final (`$12.305.958 COP` con IVA).
 
 ### 11.2 Propiedad Intelectual y Licenciamiento (Ley 23 de 1982, Ley 1450 de 2011 Art. 28 y Decisión Andina 351 de 1993)

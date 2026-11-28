@@ -3,49 +3,49 @@
 <rect x="20" y="15" width="1060" height="690" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
 <rect x="20" y="15" width="1060" height="44" rx="10" fill="#0f172a"/>
 <circle cx="45" cy="37" r="7" fill="#ef4444"/><circle cx="67" cy="37" r="7" fill="#f59e0b"/><circle cx="89" cy="37" r="7" fill="#22c55e"/>
-<text x="125" y="42" fill="#e2e8f0" font-size="13" font-weight="bold">https://coffeecol.sena.edu.co · Pantalla 2 · Interfaz Móvil del Cliente (Escaneo QR y Comprobante)</text>
+<text x="125" y="42" fill="#e2e8f0" font-size="13" font-weight="bold">https://tanticocafe.coffeecol.co · Pantalla 2 · Checkout de Pedido, Recálculo en Servidor y Comprobante de Orden</text>
 <rect x="40" y="75" width="1020" height="48" rx="6" fill="#1e3a8a"/>
-<text x="60" y="104" fill="#ffffff" font-size="15" font-weight="bold">RÓTULO DE TRAZABILIDAD: CU-05 Confirmar pedido en checkout + CU-06 Validar precios en servidor y token JWT (RF-07, RF-08, RF-09)</text>
+<text x="60" y="104" fill="#ffffff" font-size="15" font-weight="bold">RÓTULO DE TRAZABILIDAD: CU-05 Confirmar pedido en checkout + CU-06 Validar precios en servidor, stock y token JWT (RF-07, RF-08, RF-09)</text>
 <rect x="810" y="84" width="235" height="30" rx="15" fill="#38bdf8"/>
-<text x="927" y="104" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Rol: Cliente SENA</text>
+<text x="927" y="104" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Rol: Cliente Registrado CoffeeCol</text>
 <rect x="40" y="140" width="320" height="535" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
-<text x="58" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista Móvil A: Escaneo de QR (CU-05)</text>
-<text x="58" y="194" font-size="12.5" fill="#334155">📱 Cliente: @estiben08 (Ficha 3413974)</text>
-<text x="58" y="218" font-size="12.5" fill="#334155">📶 Red detectada: WiFi-SENA-AMB302</text>
-<text x="58" y="242" font-size="12.5" fill="#334155">   (Subred 192.168.10.45 - Coincide ✓)</text>
+<text x="58" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista A: Formulario de Checkout (CU-05)</text>
+<text x="58" y="194" font-size="12.5" fill="#334155">👤 Cliente: @estiben08 (Nivel Plata · 620 pts)</text>
+<text x="58" y="218" font-size="12.5" fill="#334155">📍 Dirección: Cra 5 #10-42, Neiva - Huila</text>
+<text x="58" y="242" font-size="12.5" fill="#334155">   (Dirección principal guardada ✓)</text>
 <text x="58" y="266" font-size="12.5" fill="#334155">┌─────────────────────────────┐</text>
-<text x="58" y="290" font-size="12.5" fill="#334155">│   [ Visor Cámara Móvil ]    │</text>
-<text x="58" y="314" font-size="12.5" fill="#334155">│      ┌───────────────┐      │</text>
-<text x="58" y="338" font-size="12.5" fill="#334155">│      │  Enfocando QR │      │</text>
-<text x="58" y="362" font-size="12.5" fill="#334155">│      └───────────────┘      │</text>
+<text x="58" y="290" font-size="12.5" fill="#334155">│ Resumen de Orden a Procesar │</text>
+<text x="58" y="314" font-size="12.5" fill="#334155">│ • 3 productos de café       │</text>
+<text x="58" y="338" font-size="12.5" fill="#334155">│ • Subtotal: $155.000 COP    │</text>
+<text x="58" y="362" font-size="12.5" fill="#334155">│ • Envío: GRATIS ($0 COP)    │</text>
 <text x="58" y="386" font-size="12.5" fill="#334155">└─────────────────────────────┘</text>
-<text x="58" y="410" font-size="12.5" fill="#334155">[ Botón: Confirmar Lectura de QR ]</text>
-<text x="58" y="434" font-size="12.5" fill="#334155">Estado: Validando firma y subred (CU-06)...</text>
+<text x="58" y="410" font-size="12.5" fill="#334155">[ Botón: Confirmar Pedido #ORD-2026 ]</text>
+<text x="58" y="434" font-size="12.5" fill="#334155">Estado: Validando precios y stock (CU-06)...</text>
 <rect x="385" y="140" width="330" height="535" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-<text x="403" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista Móvil B: Comprobante Exitoso</text>
-<text x="403" y="194" font-size="12.5" fill="#334155">✅ ASISTENCIA CONFIRMADA</text>
+<text x="403" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista B: Pedido Confirmado con Éxito</text>
+<text x="403" y="194" font-size="12.5" fill="#334155">✅ PEDIDO CONFIRMADO EN COFFEECOL</text>
 <text x="403" y="218" font-size="12.5" fill="#334155">─────────────────────────────────</text>
-<text x="403" y="242" font-size="12.5" fill="#334155">• Ficha: 3413974 · ADSO</text>
-<text x="403" y="266" font-size="12.5" fill="#334155">• Ambiente: AMB-302 Laboratorio</text>
-<text x="403" y="290" font-size="12.5" fill="#334155">• Fecha: 2026-11-27</text>
-<text x="403" y="314" font-size="12.5" fill="#334155">• Hora exacta: 07:06:14 a. m.</text>
-<text x="403" y="338" font-size="12.5" fill="#334155">• Estado: PRESENTE (Validado por QR)</text>
-<text x="403" y="362" font-size="12.5" fill="#334155">• Verificación HMAC: Válida ✓</text>
-<text x="403" y="386" font-size="12.5" fill="#334155">• Verificación Subred: 192.168.10.0/24 ✓</text>
-<text x="403" y="410" font-size="12.5" fill="#334155">• Código Comprobante: #AST-2026-0984</text>
-<text x="403" y="434" font-size="12.5" fill="#334155">[ Botón: Ver Mi Historial de Asistencia ]</text>
+<text x="403" y="242" font-size="12.5" fill="#334155">• Número de Pedido: #PED-2026-0148</text>
+<text x="403" y="266" font-size="12.5" fill="#334155">• Sede Despacho: Tostaduría Neiva - Huila</text>
+<text x="403" y="290" font-size="12.5" fill="#334155">• Fecha: 2026-11-27 · Hora: 10:15:22 a. m.</text>
+<text x="403" y="314" font-size="12.5" fill="#334155">• Total Recalculado Servidor: $155.000 COP</text>
+<text x="403" y="338" font-size="12.5" fill="#334155">• Estado Inicial: PENDIENTE DE DESPACHO</text>
+<text x="403" y="362" font-size="12.5" fill="#334155">• Verificación Precios Catálogo: Válida ✓</text>
+<text x="403" y="386" font-size="12.5" fill="#334155">• Puntos Otorgados: +155 pts (Total: 775 pts)</text>
+<text x="403" y="410" font-size="12.5" fill="#334155">• Nivel Fidelización: PLATA (Faltan 225 a Oro)</text>
+<text x="403" y="434" font-size="12.5" fill="#334155">[ Botón: Ver Seguimiento en Mi Perfil ]</text>
 <rect x="740" y="140" width="320" height="535" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
-<text x="758" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista Móvil C: Flujo Alterno / Excepción</text>
-<text x="758" y="194" font-size="12.5" fill="#334155">⚠️ AVISO DE VALIDACIÓN (CU-06)</text>
+<text x="758" y="168" font-size="14" font-weight="bold" fill="#0f172a">Vista C: Flujo Alterno / Excepción (CU-06)</text>
+<text x="758" y="194" font-size="12.5" fill="#334155">⚠️ AVISO DE VALIDACIÓN DE CHECKOUT</text>
 <text x="758" y="218" font-size="12.5" fill="#334155">─────────────────────────────────</text>
-<text x="758" y="242" font-size="12.5" fill="#334155">Caso Alterno 4a (QR recién rotado):</text>
-<text x="758" y="266" font-size="12.5" fill="#334155">«El pedido en checkout acaba de actualizarse.</text>
-<text x="758" y="290" font-size="12.5" fill="#334155"> Por favor enfoca el nuevo código en</text>
-<text x="758" y="314" font-size="12.5" fill="#334155"> pantalla para completar tu registro.»</text>
+<text x="758" y="242" font-size="12.5" fill="#334155">Caso Alterno 4a (Cambio de precio/oferta):</text>
+<text x="758" y="266" font-size="12.5" fill="#334155">«El precio de promoción de un café cambió.</text>
+<text x="758" y="290" font-size="12.5" fill="#334155"> Se actualizó el total con el precio real</text>
+<text x="758" y="314" font-size="12.5" fill="#334155"> del servidor para tu confirmación.»</text>
 <text x="758" y="338" font-size="12.5" fill="#334155">─────────────────────────────────</text>
-<text x="758" y="362" font-size="12.5" fill="#334155">Caso Excepción 5b (Subred externa):</text>
-<text x="758" y="386" font-size="12.5" fill="#334155">«Rechazado: Tu dispositivo no está en</text>
-<text x="758" y="410" font-size="12.5" fill="#334155"> la red WiFi del ambiente AMB-302.</text>
-<text x="758" y="434" font-size="12.5" fill="#334155"> Conéctate al WiFi del aula e intenta</text>
-<text x="758" y="458" font-size="12.5" fill="#334155"> nuevamente.»</text>
+<text x="758" y="362" font-size="12.5" fill="#334155">Caso Excepción 5b (Stock insuficiente):</text>
+<text x="758" y="386" font-size="12.5" fill="#334155">«Rechazado: El microlote Pink Bourbon</text>
+<text x="758" y="410" font-size="12.5" fill="#334155"> Cauca Natural solo cuenta con 1 unidad</text>
+<text x="758" y="434" font-size="12.5" fill="#334155"> disponible. Ajusta la cantidad en el</text>
+<text x="758" y="458" font-size="12.5" fill="#334155"> carrito para continuar.»</text>
 </svg>

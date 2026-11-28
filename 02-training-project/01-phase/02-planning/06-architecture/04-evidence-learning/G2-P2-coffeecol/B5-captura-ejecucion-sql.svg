@@ -10,11 +10,11 @@
 <text x="50" y="160" font-size="11" fill="#1e293b">[OK] CREATE TABLE sede_tostaduria      (PK id_sede, UK codigo_centro, CK estado_centro)</text>
 <text x="50" y="177" font-size="11" fill="#1e293b">[OK] CREATE TABLE usuario               (PK id_usuario, FK id_sede ON DELETE RESTRICT, FK recursiva id_cliente_referente ON DELETE SET NULL, 4 CHECKs)</text>
 <text x="50" y="194" font-size="11" fill="#1e293b">[OK] CREATE TABLE telefono_usuario      (PK id_telefono, FK id_usuario ON DELETE CASCADE, UK compuesta, 2 CHECKs)</text>
-<text x="50" y="211" font-size="11" fill="#1e293b">[OK] CREATE TABLE categoria_cafe    (PK id_categoria, FK id_sede ON DELETE RESTRICT, UK codigo_ambiente, 2 CHECKs)</text>
+<text x="50" y="211" font-size="11" fill="#1e293b">[OK] CREATE TABLE categoria_cafe    (PK id_categoria, FK id_sede ON DELETE RESTRICT, UK codigo_categoria, 2 CHECKs)</text>
 <text x="50" y="228" font-size="11" fill="#1e293b">[OK] CREATE TABLE producto_cafe       (PK id_producto, FK id_sede, FK id_gestor_lider ON DELETE RESTRICT, 4 CHECKs)</text>
 <text x="50" y="245" font-size="11" fill="#1e293b">[OK] CREATE TABLE usuario_favorito       (PK compuesta (id_producto, id_cliente), 2 FK ON DELETE RESTRICT, 1 CHECK)</text>
 <text x="50" y="262" font-size="11" fill="#1e293b">[OK] CREATE TABLE pedido     (PK id_pedido, 3 FK ON DELETE RESTRICT, 2 CHECKs)</text>
-<text x="50" y="279" font-size="11" fill="#1e293b">[OK] CREATE TABLE pedido_item       (PK id_pedido_item, FK id_pedido ON DELETE CASCADE, UK (id_pedido, numero_secuencia), 3 CHECKs)</text>
+<text x="50" y="279" font-size="11" fill="#1e293b">[OK] CREATE TABLE pedido_item       (PK id_pedido_item, FK id_pedido ON DELETE CASCADE, UK (id_pedido, numero_linea), 3 CHECKs)</text>
 <text x="50" y="296" font-size="11" fill="#1e293b">[OK] CREATE TABLE puntos_historial   (PK id_movimiento, 2 FK ON DELETE RESTRICT, UK (id_pedido, id_cliente), 2 CHECKs)</text>
 <text x="50" y="313" font-size="11" fill="#1e293b">[OK] CREATE TABLE alerta_inventario   (PK id_alerta, 2 FK ON DELETE RESTRICT, CK stock_minimo_alerta >= 3, 3 CHECKs)</text>
 <text x="50" y="330" font-size="11" fill="#1e293b">[OK] CREATE TABLE auditoria_seguridad   (PK id_auditoria, 2 FK ON DELETE SET NULL, 1 CHECK)</text>
@@ -23,7 +23,7 @@
 <text x="50" y="381" font-size="11" fill="#1e293b">• Total Tablas Creadas: 11 de 11 (100 % coincidencia con Diccionario de Datos B4 y Modelo Lógico B2)</text>
 <text x="50" y="398" font-size="11" fill="#1e293b">• Total Llaves Foráneas con ON DELETE / ON UPDATE: 14 FKs   |   • Total Restricciones CHECK: 18 CHECKs</text>
 <text x="50" y="415" font-size="11" fill="#1e293b">• Prueba de Integridad JOIN (puntos_historial -> sesion -> ficha -> ambiente -> usuario):</text>
-<text x="50" y="432" font-size="11" fill="#1e293b">  1) Ficha 3413974 | AMB-302 | Cliente Vocero Ficha    | PRESENTE     | QR_MOVIL          | 192.168.10.45</text>
-<text x="50" y="449" font-size="11" fill="#1e293b">  2) Ficha 3413974 | AMB-302 | Cliente Integrante Dos  | CONTINGENCIA | MANUAL_INSTRUCTOR | 192.168.10.10</text>
+<text x="50" y="432" font-size="11" fill="#1e293b">  1) Ficha 3413974 | CAT-ORIGEN-HUILA | Cliente Cliente Embajador Oro    | ACUMULADO     | COMPRA_WEB          | 192.168.10.45</text>
+<text x="50" y="449" font-size="11" fill="#1e293b">  2) Ficha 3413974 | CAT-ORIGEN-HUILA | Cliente Integrante Dos  | CANJEADO | CANJE_PUNTOS | 192.168.10.10</text>
 <text x="50" y="466" font-size="11" fill="#1e293b">RESULTADO: 0 ERRORES (EJECUCIÓN 100 % EXITOSA)</text>
 </svg>

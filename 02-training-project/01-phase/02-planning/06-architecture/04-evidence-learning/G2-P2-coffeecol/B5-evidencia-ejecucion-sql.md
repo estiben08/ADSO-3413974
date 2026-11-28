@@ -46,6 +46,6 @@ usuario_favorito            | 2                | 2 FK verificadas
 CONSULTA DE VERIFICACIÓN INTEGRADA (JOIN 5 TABLAS):
 ficha   | ambiente | aprendiz                 | estado       | modalidad         | ip_origen
 --------+----------+--------------------------+--------------+-------------------+--------------
-3413974 | AMB-302  | Cliente Vocero Ficha     | PRESENTE     | QR_MOVIL          | 192.168.10.45
-3413974 | AMB-302  | Cliente Integrante Dos   | CONTINGENCIA | MANUAL_INSTRUCTOR | 192.168.10.10
+3413974 | CAT-ORIGEN-HUILA | Cliente Cliente Embajador Oro | ACUMULADO    | COMPRA_WEB        | 192.168.10.45
+3413974 | CAT-ORIGEN-HUILA | Cliente Integrante Dos   | CANJEADO     | CANJE_PUNTOS      | 192.168.10.10
 ```

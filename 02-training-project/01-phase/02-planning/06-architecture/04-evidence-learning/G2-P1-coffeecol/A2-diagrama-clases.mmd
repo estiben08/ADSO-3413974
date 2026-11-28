@@ -17,28 +17,28 @@ classDiagram
     -cargoCoordinacion: str
     -dependenciaCentro: str
     +obtenerRol() str
-    +autorizarCreacionFicha(codigo: str) bool
+    +autorizarPublicacionProducto(codigo: str) bool
   }
 
   class GestorComercial {
-    -especialidadTecnica: str
+    -areaComercialCargo: str
     -tipoVinculacion: str
     +obtenerRol() str
-    +puedeAperturarFicha(idFicha: int) bool
+    +puedeGestionarProducto(idFicha: int) bool
   }
 
   class Cliente {
-    -etapaFormacion: str
-    -esVocero: bool
-    -idVoceroOrientador: Optional~int~
+    -nivelFidelizacion: str
+    -esEmbajador: bool
+    -idClienteReferente: Optional~int~
     +obtenerRol() str
-    +solicitarMarcacionQR(token: str, ipOrigen: str) SolicitudEscaneo
+    +confirmarCheckoutPedido(token: str, ipOrigen: str) SolicitudEscaneo
   }
 
   class ProductoCafe {
     -idFicha: int
-    -numeroFicha: str
-    -nombrePrograma: str
+    -codigoSkuCafe: str
+    -nombreCafeEspecial: str
     -jornada: str
     -fechaInicio: date
     -fechaFin: date
@@ -51,18 +51,18 @@ classDiagram
     -idFicha: int
     -idCliente: int
     -fechaVinculacion: date
-    -estadoMatricula: str
-    +activarMatricula() void
+    -nivelPreferencia: str
+    +marcarComoFavorito() void
     +retirarCliente(motivo: str) void
   }
 
   class DireccionEnvio {
     -idAmbiente: int
-    -codigoAmbiente: str
-    -nombreAmbiente: str
-    -capacidadCupos: int
-    -subredCidrAula: str
-    +perteneceASubred(ipCliente: str) bool
+    -codigoCategoria: str
+    -nombreCategoria: str
+    -metaUnidadesMes: int
+    -codigoSlugCategoria: str
+    +validarDisponibilidadCategoria(ipCliente: str) bool
   }
 
   class Pedido {
@@ -70,22 +70,22 @@ classDiagram
     -idFicha: int
     -idGestorComercial: int
     -idAmbiente: int
-    -fechaSesion: date
-    -horaApertura: time
-    -horaCierre: Optional~time~
-    -ipSubredAula: str
-    -estadoSesion: str
+    -fechaPedido: date
+    -horaCreacion: time
+    -horaDespacho: Optional~time~
+    -metodoEnvioCiudad: str
+    -estadoPedido: str
     +activarSesion() void
-    +rotarTokenQR(secretoHmac: str) ItemPedido
+    +agregarItemPedido(secretoHmac: str) ItemPedido
     +cerrarSesion(horaFin: time) int
   }
 
   class ItemPedido {
     -idTokenQr: int
     -idSesion: int
-    -numeroSecuencia: int
-    -tokenPayload: str
-    -firmaHmacSha256: str
+    -numeroLinea: int
+    -codigoItemSku: str
+    -hashVerificacionPrecio: str
     -fechaHoraEmision: datetime
     -fechaHoraExpiracion: datetime
     -vigente: bool
@@ -97,12 +97,12 @@ classDiagram
     -idRegistro: int
     -idSesion: int
     -idCliente: int
-    -fechaHoraMarcacion: datetime
+    -fechaHoraMovimiento: datetime
     -tipoMovimiento: str
     -modalidadRegistro: str
     -ipOrigenCliente: str
-    -motivoContingencia: Optional~str~
-    +marcarContingencia(motivo: str, idGestorComercial: int) void
+    -observacionMovimiento: Optional~str~
+    +aplicarCanjePuntos(motivo: str, idGestorComercial: int) void
     +esPresente() bool
   }
 
@@ -140,9 +140,9 @@ classDiagram
 
   class ServicioComercioCoffeeCol {
     -reglasValidacion: List~IReglaValidacionPedido~
-    +aperturarSesion(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
-    +procesarEscaneoQR(solicitud: SolicitudEscaneo) MovimientoPuntos
-    +cerrarYConsolidarFallas(idSesion: int) List~AlertaInventario~
+    +crearPreliquidacionCarrito(idFicha: int, idInst: int, idAmb: int, ip: str) Pedido
+    +procesarCheckoutPedido(solicitud: SolicitudEscaneo) MovimientoPuntos
+    +actualizarEstadoYAlertasStock(idSesion: int) List~AlertaInventario~
   }
 
   class IExportadorReporte {

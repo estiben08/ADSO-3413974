@@ -15,10 +15,10 @@
 ## 1. Ficha Técnica 1 (Software Propio) · `FT-SW-01`
 
 - **01. Código e Identificación:** `FT-SW-01` · Versión `1.0` · Fecha: `2026-11-24`
-- **02. Denominación genérica:** Aplicación Web de Control de Asistencia Académica con Código QR Dinámico y Validación de Subred (`coffeecol v1.0`)
+- **02. Denominación genérica:** Aplicación Web de Control de Compra y Fidelización Académica con Código Checkout/JWT Dinámico y Validación de Red de Sede (`coffeecol v1.0`)
 - **03. Categoría TI:** Software Propio / Aplicación de Gestión Académica Orientada a Servicios Web
 - **04. Variante y Nodo:** **Variante B** (120 usuarios totales, 30 concurrentes pico, 2 sedes, 99,5 %) · Alojada en **`Nodo 3: Servidor de Aplicación`** y consumida desde `Nodo 1` y `Nodo 2`
-- **05. Descripción funcional:** Sistema web en arquitectura de 3 capas que permite autenticar usuarios por rol (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`), administrar fichas y ambientes de 2 sedes, proyectar pedidos en línea con recálculo de precios en servidor y puntos firmados con `HMAC-SHA256`, validar la asistencia móvil verificando pertenencia a la tabla oficial de precios del catálogo en servidor, registrar contingencias auditadas, emitir alertas tempranas de quiebre de stock / abandono de compra y exportar reportes históricos en CSV y Excel.
+- **05. Descripción funcional:** Sistema web en arquitectura de 3 capas que permite autenticar usuarios por rol (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`), administrar fichas y ambientes de 2 sedes, proyectar pedidos en línea con recálculo de precios en servidor y puntos firmados con `HMAC-SHA256`, validar la compra y fidelización móvil verificando pertenencia a la tabla oficial de precios del catálogo en servidor, registrar canjes de puntos y bonos auditadas, emitir alertas tempranas de quiebre de stock / abandono de compra y exportar reportes históricos en CSV y Excel.
 - **06. Cantidad y unidad de medida:** `1` · `Licencia corporativa multi-sede desplegada para 2 sedes y hasta 150 usuarios activos (cubre los 120 usuarios de la Variante B con margen del 25 %)`
 
 ### 07. Características Técnicas Medibles (`FT-SW-01` · 7 Características)
@@ -26,11 +26,11 @@
 | # | Característica / Atributo Técnico | Valor Exigido | Unidad de Medida | Método de Verificación Objetiva |
 |---|---|---|---|---|
 | **7.1** | **Tiempo de respuesta en validación de checkout de pedido (percentil 95)** | `<= 1,5` (`<= 1500`) | `segundos` (`ms`) | Prueba de carga automatizada con 30 peticiones concurrentes de checkout de pedido en ventana de 30 s midiendo latencia `p95` en el endpoint de registro. |
-| **7.2** | **Intervalo de rotación automática del token QR en pantalla** | `30` | `segundos` | Inspección con cronómetro y log de `pedido_item`: verificar que cada 30 s se emite una nueva secuencia y la anterior pasa a `vigente = 0`. |
-| **7.3** | **Longitud de firma criptográfica del pedido en checkout (`HMAC-SHA256`)** | `256` (`64`) | `bits` (`caracteres hex`) | Prueba unitaria de seguridad: alterar 1 carácter del `token_payload` y comprobar rechazo HTTP `403` con registro en `auditoria_seguridad`. |
+| **7.2** | **Intervalo de rotación automática del ítem de pedido y token JWT en pantalla** | `30` | `segundos` | Inspección con cronómetro y log de `pedido_item`: verificar que cada 30 s se emite una nueva secuencia y la anterior pasa a `vigente = 0`. |
+| **7.3** | **Longitud de firma criptográfica del pedido en checkout (`HMAC-SHA256`)** | `256` (`64`) | `bits` (`caracteres hex`) | Prueba unitaria de seguridad: alterar 1 carácter del `codigo_item_sku` y comprobar rechazo HTTP `403` con registro en `auditoria_seguridad`. |
 | **7.4** | **Factor de costo de hash de contraseñas con sal (`bcrypt`)** | `>= 12` | `rondas logarítmicas (2^12 iteraciones)` | Consulta directa a la columna `usuario.password_hash` en base de datos comprobando el prefijo `$2b$12$` y longitud de `60 caracteres`. |
-| **7.5** | **Capacidad de concurrencia simultánea en ráfaga de aula** | `>= 30` | `usuarios concurrentes / segundo` | Ejecución de prueba de estrés concurrente (30 hilos simultáneos para 2 aulas en paralelo de las 2 sedes) con tasa de error HTTP `5xx = 0 %`. |
-| **7.6** | **Ancho mínimo de pantalla soportado en interfaz móvil del cliente** | `>= 360` | `píxeles (px) de ancho CSS` | Emulación de dispositivo móvil (`360 x 640 px`) en navegador verificando ausencia de desbordamiento horizontal y visibilidad del lector QR. |
+| **7.5** | **Capacidad de concurrencia simultánea en ráfaga de tienda/tostaduría** | `>= 30` | `usuarios concurrentes / segundo` | Ejecución de prueba de estrés concurrente (30 hilos simultáneos para 2 tienda CoffeeCols en paralelo de las 2 sedes) con tasa de error HTTP `5xx = 0 %`. |
+| **7.6** | **Ancho mínimo de pantalla soportado en interfaz móvil del cliente** | `>= 360` | `píxeles (px) de ancho CSS` | Emulación de dispositivo móvil (`360 x 640 px`) en navegador verificando ausencia de desbordamiento horizontal y visibilidad del carrito y checkout web. |
 | **7.7** | **Umbral configurable de disparo de alerta temprana de quiebre de stock / abandono de compra** | `3` | `unidades críticas de inventario / alertas acumuladas por ficha` | Prueba funcional de cierre de sesión (`CU-08`/`CU-10`): registrar la 3.ª alerta operativa de pedido/stock de un cliente y verificar creación de fila en `alerta_inventario`. |
 
 - **08. Compatibilidad e interoperabilidad:** Compatible en cliente con navegadores estándar HTML5/ES6 (Chrome `>= 115`, Edge `>= 115`, Safari iOS `>= 16`, Firefox `>= 115`) sobre Windows, Android e iOS; en servidor con Linux 64-bit y motor relacional SQL ANSI (`MySQL 8.0`); exportación en formatos `CSV (UTF-8)` y `XLSX (OpenXML)`.
@@ -105,12 +105,12 @@
 
 ---
 
-## 4. Ficha Técnica 4 (Hardware / Infraestructura de Red de Aula) · `FT-HW-02`
+## 4. Ficha Técnica 4 (Hardware / Infraestructura de Red de Tienda CoffeeCol) · `FT-HW-02`
 
 - **01. Código e Identificación:** `FT-HW-02` · Versión `1.0` · Fecha: `2026-11-24`
-- **02. Denominación genérica:** Punto de Acceso Inalámbrico Empresarial (*Access Point* WiFi 6 Dual-Band PoE) con Soporte de VLAN y Subred Dedicada por Ambiente de Formación
-- **03. Categoría TI:** Hardware de Red e Infraestructura Física de Conectividad en Aula
-- **04. Variante y Nodo:** **Variante B** (120 usuarios totales, 30 concurrentes pico, **2 sedes**) · Provee la conectividad de red local para **`Nodo 1: PC Aula GestorComercial`** y **`Nodo 2: Smartphone Cliente`**
+- **02. Denominación genérica:** Punto de Acceso Inalámbrico Empresarial (*Access Point* WiFi 6 Dual-Band PoE) con Soporte de VLAN y Red de Sede Dedicada por Ambiente de Formación
+- **03. Categoría TI:** Hardware de Red e Infraestructura Física de Conectividad en Tienda CoffeeCol
+- **04. Variante y Nodo:** **Variante B** (120 usuarios totales, 30 concurrentes pico, **2 sedes**) · Provee la conectividad de red local para **`Nodo 1: PC Tienda CoffeeCol GestorComercial`** y **`Nodo 2: Smartphone Cliente`**
 - **05. Descripción funcional:** Equipos de red inalámbrica empresarial instalados en los categorías y puntos de despacho de café de las **2 sedes** del proyecto para garantizar que los **30 usuarios concurrentes en hora pico** puedan conectarse simultáneamente sin saturación de canal y reciban una dirección IP dentro de la tabla oficial de precios del catálogo en servidor (`192.168.X.0/24`) requerida por el validador antifraude Zero-Trust (`RF-08`).
 - **06. Cantidad y unidad de medida:** `4` · `Unidades físicas instaladas (2 Puntos de Acceso por cada una de las 2 sedes de la Variante B, incluyendo inyector PoE y herrajes de montaje)`
 
@@ -119,11 +119,11 @@
 | # | Característica / Atributo Técnico | Valor Exigido | Unidad de Medida | Método de Verificación Objetiva |
 |---|---|---|---|---|
 | **7.1** | **Estándar inalámbrico y velocidad agregada de radio (Dual-Band)** | `>= 1800` (`WiFi 6 / 802.11ax`) | `Mbps agregados (2,4 GHz + 5 GHz)` | Verificación de hoja de datos técnica del fabricante y prueba de enlace `802.11ax` con `OFDMA` y `MU-MIMO` activos. |
-| **7.2** | **Capacidad de dispositivos clientes conectados simultáneamente por AP** | `>= 150` | `clientes WiFi concurrentes por unidad` | Prueba de estrés en aula con `>= 30` teléfonos móviles asociados al mismo SSID enviando peticiones HTTPS simultáneas sin desconexión. |
+| **7.2** | **Capacidad de dispositivos clientes conectados simultáneamente por AP** | `>= 150` | `clientes WiFi concurrentes por unidad` | Prueba de estrés en línea con `>= 30` teléfonos móviles asociados al mismo SSID enviando peticiones HTTPS simultáneas sin desconexión. |
 | **7.3** | **Velocidad de interfaz de red cableada (*Uplink* Ethernet)** | `1` (`1000`) | `Gbps` (`Mbps Full-Duplex RJ-45`) | Verificación del enlace físico en el switch del centro comprobando negociación a `1000BASE-T` con alimentación `PoE 802.3af/at`. |
-| **7.4** | **Cantidad de SSID y mapeo a redes virtuales (`VLAN 802.1Q`)** | `>= 8` | `SSID independientes con VLAN Tag` | Inspección de la consola del controlador de red verificando que el SSID de formación asigna la VLAN y subred CIDR del ambiente (`RF-08`). |
+| **7.4** | **Cantidad de SSID y mapeo a redes virtuales (`VLAN 802.1Q`)** | `>= 8` | `SSID independientes con VLAN Tag` | Inspección de la consola del controlador de red verificando que el SSID de formación asigna la VLAN y red segura de sede CIDR del ambiente (`RF-08`). |
 | **7.5** | **Protocolo de cifrado y seguridad inalámbrica soportado** | `WPA2 / WPA3` | `estándar criptográfico IEEE 802.11i` | Verificación con analizador WiFi comprobando autenticación `WPA2/WPA3-PSK` o `Enterprise` con cifrado `AES-CCMP`. |
-| **7.6** | **Ganancia de antena omnidireccional integrada y cobertura por aula** | `>= 4` (`>= 120`) | `dBi en 5 GHz` (`m² de cobertura`) | Medición de nivel de señal recibida (`RSSI >= -65 dBm`) en las cuatro esquinas del categoría de café de especialidad con aplicación de diagnóstico. |
+| **7.6** | **Ganancia de antena omnidireccional integrada y cobertura por tienda CoffeeCol** | `>= 4` (`>= 120`) | `dBi en 5 GHz` (`m² de cobertura`) | Medición de nivel de señal recibida (`RSSI >= -65 dBm`) en las cuatro esquinas del categoría de café de especialidad con aplicación de diagnóstico. |
 | **7.7** | **Consumo energético máximo por unidad sobre PoE** | `<= 15` | `Vatios (W)` | Medición en puerto PoE o especificación eléctrica verificando compatibilidad con estándar `IEEE 802.3af/at`. |
 
 - **08. Compatibilidad e interoperabilidad:** Totalmente compatible con dispositivos móviles Android/iOS (estándares `802.11a/b/g/n/ac/ax`), switches Ethernet `IEEE 802.3af/at`, direccionamiento `DHCP IPv4/IPv6` y gestión centralizada por controlador web o en local sin licencia anual obligatoria.
@@ -131,5 +131,5 @@
 - **10. Licenciamiento y propiedad intelectual:** Firmware e interfaz de gestión incluidos de por vida con la compra del hardware, **sin cobro de licencias anuales por equipo** para mantener operativa la red inalámbrica.
 - **11. Condiciones de operación y ANS:** Tiempo medio entre fallos (`MTBF`) `>= 100.000 horas`, operación continua en temperatura ambiente de `0 °C a 40 °C`.
 - **12. Garantía y soporte técnico:** Garantía comercial mínima de `12 meses` por defectos de fábrica con reemplazo de unidad en Colombia.
-- **13. Entregables y criterios de aceptación:** 4 unidades físicas nuevas en caja sellada con accesorios de montaje, factura legal con IVA discriminado, configuración de subredes por sede y acta de prueba de cobertura WiFi en las 2 sedes.
+- **13. Entregables y criterios de aceptación:** 4 unidades físicas nuevas en caja sellada con accesorios de montaje, factura legal con IVA discriminado, configuración de redes de las 2 sedes por sede y acta de prueba de cobertura WiFi en las 2 sedes.
 - **14. Observaciones y restricciones:** Ninguna marca específica es obligatoria; en el análisis comparativo (`B1`) se evalúan 3 alternativas reales de distintos fabricantes disponibles en el mercado colombiano.

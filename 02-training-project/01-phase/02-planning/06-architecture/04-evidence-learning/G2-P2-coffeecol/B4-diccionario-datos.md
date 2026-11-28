@@ -31,7 +31,7 @@ Almacena las sedes o centros regionales del SENA donde operan los ambientes y la
 | `sede_tostaduria` | `estado_centro` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVO'`, `CHECK (estado_centro IN ('ACTIVO', 'INACTIVO'))` | Estado operativo del centro |
 
 ### Tabla 2: `usuario`
-Almacena las personas vinculadas al sistema (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`) con soporte de relación recursiva de vocero orientador.
+Almacena las personas vinculadas al sistema (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`) con soporte de relación recursiva de cliente embajador referente.
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
@@ -43,9 +43,9 @@ Almacena las personas vinculadas al sistema (`ADMIN`, `INSTRUCTOR`, `APRENDIZ`) 
 | `usuario` | `correo_institucional` | `VARCHAR` | `120` | `NOT NULL`, `UNIQUE` (`uk_usuario_correo`) | Correo institucional o registrado para notificaciones |
 | `usuario` | `password_hash` | `VARCHAR` | `255` | `NOT NULL` | Hash criptográfico con sal (`bcrypt` / `Argon2id`); nunca texto plano |
 | `usuario` | `rol_sistema` | `VARCHAR` | `15` | `NOT NULL`, `CHECK (rol_sistema IN ('ADMIN', 'INSTRUCTOR', 'APRENDIZ'))` | Rol principal de autorización en el sistema |
-| `usuario` | `especialidad_tecnica` | `VARCHAR` | `80` | `NULL` | Área técnica del gestor comercial o programa del cliente |
-| `usuario` | `es_embajador` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 0`, `CHECK (es_embajador IN (0, 1))` | Indicador booleano (`1` = vocero de ficha, `0` = no) |
-| `usuario` | `id_cliente_referente` | `INTEGER` | n/a | `NULL`, `FK → usuario(id_usuario) ON DELETE SET NULL` | Relación recursiva hacia el aprendiz vocero que lo orienta |
+| `usuario` | `area_comercial` | `VARCHAR` | `80` | `NULL` | Área técnica del gestor comercial o programa del cliente |
+| `usuario` | `es_embajador` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 0`, `CHECK (es_embajador IN (0, 1))` | Indicador booleano (`1` = embajador de ficha, `0` = no) |
+| `usuario` | `id_cliente_referente` | `INTEGER` | n/a | `NULL`, `FK → usuario(id_usuario) ON DELETE SET NULL` | Relación recursiva hacia el cliente embajador que lo orienta |
 | `usuario` | `estado_usuario` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVO'`, `CHECK (estado_usuario IN ('ACTIVO', 'INACTIVO', 'SUSPENDIDO'))` | Estado de habilitación de la cuenta (`RF-01`) |
 
 ### Tabla 3: `telefono_usuario`
@@ -60,16 +60,16 @@ Resuelve en 1FN el atributo multivaluado de teléfonos de contacto de un usuario
 | `telefono_usuario` | `es_principal` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (es_principal IN (0, 1))` | `1` si es el número principal, `0` si es secundario |
 
 ### Tabla 4: `categoria_cafe`
-Almacena las aulas o laboratorios físicos y su rango de subred IP local autorizada para validación Zero-Trust (`RF-08`).
+Almacena las tienda CoffeeCols o laboratorios físicos y su rango de tarifa y precios en servidor local autorizada para validación Zero-Trust (`RF-08`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
 | `categoria_cafe` | `id_categoria` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único del categoría de café de especialidad |
 | `categoria_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Centro de formación donde se ubica el ambiente |
-| `categoria_cafe` | `codigo_ambiente` | `VARCHAR` | `20` | `NOT NULL`, `UNIQUE` (`uk_ambiente_codigo`) | Código físico del salón o laboratorio (ej. `'AMB-302'`) |
-| `categoria_cafe` | `nombre_ambiente` | `VARCHAR` | `100` | `NOT NULL` | Nombre descriptivo del laboratorio o aula |
-| `categoria_cafe` | `capacidad_cupos` | `INTEGER` | n/a | `NOT NULL`, `CHECK (capacidad_cupos > 0 AND capacidad_cupos <= 120)` | Cupo máximo de clientes compradores permitido en el salón |
-| `categoria_cafe` | `subred_cidr_aula` | `VARCHAR` | `32` | `NOT NULL` | Subred IPv4 en notación CIDR del WiFi del aula (ej. `'192.168.10.0/24'`) |
+| `categoria_cafe` | `codigo_categoria` | `VARCHAR` | `20` | `NOT NULL`, `UNIQUE` (`uk_ambiente_codigo`) | Código físico del salón o laboratorio (ej. `'CAT-ORIGEN-HUILA'`) |
+| `categoria_cafe` | `nombre_categoria` | `VARCHAR` | `100` | `NOT NULL` | Nombre descriptivo del laboratorio o tienda CoffeeCol |
+| `categoria_cafe` | `meta_unidades_mes` | `INTEGER` | n/a | `NOT NULL`, `CHECK (meta_unidades_mes > 0 AND meta_unidades_mes <= 120)` | Cupo máximo de clientes compradores permitido en el salón |
+| `categoria_cafe` | `codigo_slug_categoria` | `VARCHAR` | `32` | `NOT NULL` | Red de Sede IPv4 en notación CIDR del WiFi de la plataforma CoffeeCol (ej. `'192.168.10.0/24'`) |
 | `categoria_cafe` | `estado_ambiente` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'DISPONIBLE'`, `CHECK (estado_ambiente IN ('DISPONIBLE', 'MANTENIMIENTO', 'INACTIVO'))` | Disponibilidad operativa del ambiente |
 
 ### Tabla 5: `producto_cafe`
@@ -79,12 +79,12 @@ Almacena los grupos o fichas académicas de formación titulada (`RF-02`).
 |---|---|---|---|---|---|
 | `producto_cafe` | `id_producto` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador interno de la ficha |
 | `producto_cafe` | `id_sede` | `INTEGER` | n/a | `NOT NULL`, `FK → sede_tostaduria(id_sede) ON DELETE RESTRICT` | Centro de formación que oferta la ficha |
-| `producto_cafe` | `id_gestor_lider` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | GestorComercial líder o vocero técnico asignado a la ficha |
-| `producto_cafe` | `numero_ficha` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_ficha_numero`) | Código oficial en SofíaPlus (ej. `'3413974'`) |
-| `producto_cafe` | `nombre_programa` | `VARCHAR` | `140` | `NOT NULL` | Nombre del programa (ej. `'ANALISIS Y DESARROLLO DE SOFTWARE'`) |
-| `producto_cafe` | `nivel_formacion` | `VARCHAR` | `30` | `NOT NULL`, `CHECK (nivel_formacion IN ('TECNOLOGO', 'TECNICO', 'OPERARIO', 'COMPLEMENTARIA'))` | Nivel de formación titulada o complementaria |
+| `producto_cafe` | `id_gestor_lider` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | GestorComercial líder o embajador técnico asignado a la ficha |
+| `producto_cafe` | `codigo_sku_cafe` | `VARCHAR` | `15` | `NOT NULL`, `UNIQUE` (`uk_ficha_numero`) | Código oficial en ERP / Catálogo Cafetero (ej. `'3413974'`) |
+| `producto_cafe` | `nombre_cafe_especial` | `VARCHAR` | `140` | `NOT NULL` | Nombre del programa (ej. `'GEISHA HUILA WASHED 250G - TANTICO CAFE'`) |
+| `producto_cafe` | `tipo_tueste_grano` | `VARCHAR` | `30` | `NOT NULL`, `CHECK (tipo_tueste_grano IN ('TECNOLOGO', 'TECNICO', 'OPERARIO', 'COMPLEMENTARIA'))` | Nivel de formación titulada o complementaria |
 | `producto_cafe` | `jornada` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (jornada IN ('MANANA', 'TARDE', 'NOCHE', 'MIXTA', 'FINES_SEMANA'))` | Jornada académica programada |
-| `producto_cafe` | `fecha_inicio` | `DATE` | n/a | `NOT NULL` | Fecha de inicio de la etapa lectiva (`AAAA-MM-DD`) |
+| `producto_cafe` | `fecha_inicio` | `DATE` | n/a | `NOT NULL` | Fecha de inicio de la etapa comercial (`AAAA-MM-DD`) |
 | `producto_cafe` | `fecha_fin` | `DATE` | n/a | `NOT NULL`, `CHECK (fecha_fin >= fecha_inicio)` | Fecha de finalización prevista de la ficha |
 | `producto_cafe` | `estado_ficha` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'EN_EJECUCION'`, `CHECK (estado_ficha IN ('EN_EJECUCION', 'FINALIZADA', 'CANCELADA'))` | Estado académico del grupo |
 
@@ -95,52 +95,52 @@ Tabla intermedia asociativa que resuelve la relación `N:M` entre `producto_cafe
 |---|---|---|---|---|---|
 | `usuario_favorito` | `id_producto` | `INTEGER` | n/a | `PRIMARY KEY (compuesta)`, `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha en la que se inscribe el aprendiz |
 | `usuario_favorito` | `id_cliente` | `INTEGER` | n/a | `PRIMARY KEY (compuesta)`, `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | Cliente inscrito en la ficha |
-| `usuario_favorito` | `fecha_vinculacion` | `DATE` | n/a | `NOT NULL` | Fecha oficial de matrícula del cliente en la ficha |
-| `usuario_favorito` | `estado_matricula` | `VARCHAR` | `20` | `NOT NULL`, `DEFAULT 'EN_FORMACION'`, `CHECK (estado_matricula IN ('EN_FORMACION', 'RETIRO_VOLUNTARIO', 'CANCELADO', 'TRASLADADO'))` | Estado académico del cliente dentro de la ficha |
-| `usuario_favorito` | `observacion_academica` | `VARCHAR` | `200` | `NULL` | Nota opcional sobre traslado o novedad de matrícula |
+| `usuario_favorito` | `fecha_vinculacion` | `DATE` | n/a | `NOT NULL` | Fecha oficial de lista de favoritos del cliente en la ficha |
+| `usuario_favorito` | `nivel_preferencia` | `VARCHAR` | `20` | `NOT NULL`, `DEFAULT 'FAVORITO_ACTIVO'`, `CHECK (nivel_preferencia IN ('FAVORITO_ACTIVO', 'ARCHIVADO', 'CANCELADO', 'TRASLADADO'))` | Estado académico del cliente dentro de la ficha |
+| `usuario_favorito` | `observacion_academica` | `VARCHAR` | `200` | `NULL` | Nota opcional sobre traslado o novedad de lista de favoritos |
 
 ### Tabla 7: `pedido`
 Representa cada jornada de compra y fidelización de café de especialidad abierta por un instructor en un ambiente para una ficha (`RF-04`, `RF-11`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
-| `pedido` | `id_pedido` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único de la sesión de asistencia |
+| `pedido` | `id_pedido` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único de la sesión de compra y fidelización |
 | `pedido` | `id_producto` | `INTEGER` | n/a | `NOT NULL`, `FK → producto_cafe(id_producto) ON DELETE RESTRICT` | Ficha académica convocada a la sesión |
 | `pedido` | `id_gestor` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | GestorComercial que apertura y dirige la sesión |
 | `pedido` | `id_categoria` | `INTEGER` | n/a | `NOT NULL`, `FK → categoria_cafe(id_categoria) ON DELETE RESTRICT` | Ambiente físico donde se desarrolla la clase |
-| `pedido` | `fecha_sesion` | `DATE` | n/a | `NOT NULL` | Fecha calendario de la sesión (`AAAA-MM-DD`) |
-| `pedido` | `hora_apertura` | `TIME` | n/a | `NOT NULL` | Hora exacta en que el gestor comercial activa la sesión (`HH:MM:SS`) |
-| `pedido` | `hora_cierre` | `TIME` | n/a | `NULL`, `CHECK (hora_cierre IS NULL OR hora_cierre >= hora_apertura)` | Hora de cierre de la ventana de asistencia |
-| `pedido` | `ip_subred_aula` | `VARCHAR` | `32` | `NOT NULL` | Prefijo o subred IP capturada al abrir la sesión (`RN-01`) |
-| `pedido` | `estado_sesion` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVA'`, `CHECK (estado_sesion IN ('ACTIVA', 'CERRADA', 'EXPIRADA'))` | Estado operativo de la ventana de asistencia (`RN-03`) |
+| `pedido` | `fecha_pedido` | `DATE` | n/a | `NOT NULL` | Fecha calendario de la sesión (`AAAA-MM-DD`) |
+| `pedido` | `hora_creacion` | `TIME` | n/a | `NOT NULL` | Hora exacta en que el gestor comercial activa la sesión (`HH:MM:SS`) |
+| `pedido` | `hora_despacho` | `TIME` | n/a | `NULL`, `CHECK (hora_despacho IS NULL OR hora_despacho >= hora_creacion)` | Hora de cierre de la ventana de compra y fidelización |
+| `pedido` | `metodo_envio_ciudad` | `VARCHAR` | `32` | `NOT NULL` | Prefijo o tarifa y precios en servidor capturada al abrir la sesión (`RN-01`) |
+| `pedido` | `estado_pedido` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ACTIVA'`, `CHECK (estado_pedido IN ('ACTIVA', 'CERRADA', 'EXPIRADA'))` | Estado operativo de la ventana de compra y fidelización (`RN-03`) |
 
 ### Tabla 8: `pedido_item`
 Almacena las secuencias de pedidos en línea con recálculo de precios en servidor y puntos firmados con `HMAC-SHA256` que rotan cada 30 segundos durante una sesión (`RF-05`, `RF-06`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
-| `pedido_item` | `id_pedido_item` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador técnico del registro de token QR |
+| `pedido_item` | `id_pedido_item` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador técnico del registro de ítem de pedido y token JWT |
 | `pedido_item` | `id_pedido` | `INTEGER` | n/a | `NOT NULL`, `FK → pedido(id_pedido) ON DELETE CASCADE` | Sesión propietaria del token (dependencia de entidad débil) |
-| `pedido_item` | `numero_secuencia` | `INTEGER` | n/a | `NOT NULL`, `CHECK (numero_secuencia >= 1)`, `UNIQUE (id_pedido, numero_secuencia)` | Consecutivo de rotación cada 30 segundos (`1, 2, 3...`) |
-| `pedido_item` | `token_payload` | `VARCHAR` | `160` | `NOT NULL`, `UNIQUE` (`uk_token_payload`) | Cadena codificada en el QR (`sesion + secuencia + timestamp`) |
-| `pedido_item` | `firma_hmac_sha256` | `VARCHAR` | `64` | `NOT NULL` | Firma hexadecimal de 64 caracteres `HMAC-SHA256` (`RNF-02`) |
+| `pedido_item` | `numero_linea` | `INTEGER` | n/a | `NOT NULL`, `CHECK (numero_linea >= 1)`, `UNIQUE (id_pedido, numero_linea)` | Consecutivo de rotación cada 30 segundos (`1, 2, 3...`) |
+| `pedido_item` | `codigo_item_sku` | `VARCHAR` | `160` | `NOT NULL`, `UNIQUE` (`uk_codigo_item_sku`) | Cadena codificada en el Checkout/JWT (`sesion + secuencia + timestamp`) |
+| `pedido_item` | `hash_verificacion_precio` | `VARCHAR` | `64` | `NOT NULL` | Firma hexadecimal de 64 caracteres `HMAC-SHA256` (`RNF-02`) |
 | `pedido_item` | `fecha_hora_emision` | `DATETIME` | n/a | `NOT NULL` | Marca temporal exacta de generación del pedido en checkout |
 | `pedido_item` | `fecha_hora_expiracion` | `DATETIME` | n/a | `NOT NULL`, `CHECK (fecha_hora_expiracion > fecha_hora_emision)` | Marca temporal de vencimiento (`emisión + 30 segundos`) |
-| `pedido_item` | `vigente` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (vigente IN (0, 1))` | `1` si es el QR activo en pantalla; `0` si ya rotó o se cerró |
+| `pedido_item` | `vigente` | `INTEGER` | `1` | `NOT NULL`, `DEFAULT 1`, `CHECK (vigente IN (0, 1))` | `1` si es el Checkout/JWT activo en pantalla; `0` si ya rotó o se cerró |
 
 ### Tabla 9: `puntos_historial`
-Almacena la asistencia individual de cada aprendiz por sesión, impidiendo duplicados (`RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`).
+Almacena la compra y fidelización individual de cada aprendiz por sesión, impidiendo duplicados (`RF-07`, `RF-08`, `RF-09`, `RF-10`, `RF-11`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
-| `puntos_historial` | `id_movimiento` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único del asiento de asistencia |
-| `puntos_historial` | `id_pedido` | `INTEGER` | n/a | `NOT NULL`, `FK → pedido(id_pedido) ON DELETE RESTRICT`, `UNIQUE (id_pedido, id_cliente)` | Sesión de asistencia a la que corresponde el registro |
+| `puntos_historial` | `id_movimiento` | `INTEGER` | n/a | `PRIMARY KEY`, autoincremental | Identificador único del asiento de compra y fidelización |
+| `puntos_historial` | `id_pedido` | `INTEGER` | n/a | `NOT NULL`, `FK → pedido(id_pedido) ON DELETE RESTRICT`, `UNIQUE (id_pedido, id_cliente)` | Sesión de compra y fidelización a la que corresponde el registro |
 | `puntos_historial` | `id_cliente` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT`, `UNIQUE (id_pedido, id_cliente)` | Cliente evaluado (`RN-02`: máximo 1 registro por sesión) |
-| `puntos_historial` | `fecha_hora_marcacion` | `DATETIME` | n/a | `NOT NULL` | Fecha y hora exacta de marcación o consolidación |
-| `puntos_historial` | `tipo_movimiento` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (tipo_movimiento IN ('PRESENTE', 'CONTINGENCIA', 'EXCUSA', 'INASISTENTE'))` | Estado final de asistencia en la jornada |
-| `puntos_historial` | `modalidad_registro` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (modalidad_registro IN ('QR_MOVIL', 'MANUAL_INSTRUCTOR', 'CIERRE_AUTOMATICO'))` | Canal por el que se generó el registro |
+| `puntos_historial` | `fecha_hora_movimiento` | `DATETIME` | n/a | `NOT NULL` | Fecha y hora exacta de marcación o consolidación |
+| `puntos_historial` | `tipo_movimiento` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (tipo_movimiento IN ('ACUMULADO', 'CANJEADO', 'BONIFICADO', 'EXPIRADO'))` | Estado final de compra y fidelización en la jornada |
+| `puntos_historial` | `modalidad_registro` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (modalidad_registro IN ('COMPRA_WEB', 'CANJE_PUNTOS', 'BONO_CUMPLEANOS'))` | Canal por el que se generó el registro |
 | `puntos_historial` | `ip_origen_cliente` | `VARCHAR` | `45` | `NOT NULL` | Dirección IP desde la cual se realizó la marcación |
-| `puntos_historial` | `motivo_contingencia` | `VARCHAR` | `200` | `NULL` | Justificación obligatoria cuando `modalidad_registro = 'MANUAL_INSTRUCTOR'` (`RN-05`) |
+| `puntos_historial` | `observacion_movimiento` | `VARCHAR` | `200` | `NULL` | Justificación obligatoria cuando `modalidad_registro = 'CANJE_PUNTOS'` (`RN-05`) |
 
 ### Tabla 10: `alerta_inventario`
 Almacena las alertas tempranas de riesgo de quiebre de stock / abandono de compra generadas al acumular 3 o más unidades críticas de inventario / alertas (`RF-13`, `RN-06`).
@@ -152,12 +152,12 @@ Almacena las alertas tempranas de riesgo de quiebre de stock / abandono de compr
 | `alerta_inventario` | `id_cliente` | `INTEGER` | n/a | `NOT NULL`, `FK → usuario(id_usuario) ON DELETE RESTRICT` | Cliente en riesgo de quiebre de stock / abandono de compra |
 | `alerta_inventario` | `fecha_generacion` | `DATE` | n/a | `NOT NULL` | Fecha en que se alcanzó o superó el umbral |
 | `alerta_inventario` | `stock_minimo_alerta` | `INTEGER` | n/a | `NOT NULL`, `CHECK (stock_minimo_alerta >= 3)` | Conteo de fallas acumuladas que disparó la alerta (`RN-06`) |
-| `alerta_inventario` | `nivel_riesgo` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (nivel_riesgo IN ('PREVENTIVO', 'ALTO', 'CRITICO'))` | Severidad de la alerta para Bienestar al Cliente |
+| `alerta_inventario` | `nivel_riesgo` | `VARCHAR` | `20` | `NOT NULL`, `CHECK (nivel_riesgo IN ('PREVENTIVO', 'ALTO', 'CRITICO'))` | Severidad de la alerta para Tostaduría y Abastecimiento CoffeeCol |
 | `alerta_inventario` | `observacion_seguimiento` | `VARCHAR` | `200` | `NOT NULL` | Detalle del hallazgo y acción de seguimiento recomendada |
 | `alerta_inventario` | `estado_alerta` | `VARCHAR` | `15` | `NOT NULL`, `DEFAULT 'ABIERTA'`, `CHECK (estado_alerta IN ('ABIERTA', 'EN_GESTION', 'CERRADA'))` | Estado de gestión de la alerta |
 
 ### Tabla 11: `auditoria_seguridad`
-Registra de manera inmutable los eventos de seguridad, intentos de escaneo rechazados (por IP externa, QR expirado o duplicado) y ajustes manuales (`RF-08`, `RF-09`, `RF-10`, `RNF-02`).
+Registra de manera inmutable los eventos de seguridad, intentos de escaneo rechazados (por IP externa, Checkout/JWT expirado o duplicado) y ajustes manuales (`RF-08`, `RF-09`, `RF-10`, `RNF-02`).
 
 | Tabla | Columna | Tipo | Tamaño | Restricciones | Dominio / Regla de Negocio |
 |---|---|---|---|---|---|
@@ -165,7 +165,7 @@ Registra de manera inmutable los eventos de seguridad, intentos de escaneo recha
 | `auditoria_seguridad` | `id_usuario` | `INTEGER` | n/a | `NULL`, `FK → usuario(id_usuario) ON DELETE SET NULL` | Usuario involucrado (nulo si el intento fue anónimo/fallido) |
 | `auditoria_seguridad` | `id_pedido` | `INTEGER` | n/a | `NULL`, `FK → pedido(id_pedido) ON DELETE SET NULL` | Sesión asociada al evento (si aplica) |
 | `auditoria_seguridad` | `fecha_hora_evento` | `DATETIME` | n/a | `NOT NULL` | Marca de tiempo exacta del evento |
-| `auditoria_seguridad` | `tipo_evento` | `VARCHAR` | `40` | `NOT NULL` | Categoría (`'LOGIN_OK'`, `'RECHAZO_SUBRED_IP'`, `'RECHAZO_QR_EXPIRADO'`, `'AJUSTE_CONTINGENCIA'`) |
+| `auditoria_seguridad` | `tipo_evento` | `VARCHAR` | `40` | `NOT NULL` | Categoría (`'LOGIN_OK'`, `'RECHAZO_SUBRED_IP'`, `'RECHAZO_Checkout/JWT_EXPIRADO'`, `'CANJE_PUNTOS_FIDELIZACION'`) |
 | `auditoria_seguridad` | `ip_origen` | `VARCHAR` | `45` | `NOT NULL` | Dirección IPv4/IPv6 de origen de la petición |
 | `auditoria_seguridad` | `detalle_evento` | `VARCHAR` | `250` | `NOT NULL` | Descripción técnica o causal del evento registrado |
 | `auditoria_seguridad` | `resultado_operacion` | `VARCHAR` | `15` | `NOT NULL`, `CHECK (resultado_operacion IN ('EXITOSO', 'RECHAZADO', 'ALERTA'))` | Resultado de control del evento |

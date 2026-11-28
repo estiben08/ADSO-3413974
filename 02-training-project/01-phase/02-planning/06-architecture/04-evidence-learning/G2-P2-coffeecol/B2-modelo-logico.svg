@@ -82,7 +82,7 @@
 <text x="400" y="206" font-size="11" fill="#1e293b">UK correo_institucional: VARCHAR(120)</text>
 <text x="400" y="223" font-size="11" fill="#1e293b">   password_hash: VARCHAR(255)</text>
 <text x="400" y="240" font-size="11" fill="#1e293b">   rol_sistema: VARCHAR(15)</text>
-<text x="400" y="257" font-size="11" fill="#1e293b">   especialidad_tecnica: VARCHAR(80)</text>
+<text x="400" y="257" font-size="11" fill="#1e293b">   area_comercial: VARCHAR(80)</text>
 <text x="400" y="274" font-size="11" fill="#1e293b">   es_embajador: INTEGER (0/1)</text>
 <text x="400" y="291" font-size="11" fill="#1e293b">FK id_cliente_referente: INTEGER NULL</text>
 <text x="400" y="308" font-size="11" fill="#1e293b">   estado_usuario: VARCHAR(15)</text>
@@ -100,10 +100,10 @@
 <text x="1250" y="94" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">categoria_cafe</text>
 <text x="1110" y="121" font-size="11" fill="#1e293b">PK id_categoria: INTEGER</text>
 <text x="1110" y="138" font-size="11" fill="#1e293b">FK id_sede: INTEGER</text>
-<text x="1110" y="155" font-size="11" fill="#1e293b">UK codigo_ambiente: VARCHAR(20)</text>
-<text x="1110" y="172" font-size="11" fill="#1e293b">   nombre_ambiente: VARCHAR(100)</text>
-<text x="1110" y="189" font-size="11" fill="#1e293b">   capacidad_cupos: INTEGER</text>
-<text x="1110" y="206" font-size="11" fill="#1e293b">   subred_cidr_aula: VARCHAR(32)</text>
+<text x="1110" y="155" font-size="11" fill="#1e293b">UK codigo_categoria: VARCHAR(20)</text>
+<text x="1110" y="172" font-size="11" fill="#1e293b">   nombre_categoria: VARCHAR(100)</text>
+<text x="1110" y="189" font-size="11" fill="#1e293b">   meta_unidades_mes: INTEGER</text>
+<text x="1110" y="206" font-size="11" fill="#1e293b">   codigo_slug_categoria: VARCHAR(32)</text>
 <text x="1110" y="223" font-size="11" fill="#1e293b">   estado_ambiente: VARCHAR(15)</text>
 <rect x="40" y="320" width="300" height="180" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="40" y="320" width="300" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
@@ -111,9 +111,9 @@
 <text x="50" y="366" font-size="11" fill="#1e293b">PK id_producto: INTEGER</text>
 <text x="50" y="383" font-size="11" fill="#1e293b">FK id_sede: INTEGER</text>
 <text x="50" y="400" font-size="11" fill="#1e293b">FK id_gestor_lider: INTEGER</text>
-<text x="50" y="417" font-size="11" fill="#1e293b">UK numero_ficha: VARCHAR(15)</text>
-<text x="50" y="434" font-size="11" fill="#1e293b">   nombre_programa: VARCHAR(140)</text>
-<text x="50" y="451" font-size="11" fill="#1e293b">   nivel_formacion: VARCHAR(30)</text>
+<text x="50" y="417" font-size="11" fill="#1e293b">UK codigo_sku_cafe: VARCHAR(15)</text>
+<text x="50" y="434" font-size="11" fill="#1e293b">   nombre_cafe_especial: VARCHAR(140)</text>
+<text x="50" y="451" font-size="11" fill="#1e293b">   tipo_tueste_grano: VARCHAR(30)</text>
 <text x="50" y="468" font-size="11" fill="#1e293b">   jornada: VARCHAR(20)</text>
 <text x="50" y="485" font-size="11" fill="#1e293b">   fecha_inicio / fecha_fin: DATE</text>
 <text x="50" y="502" font-size="11" fill="#1e293b">   estado_ficha: VARCHAR(15)</text>
@@ -123,7 +123,7 @@
 <text x="400" y="376" font-size="11" fill="#1e293b">PK,FK id_producto: INTEGER</text>
 <text x="400" y="393" font-size="11" fill="#1e293b">PK,FK id_cliente: INTEGER</text>
 <text x="400" y="410" font-size="11" fill="#1e293b">      fecha_vinculacion: DATE</text>
-<text x="400" y="427" font-size="11" fill="#1e293b">      estado_matricula: VARCHAR(20)</text>
+<text x="400" y="427" font-size="11" fill="#1e293b">      nivel_preferencia: VARCHAR(20)</text>
 <text x="400" y="444" font-size="11" fill="#1e293b">      observacion_academica: VARCHAR(200)</text>
 <rect x="760" y="300" width="300" height="185" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="760" y="300" width="300" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
@@ -132,33 +132,33 @@
 <text x="770" y="363" font-size="11" fill="#1e293b">FK id_producto: INTEGER</text>
 <text x="770" y="380" font-size="11" fill="#1e293b">FK id_gestor: INTEGER</text>
 <text x="770" y="397" font-size="11" fill="#1e293b">FK id_categoria: INTEGER</text>
-<text x="770" y="414" font-size="11" fill="#1e293b">   fecha_sesion: DATE</text>
-<text x="770" y="431" font-size="11" fill="#1e293b">   hora_apertura / hora_cierre: TIME</text>
-<text x="770" y="448" font-size="11" fill="#1e293b">   ip_subred_aula: VARCHAR(32)</text>
-<text x="770" y="465" font-size="11" fill="#1e293b">   estado_sesion: VARCHAR(15)</text>
+<text x="770" y="414" font-size="11" fill="#1e293b">   fecha_pedido: DATE</text>
+<text x="770" y="431" font-size="11" fill="#1e293b">   hora_creacion / hora_despacho: TIME</text>
+<text x="770" y="448" font-size="11" fill="#1e293b">   metodo_envio_ciudad: VARCHAR(32)</text>
+<text x="770" y="465" font-size="11" fill="#1e293b">   estado_pedido: VARCHAR(15)</text>
 <rect x="1100" y="300" width="300" height="185" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
 <rect x="1100" y="300" width="300" height="28" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="1250" y="319" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">pedido_item</text>
 <text x="1110" y="346" font-size="11" fill="#1e293b">PK id_pedido_item: INTEGER</text>
 <text x="1110" y="363" font-size="11" fill="#1e293b">FK id_pedido: INTEGER</text>
-<text x="1110" y="380" font-size="11" fill="#1e293b">   numero_secuencia: INTEGER</text>
-<text x="1110" y="397" font-size="11" fill="#1e293b">UK token_payload: VARCHAR(160)</text>
-<text x="1110" y="414" font-size="11" fill="#1e293b">   firma_hmac_sha256: VARCHAR(64)</text>
+<text x="1110" y="380" font-size="11" fill="#1e293b">   numero_linea: INTEGER</text>
+<text x="1110" y="397" font-size="11" fill="#1e293b">UK codigo_item_sku: VARCHAR(160)</text>
+<text x="1110" y="414" font-size="11" fill="#1e293b">   hash_verificacion_precio: VARCHAR(64)</text>
 <text x="1110" y="431" font-size="11" fill="#1e293b">   fecha_hora_emision: DATETIME</text>
 <text x="1110" y="448" font-size="11" fill="#1e293b">   fecha_hora_expiracion: DATETIME</text>
 <text x="1110" y="465" font-size="11" fill="#1e293b">   vigente: INTEGER (0/1)</text>
-<text x="1110" y="482" font-size="11" fill="#1e293b">UK (id_pedido, numero_secuencia)</text>
+<text x="1110" y="482" font-size="11" fill="#1e293b">UK (id_pedido, numero_linea)</text>
 <rect x="760" y="560" width="310" height="185" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="760" y="560" width="310" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="915" y="579" font-size="12.5" font-weight="bold" fill="#0f172a" text-anchor="middle">puntos_historial</text>
 <text x="770" y="606" font-size="11" fill="#1e293b">PK id_movimiento: INTEGER</text>
 <text x="770" y="623" font-size="11" fill="#1e293b">FK id_pedido: INTEGER</text>
 <text x="770" y="640" font-size="11" fill="#1e293b">FK id_cliente: INTEGER</text>
-<text x="770" y="657" font-size="11" fill="#1e293b">   fecha_hora_marcacion: DATETIME</text>
+<text x="770" y="657" font-size="11" fill="#1e293b">   fecha_hora_movimiento: DATETIME</text>
 <text x="770" y="674" font-size="11" fill="#1e293b">   tipo_movimiento: VARCHAR(20)</text>
 <text x="770" y="691" font-size="11" fill="#1e293b">   modalidad_registro: VARCHAR(20)</text>
 <text x="770" y="708" font-size="11" fill="#1e293b">   ip_origen_cliente: VARCHAR(45)</text>
-<text x="770" y="725" font-size="11" fill="#1e293b">   motivo_contingencia: VARCHAR(200)</text>
+<text x="770" y="725" font-size="11" fill="#1e293b">   observacion_movimiento: VARCHAR(200)</text>
 <text x="770" y="742" font-size="11" fill="#1e293b">UK (id_pedido, id_cliente)</text>
 <rect x="1100" y="560" width="300" height="175" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
 <rect x="1100" y="560" width="300" height="28" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>

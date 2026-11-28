@@ -38,7 +38,7 @@
 <text x="643" y="659" font-size="11" font-weight="bold" fill="#b45309">0..*</text>
 <line x1="530" y1="730" x2="360" y2="730" stroke="#334155" stroke-width="2"/>
 <rect x="375" y="712" width="140" height="18" rx="3" fill="#ffffff" opacity="0.9"/>
-<text x="445" y="725" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">proyecta QR</text>
+<text x="445" y="725" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">proyecta Checkout/JWT</text>
 <text x="544" y="724" font-size="11" font-weight="bold" fill="#b45309">1</text>
 <text x="328" y="724" font-size="11" font-weight="bold" fill="#b45309">1..*</text>
 <line x1="820" y1="710" x2="980" y2="685" stroke="#334155" stroke-width="2"/>
@@ -73,45 +73,45 @@
 <rect x="540" y="270" width="270" height="105" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
 <rect x="540" y="270" width="270" height="30" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
 <text x="675" y="290" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">GestorComercial</text>
-<text x="552" y="318" font-size="11.5" fill="#1e293b">• especialidadTecnica</text>
+<text x="552" y="318" font-size="11.5" fill="#1e293b">• areaComercialCargo</text>
 <text x="552" y="337" font-size="11.5" fill="#1e293b">• tipoVinculacion</text>
 <text x="552" y="356" font-size="11.5" fill="#1e293b">• centroFormacion</text>
 <rect x="980" y="270" width="280" height="105" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
 <rect x="980" y="270" width="280" height="30" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
 <text x="1120" y="290" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Cliente</text>
-<text x="992" y="318" font-size="11.5" fill="#1e293b">• etapaFormacion</text>
+<text x="992" y="318" font-size="11.5" fill="#1e293b">• nivelFidelizacion</text>
 <text x="992" y="337" font-size="11.5" fill="#1e293b">• telefonoContacto</text>
-<text x="992" y="356" font-size="11.5" fill="#1e293b">• condicionVocero</text>
+<text x="992" y="356" font-size="11.5" fill="#1e293b">• condicionEmbajador</text>
 <rect x="980" y="445" width="280" height="105" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
 <rect x="980" y="445" width="280" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="1120" y="465" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">ProductoFavorito (Clase Asociación)</text>
 <text x="992" y="493" font-size="11.5" fill="#1e293b">• fechaInscripcion</text>
-<text x="992" y="512" font-size="11.5" fill="#1e293b">• estadoMatricula</text>
+<text x="992" y="512" font-size="11.5" fill="#1e293b">• nivelPreferencia</text>
 <text x="992" y="531" font-size="11.5" fill="#1e293b">• observacionAcademica</text>
 <rect x="530" y="445" width="290" height="145" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="530" y="445" width="290" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="675" y="465" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">ProductoCafe</text>
-<text x="542" y="493" font-size="11.5" fill="#1e293b">• numeroFicha</text>
-<text x="542" y="512" font-size="11.5" fill="#1e293b">• nombrePrograma</text>
-<text x="542" y="531" font-size="11.5" fill="#1e293b">• nivelFormacion</text>
+<text x="542" y="493" font-size="11.5" fill="#1e293b">• codigoSkuCafe</text>
+<text x="542" y="512" font-size="11.5" fill="#1e293b">• nombreCafeEspecial</text>
+<text x="542" y="531" font-size="11.5" fill="#1e293b">• tipoTuesteGrano</text>
 <text x="542" y="550" font-size="11.5" fill="#1e293b">• jornada</text>
-<text x="542" y="569" font-size="11.5" fill="#1e293b">• fechaInicioLectiva / Fin</text>
+<text x="542" y="569" font-size="11.5" fill="#1e293b">• fechaCosechaLote / Fin</text>
 <rect x="80" y="455" width="280" height="130" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="80" y="455" width="280" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
 <text x="220" y="475" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">DireccionEnvio</text>
-<text x="92" y="503" font-size="11.5" fill="#1e293b">• codigoAmbiente</text>
-<text x="92" y="522" font-size="11.5" fill="#1e293b">• nombreAmbiente</text>
+<text x="92" y="503" font-size="11.5" fill="#1e293b">• codigoCategoria</text>
+<text x="92" y="522" font-size="11.5" fill="#1e293b">• nombreCategoria</text>
 <text x="92" y="541" font-size="11.5" fill="#1e293b">• sedeCentro</text>
 <text x="92" y="560" font-size="11.5" fill="#1e293b">• capacidadClientes Compradores</text>
-<text x="92" y="579" font-size="11.5" fill="#1e293b">• subredLocalAula</text>
+<text x="92" y="579" font-size="11.5" fill="#1e293b">• metodoTuesteCategoria</text>
 <rect x="530" y="665" width="290" height="135" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="530" y="665" width="290" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="675" y="685" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Pedido</text>
-<text x="542" y="713" font-size="11.5" fill="#1e293b">• fechaSesion</text>
-<text x="542" y="732" font-size="11.5" fill="#1e293b">• horaApertura</text>
-<text x="542" y="751" font-size="11.5" fill="#1e293b">• horaCierre</text>
-<text x="542" y="770" font-size="11.5" fill="#1e293b">• subredRegistradaAula</text>
-<text x="542" y="789" font-size="11.5" fill="#1e293b">• estadoSesion</text>
+<text x="542" y="713" font-size="11.5" fill="#1e293b">• fechaPedido</text>
+<text x="542" y="732" font-size="11.5" fill="#1e293b">• horaCreacion</text>
+<text x="542" y="751" font-size="11.5" fill="#1e293b">• horaDespacho</text>
+<text x="542" y="770" font-size="11.5" fill="#1e293b">• ciudadDestinoEnvio</text>
+<text x="542" y="789" font-size="11.5" fill="#1e293b">• estadoPedido</text>
 <rect x="80" y="665" width="280" height="135" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
 <rect x="80" y="665" width="280" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
 <text x="220" y="685" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">ItemPedido</text>
@@ -123,16 +123,16 @@
 <rect x="980" y="620" width="290" height="135" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
 <rect x="980" y="620" width="290" height="30" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
 <text x="1125" y="640" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">MovimientoPuntos</text>
-<text x="992" y="668" font-size="11.5" fill="#1e293b">• horaMarcacion</text>
+<text x="992" y="668" font-size="11.5" fill="#1e293b">• horaMovimiento</text>
 <text x="992" y="687" font-size="11.5" fill="#1e293b">• tipoMovimiento</text>
 <text x="992" y="706" font-size="11.5" fill="#1e293b">• modalidadRegistro</text>
-<text x="992" y="725" font-size="11.5" fill="#1e293b">• subredOrigenCliente</text>
-<text x="992" y="744" font-size="11.5" fill="#1e293b">• motivoContingencia</text>
+<text x="992" y="725" font-size="11.5" fill="#1e293b">• red segura de sedeOrigenCliente</text>
+<text x="992" y="744" font-size="11.5" fill="#1e293b">• observacionMovimiento</text>
 <rect x="980" y="785" width="290" height="115" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
 <rect x="980" y="785" width="290" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
 <text x="1125" y="805" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">AlertaInventario</text>
 <text x="992" y="833" font-size="11.5" fill="#1e293b">• fechaGeneracion</text>
-<text x="992" y="852" font-size="11.5" fill="#1e293b">• cantidadFallasAcumuladas</text>
-<text x="992" y="871" font-size="11.5" fill="#1e293b">• nivelRiesgoDesercion</text>
+<text x="992" y="852" font-size="11.5" fill="#1e293b">• unidadesStockRestante</text>
+<text x="992" y="871" font-size="11.5" fill="#1e293b">• nivelCriticidadStock</text>
 <text x="992" y="890" font-size="11.5" fill="#1e293b">• estadoAlerta</text>
 </svg>
