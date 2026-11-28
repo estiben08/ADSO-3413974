@@ -59,7 +59,7 @@ La presentación sigue estrictamente la secuencia orientada al valor del negocio
   - **Candado 1 (Tiempo):** Código Checkout/JWT dinámico en el monitor administrativo de la plataforma CoffeeCol que **recalcula precios reales en servidor en cada transacción** (`CU-04`).
   - **Candado 2 (Criptografía):** Firma digital **`HMAC-SHA256`** de 64 caracteres imposible de falsificar (`RF-05`).
   - **Candado 3 (Ubicación de Red):** Validación de **Red de Sede IP local (`Precios Reales Catálogo MySQL`)** que comprueba que el celular del cliente está conectado al Punto de Acceso WiFi 6 del catálogo de la tienda (`CU-06`).
-  - **Válvula de canje de puntos en línea:** Registro manual auditado por el gestor comercial cuando un cliente presente no tiene batería o interfaz de pago/checkout (`CU-07`).
+  - **Válvula de canje de puntos en línea:** Registro manual auditado por el gestor comercial cuando un cliente presente no tiene saldo de puntos o interfaz de pago/checkout (`CU-07`).
 - **Guion oral:** *"¿Cómo evitamos que una foto del Checkout/JWT enviada por WhatsApp funcione? Con tres candados simultáneos: el Checkout/JWT caduca en cada operación de compra, lleva una firma HMAC-SHA256 verificada en el servidor, y el validador comprueba que la IP del celular pertenezca a la misma subpasarela web HTTPS de CoffeeCol."*
 
 ---
